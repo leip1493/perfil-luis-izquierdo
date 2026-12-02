@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 150px;
+      display: flex;
+      justify-content: center;
+      padding: 0 96px;
+      text-align: center;
+    }
+    .cap-text {
+      display: inline-block;
+      max-width: 880px;
+      padding: 16px 26px 18px;
+      border-radius: 18px;
+      background: rgba(8, 11, 10, 0.90);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 45px;
+      font-weight: 600;
+      line-height: 1.20;
+      letter-spacing: -0.012em;
+      color: #f3f7f4;
+      text-wrap: balance;
+    }
+    .w {
+      display: inline-block;
+      opacity: 0.20;
+      transform: translateY(3px);
+      margin: 0 0.11em;
+      white-space: nowrap;
+    }
+    .w.hi {
+      color: #a8cfb5;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-10" data-width="1080" data-height="1350">
+    <div id="cap-10-a-clip" class="clip cap-wrap" data-start="0.04" data-duration="2.69" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-10-a" class="cap-text"><span id="w-10-a-0" class="w">gratuito</span> <span id="w-10-a-1" class="w">y</span> <span id="w-10-a-2" class="w">la</span> <span id="w-10-a-3" class="w">suscripción</span> <span id="w-10-a-4" class="w">de</span> <span id="w-10-a-5" class="w">OpenCode</span> <span id="w-10-a-6" class="w">Go,</span></div>
+    </div>
+    <div id="cap-10-b-clip" class="clip cap-wrap" data-start="2.985" data-duration="0.875" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-10-b" class="cap-text"><span id="w-10-b-0" class="w">siempre</span> <span id="w-10-b-1" class="w">vigilando</span> <span id="w-10-b-2" class="w">que</span> <span id="w-10-b-3" class="w">tengan</span></div>
+    </div>
+    <div id="cap-10-c-clip" class="clip cap-wrap" data-start="3.87" data-duration="1.96" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-10-c" class="cap-text"><span id="w-10-c-0" class="w">políticas</span> <span id="w-10-c-1" class="w">de</span> <span id="w-10-c-2" class="w">cero</span> <span id="w-10-c-3" class="w">retención</span> <span id="w-10-c-4" class="w">de</span> <span id="w-10-c-5" class="w">datos.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#w-10-a-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-10-a-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.650);
+    tl.to("#w-10-a-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.720);
+    tl.to("#w-10-a-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.920);
+    tl.to("#w-10-a-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.630);
+    tl.to("#w-10-a-5", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.780);
+    tl.to("#w-10-a-6", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.380);
+    tl.to("#cap-10-a", { opacity: 0, duration: 0.10, ease: "power2.in" }, 2.630);
+    tl.set("#cap-10-a", { opacity: 0 }, 2.730);
+    tl.to("#w-10-b-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.045);
+    tl.to("#w-10-b-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.190);
+    tl.to("#w-10-b-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.460);
+    tl.to("#w-10-b-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.600);
+    tl.to("#cap-10-b", { opacity: 0, duration: 0.10, ease: "power2.in" }, 3.760);
+    tl.set("#cap-10-b", { opacity: 0 }, 3.860);
+    tl.to("#w-10-c-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.930);
+    tl.to("#w-10-c-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.450);
+    tl.to("#w-10-c-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.480);
+    tl.to("#w-10-c-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.680);
+    tl.to("#w-10-c-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 5.130);
+    tl.to("#w-10-c-5", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 5.230);
+    tl.to("#cap-10-c", { opacity: 0, duration: 0.10, ease: "power2.in" }, 5.730);
+    tl.set("#cap-10-c", { opacity: 0 }, 5.830);
+
+    window.__timelines["captions-10"] = tl;
+  </script>
+</template>

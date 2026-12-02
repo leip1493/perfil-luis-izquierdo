@@ -1,0 +1,235 @@
+1
+00:00:00,130 --> 00:00:02,280
+Cuando Claude Code dejó de funcionar
+
+2
+00:00:02,290 --> 00:00:04,060
+por restricciones regionales en Venezuela,
+
+3
+00:00:04,180 --> 00:00:05,600
+entendí algo de inmediato.
+
+4
+00:00:05,610 --> 00:00:06,930
+Y es que tenía un punto
+
+5
+00:00:06,940 --> 00:00:08,390
+único de fallo en mi forma
+
+6
+00:00:08,400 --> 00:00:09,240
+de trabajar.
+
+7
+00:00:09,740 --> 00:00:11,240
+Opus y el ecosistema de Anthropic
+
+8
+00:00:11,250 --> 00:00:14,330
+son excelentes, no hay duda de ello,
+
+9
+00:00:14,340 --> 00:00:16,430
+pero en vez de forzar el acceso,
+
+10
+00:00:16,440 --> 00:00:18,340
+decidí soltar y diseñar un flujo
+
+11
+00:00:18,350 --> 00:00:20,280
+multi-agente desacoplado.
+
+12
+00:00:20,300 --> 00:00:20,850
+Básicamente,
+
+13
+00:00:20,860 --> 00:00:23,020
+separar la orquestación de la ejecución.
+
+14
+00:00:23,513 --> 00:00:24,640
+Como orquestador, actualmente
+
+15
+00:00:24,650 --> 00:00:27,070
+utilizo Antigravity en la CLI con mi suscripción
+
+16
+00:00:27,080 --> 00:00:27,860
+de Google
+
+17
+00:00:28,121 --> 00:00:30,490
+y su modelo Neon es el que razona,
+
+18
+00:00:30,500 --> 00:00:33,010
+planifica y revisa que en relación
+
+19
+00:00:33,020 --> 00:00:34,930
+calidad-precio no tiene nada que envidiarle
+
+20
+00:00:34,940 --> 00:00:35,500
+a Opus.
+
+21
+00:00:35,727 --> 00:00:36,610
+La clave es que el orquestador
+
+22
+00:00:36,620 --> 00:00:38,090
+es una pieza intercambiable dentro
+
+23
+00:00:38,100 --> 00:00:38,920
+del flujo.
+
+24
+00:00:39,338 --> 00:00:41,260
+Para implementar, investigar y ejecución
+
+25
+00:00:41,270 --> 00:00:43,240
+de test, delegué el trabajo pesado
+
+26
+00:00:43,250 --> 00:00:44,020
+a OpenCode:
+
+27
+00:00:44,300 --> 00:00:45,820
+modelos de peso abierto en su tier
+
+28
+00:00:45,830 --> 00:00:48,520
+gratuito y la suscripción de OpenCode Go,
+
+29
+00:00:48,775 --> 00:00:49,650
+siempre vigilando que tengan
+
+30
+00:00:49,660 --> 00:00:51,620
+políticas de cero retención de datos.
+
+31
+00:00:51,820 --> 00:00:53,120
+Y para la ejecución de testing
+
+32
+00:00:53,130 --> 00:00:55,565
+rápido me apoyo en Junie de JetBrains.
+
+33
+00:00:55,575 --> 00:00:57,440
+¿Y cómo conecto todo esto sin volverme
+
+34
+00:00:57,450 --> 00:00:59,380
+loco entre tantas terminales?
+
+35
+00:00:59,560 --> 00:01:00,640
+Pues utilizo Herdr.
+
+36
+00:01:01,000 --> 00:01:02,840
+Antigravity planifica y orquesta,
+
+37
+00:01:03,220 --> 00:01:04,410
+y Herdr coordina a los ejecutores
+
+38
+00:01:04,420 --> 00:01:06,620
+en paralelo dentro del mismo flujo.
+
+39
+00:01:06,940 --> 00:01:09,420
+Cuando desacoplas la orquestación de la ejecución,
+
+40
+00:01:09,640 --> 00:01:10,290
+de verdad que no hay ningún
+
+41
+00:01:10,300 --> 00:01:11,560
+proveedor que te frene.
+
+42
+00:01:11,940 --> 00:01:13,370
+Hace poco lo puse a prueba,
+
+43
+00:01:13,380 --> 00:01:15,400
+me puse a implementar directo sin delegar,
+
+44
+00:01:15,640 --> 00:01:16,380
+y me comí toda la cuota
+
+45
+00:01:16,390 --> 00:01:18,060
+semanal de Antigravity,
+
+46
+00:01:18,240 --> 00:01:20,660
+faltándome unos cuantos días para el reinicio.
+
+47
+00:01:20,899 --> 00:01:22,970
+Realmente pude haber cambiado el orquestador
+
+48
+00:01:22,980 --> 00:01:24,160
+usando OpenCode,
+
+49
+00:01:24,400 --> 00:01:26,170
+pero realmente es que Neon razona
+
+50
+00:01:26,180 --> 00:01:28,480
+muy bien y no quería perderlo.
+
+51
+00:01:28,680 --> 00:01:29,710
+Así que aproveché que mi flujo
+
+52
+00:01:29,720 --> 00:01:31,470
+estaba desacoplado para enchufar
+
+53
+00:01:31,480 --> 00:01:34,140
+Gemini y duplicar prácticamente mi cuota.
+
+54
+00:01:34,360 --> 00:01:35,790
+Si quieres ver cómo lo hice,
+
+55
+00:01:35,800 --> 00:01:37,160
+nos vemos en la Parte 2.
+
+56
+00:01:37,402 --> 00:01:39,150
+Realmente agradecido por que hayas
+
+57
+00:01:39,160 --> 00:01:40,400
+llegado hasta acá.
+
+58
+00:01:40,820 --> 00:01:42,180
+Y bueno, te leo en los comentarios.
+
+59
+00:01:42,580 --> 00:01:43,540
+Gracias, nos leemos.

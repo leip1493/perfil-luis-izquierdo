@@ -1,0 +1,12 @@
+# Cachés locales de HyperFrames (se regeneran solas)
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+.audio-work/
+renders/
+
+# Artefactos de revisión (no se versionan)
+.snaps-*/
+.thumb-snap/
+.final-frames/

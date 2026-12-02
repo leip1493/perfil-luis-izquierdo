@@ -1,0 +1,113 @@
+{
+  "proyecto": "Flujo multiagente — Parte 1 (video)",
+  "destino": "content/drafts/flujo-multi-agente-parte-1/assets/video-proyecto/assets/logos",
+  "generado": "2026-12-01",
+  "fondos_objetivo": [
+    "#0f1211",
+    "#161c19"
+  ],
+  "criterios": {
+    "formato": "SVG vectorial en los 6 casos (no fue necesario recurrir a PNG)",
+    "validacion": "Cada archivo parsea como XML valido con raiz <svg> y viewBox definido; ninguno es una página HTML/404",
+    "contraste": "Todos superan 4.5:1 (AA) frente a #0f1211 y #161c19; el peor caso es el rojo #F94543 de Antigravity con 5.35:1 / 4.91:1",
+    "render": "Revisado visualmente en Chrome headless sobre ambos fondos (los logos quedan nítidos y centrados)"
+  },
+  "logos": [
+    {
+      "name": "Claude",
+      "file": "claude.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "dimensions": "24 x 24 (aspecto 1:1)",
+      "color_principal": "#D97757",
+      "contraste_sobre_fondo": {
+        "#0f1211": "6.03:1",
+        "#161c19": "5.54:1"
+      },
+      "fuente": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg",
+      "proveedor": "LobeHub Icons (lobehub/lobe-icons) · claude-color",
+      "notas": "Marca Anthropic/Claude en su naranja corporativo. Trazo con huecos internos: mantiene detalle a tamaños >= 48 px.",
+      "bytes": 1663
+    },
+    {
+      "name": "Gemini",
+      "file": "gemini.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "dimensions": "24 x 24 (aspecto 1:1)",
+      "color_principal": "degradado #3186FF + #08B962 / #F94543 / #FABC12",
+      "contraste_sobre_fondo": {
+        "#0f1211": "5.37:1 (azul base)",
+        "#161c19": "4.93:1 (azul base)"
+      },
+      "fuente": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini-color.svg",
+      "proveedor": "LobeHub Icons (lobehub/lobe-icons) · gemini-color",
+      "notas": "Estrella de cuatro puntas con degradados oficiales; el punto más oscuro del degradado sigue por encima de 4.5:1.",
+      "bytes": 2803
+    },
+    {
+      "name": "Google Antigravity",
+      "file": "antigravity.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "dimensions": "24 x 24 (aspecto 1:1)",
+      "color_principal": "degradado multicolor (#3186FF, #749BFF, #FFE432, #FC413D, #00B95C)",
+      "contraste_sobre_fondo": {
+        "#0f1211": "5.35:1 (peor caso #F94543)",
+        "#161c19": "4.91:1 (peor caso #F94543)"
+      },
+      "fuente": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/antigravity-color.svg",
+      "proveedor": "LobeHub Icons (lobehub/lobe-icons) · antigravity-color",
+      "notas": "Versión a color del mismo glifo que Wikimedia (Google Antigravity Logo.svg). Usa mask + feGaussianBlur: requiere renderizador SVG moderno (Chrome/Safari/Firefox), no se debe convertir a icono de un solo color.",
+      "bytes": 7601
+    },
+    {
+      "name": "opencode",
+      "file": "opencode.svg",
+      "format": "svg",
+      "viewBox": "0 0 240 300",
+      "dimensions": "240 x 300 (aspecto 4:5)",
+      "color_principal": "#EEEEEE sobre fondo transparente (bloque interior al 28% de opacidad)",
+      "contraste_sobre_fondo": {
+        "#0f1211": "16.23:1",
+        "#161c19": "14.91:1"
+      },
+      "fuente": "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/public/brand/files/opencode-logo-transparent-dark.svg",
+      "proveedor": "Paquete de marca oficial de opencode (repo anomalyco/opencode, tambien publicado en opencode.ai/brand)",
+      "notas": "Variante oficial 'transparent-dark': marca clara sin fondo, pensada para fondos oscuros. No usar la version de LobeHub (opencode.svg usa currentColor y queda invisible/negro en un archivo suelto).",
+      "bytes": 250
+    },
+    {
+      "name": "Junie (JetBrains)",
+      "file": "junie.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "dimensions": "24 x 24 (aspecto 1:1)",
+      "color_principal": "#47E054",
+      "contraste_sobre_fondo": {
+        "#0f1211": "10.82:1",
+        "#161c19": "9.93:1"
+      },
+      "fuente": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/junie-color.svg",
+      "proveedor": "LobeHub Icons (lobehub/lobe-icons) · junie-color",
+      "notas": "Glifo geométrico plano de un solo path; escala perfecto a cualquier tamaño.",
+      "bytes": 248
+    },
+    {
+      "name": "Herdr",
+      "file": "herdr.svg",
+      "format": "svg",
+      "viewBox": "0 0 512 512",
+      "dimensions": "512 x 512 (aspecto 1:1)",
+      "color_principal": "#E8EAE7",
+      "contraste_sobre_fondo": {
+        "#0f1211": "15.57:1",
+        "#161c19": "14.29:1"
+      },
+      "fuente": "https://raw.githubusercontent.com/herdrdev/herdr/HEAD/assets/logo.svg",
+      "proveedor": "Repo oficial herdrdev/herdr · assets/logo.svg",
+      "notas": "Adaptación para fondo oscuro del logo oficial: se eliminó el rectangulo de fondo #d9dad8 y se recoloreó la marca de #303438 a #E8EAE7. La geometría (paths) es identica al original. El original con tile claro se ve en https://github.com/herdrdev/herdr/blob/HEAD/assets/logo.png",
+      "bytes": 2117
+    }
+  ]
+}

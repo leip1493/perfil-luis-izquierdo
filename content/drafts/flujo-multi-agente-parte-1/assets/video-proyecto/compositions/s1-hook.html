@@ -1,0 +1,327 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #eef3ef;
+    }
+    .topline {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8db89a;
+    }
+    .topline .left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topline .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8db89a;
+      box-shadow: 0 0 14px 3px rgba(141, 184, 154, 0.45);
+    }
+    .topline .num {
+      color: #d8b374;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+    }
+    .monolith {
+      position: absolute;
+      left: 170px;
+      top: 340px;
+      width: 740px;
+      min-height: 300px;
+      padding: 38px 44px 34px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(24, 32, 27, 0.97) 0%, rgba(12, 16, 14, 0.97) 100%);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .mono-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .term {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #8db89a;
+    }
+    .mono-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #eef3ef;
+    }
+    .mono-lock {
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(216, 179, 116, 0.12);
+      border: 1px solid rgba(216, 179, 116, 0.45);
+      color: #d8b374;
+    }
+    .mono-title {
+      margin-top: 26px;
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #f4f9f5;
+    }
+    .mono-pulse {
+      position: relative;
+      margin-top: 34px;
+      height: 8px;
+      border-radius: 999px;
+      background: #214a36;
+      overflow: hidden;
+    }
+    .pulse-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6d987b, #8db89a);
+      transform-origin: 0% 50%;
+    }
+    .pulse-gap {
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      width: 150px;
+      height: 12px;
+      margin-left: -75px;
+      background: #101512;
+      transform-origin: 50% 50%;
+    }
+    .mono-meta {
+      margin-top: 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #90a397;
+    }
+    .alert {
+      position: absolute;
+      left: 50%;
+      top: 668px;
+      margin-left: -265px;
+      width: 530px;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: rgba(32, 22, 12, 0.94);
+      border: 1px solid rgba(216, 179, 116, 0.58);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), 0 0 28px rgba(216, 179, 116, 0.14);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #d8b374;
+      white-space: nowrap;
+    }
+    .flag-ve {
+      width: 34px;
+      height: 23px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+      display: block;
+    }
+    .alert-sep {
+      color: #8a6a3c;
+    }
+    .headline {
+      position: absolute;
+      left: 108px;
+      top: 322px;
+      width: 864px;
+    }
+    .hl-line {
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      color: #f4f9f5;
+    }
+    .hl-line.accent {
+      color: #a8cfb5;
+    }
+    .hl-line.warn {
+      color: #d8b374;
+    }
+    .underline {
+      margin-top: 26px;
+      width: 420px;
+      height: 7px;
+      border-radius: 999px;
+      background: #d8b374;
+      transform-origin: 0% 50%;
+      box-shadow: 0 0 18px rgba(216, 179, 116, 0.35);
+    }
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(760px 560px at 50% 16%, rgba(33, 74, 54, 0.52), transparent 72%),
+        radial-gradient(520px 420px at 88% 86%, rgba(109, 152, 123, 0.14), transparent 72%),
+        radial-gradient(480px 380px at 8% 70%, rgba(33, 74, 54, 0.26), transparent 72%),
+        linear-gradient(165deg, #0f1211 0%, #0b0f0d 58%, #121814 100%);
+    }
+    .scene-bg .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(141, 184, 154, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 184, 154, 0.075) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+      -webkit-mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+    }
+    .scene-bg .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(760px 820px at 50% 46%, transparent 40%, rgba(5, 8, 6, 0.72) 100%);
+    }
+    .scene-content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      display: block;
+      flex: 0 0 auto;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1350" data-scene-duration="9.516" data-exit-fade="0.2">
+    <div class="scene-bg">
+      <div class="grid"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+    <div id="s1-top-clip" class="clip" data-start="0" data-duration="9.516">
+      <div id="s1-top" class="topline">
+        <span class="left"><span class="dot"></span>Flujo multi-agente · Parte 1</span>
+        <span class="num">01 / 06</span>
+      </div>
+    </div>
+
+    <div id="s1-stage-clip" class="clip stage" data-start="0" data-duration="9.516" data-layout-allow-overlap>
+      <div id="s1-monolith" class="monolith">
+        <div class="mono-top">
+          <span class="term">&gt;_</span>
+          <img class="brand-logo" src="assets/logos/claude.svg" alt="" />
+          <span class="mono-name">CLAUDE CODE</span>
+          <span id="s1-lock" class="mono-lock">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="mono-title">1 solo proveedor</div>
+        <div class="mono-pulse">
+          <span id="s1-pulse-fill" class="pulse-fill"></span>
+          <span id="s1-pulse-gap" class="pulse-gap"></span>
+        </div>
+        <div class="mono-meta">API · CLI · una sola cuota</div>
+      </div>
+
+      <div id="s1-headline" class="headline">
+        <div id="s1-hl-1" class="hl-line">Un solo proveedor</div>
+        <div id="s1-hl-2" class="hl-line accent">= un punto único</div>
+        <div id="s1-hl-3" class="hl-line warn">de fallo.</div>
+        <div id="s1-underline" class="underline"></div>
+      </div>
+    </div>
+
+    <div id="s1-alert-clip" class="clip" data-start="2.25" data-duration="3.1" data-layout-allow-occlusion>
+      <div id="s1-alert" class="alert">
+        <svg class="flag-ve" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="8" y="0" fill="#FFCC00"/>
+          <rect width="36" height="8" y="8" fill="#00247D"/>
+          <rect width="36" height="8" y="16" fill="#CF142B"/>
+          <g fill="#FFFFFF">
+            <circle cx="10.2" cy="13.9" r="0.78"/>
+            <circle cx="12.1" cy="12.1" r="0.78"/>
+            <circle cx="14.5" cy="10.9" r="0.78"/>
+            <circle cx="16.9" cy="10.3" r="0.78"/>
+            <circle cx="19.1" cy="10.3" r="0.78"/>
+            <circle cx="21.5" cy="10.9" r="0.78"/>
+            <circle cx="23.9" cy="12.1" r="0.78"/>
+            <circle cx="25.8" cy="13.9" r="0.78"/>
+          </g>
+        </svg>
+        <span>Bloqueo regional</span>
+        <span class="alert-sep">·</span>
+        <span>Venezuela</span>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const sceneEl = document.getElementById("root");
+    const sceneDur = parseFloat(sceneEl.dataset.sceneDuration || "0");
+    const exitFade = parseFloat(sceneEl.dataset.exitFade || "0.20");
+    tl.fromTo(".scene-content", { opacity: 0, y: 26, scale: 1.006 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "power2.out" }, 0);
+    if (sceneDur > exitFade) {
+      tl.to(".scene-content", { opacity: 0, y: -14, scale: 0.982,
+        duration: exitFade, ease: "power2.in" }, sceneDur - exitFade);
+    }
+
+    tl.fromTo("#s1-top", { opacity: 0.6, y: -8 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.0);
+    tl.fromTo("#s1-monolith", { opacity: 0.75, y: 18, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.0);
+    tl.fromTo("#s1-pulse-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "none" }, 0.55);
+    tl.fromTo("#s1-lock", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)" }, 2.2);
+    tl.fromTo("#s1-pulse-gap", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out" }, 2.22);
+    tl.to("#s1-pulse-fill", { background: "linear-gradient(90deg, #b86b4b, #d8b374)", duration: 0.28 }, 2.22);
+    tl.to("#s1-monolith", { borderColor: "rgba(216, 179, 116, 0.65)", boxShadow: "0 34px 90px rgba(0, 0, 0, 0.58), 0 0 36px rgba(216, 179, 116, 0.14)", duration: 0.32 }, 2.22);
+    tl.fromTo("#s1-alert", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out" }, 2.36);
+
+    tl.to("#s1-monolith", { opacity: 0, y: -26, scale: 0.97, duration: 0.4, ease: "power2.in" }, 4.35);
+    tl.to("#s1-alert", { opacity: 0, y: -10, duration: 0.28, ease: "power2.in" }, 4.35);
+    tl.set("#s1-headline", { opacity: 1 }, 4.75);
+    tl.fromTo("#s1-hl-1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 4.8);
+    tl.fromTo("#s1-hl-2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 4.96);
+    tl.fromTo("#s1-hl-3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 5.12);
+    tl.fromTo("#s1-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 5.6);
+
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

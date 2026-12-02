@@ -1,0 +1,352 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #eef3ef;
+    }
+    .topline {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8db89a;
+    }
+    .topline .left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topline .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8db89a;
+      box-shadow: 0 0 14px 3px rgba(141, 184, 154, 0.45);
+    }
+    .topline .num {
+      color: #d8b374;
+    }
+    .head {
+      position: absolute;
+      left: 108px;
+      top: 186px;
+      width: 864px;
+    }
+    .title {
+      font-size: 70px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: #f4f9f5;
+    }
+    .title .amber {
+      color: #d8b374;
+    }
+    .subtitle {
+      margin-top: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9fb0a5;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+    }
+    .card {
+      position: absolute;
+      left: 108px;
+      width: 864px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(23, 32, 27, 0.97) 0%, rgba(12, 17, 14, 0.97) 100%);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .opencode {
+      top: 352px;
+      height: 386px;
+      padding: 32px 38px 28px;
+    }
+    .junie {
+      top: 782px;
+      height: 214px;
+      padding: 28px 38px 26px;
+      border-color: rgba(216, 179, 116, 0.30);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .mark {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(33, 74, 54, 0.72);
+      border: 1px solid rgba(141, 184, 154, 0.45);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #cfe6d7;
+    }
+    .card-name {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      color: #f4f9f5;
+    }
+    .card-role {
+      margin-left: auto;
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9fb0a5;
+      white-space: nowrap;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge.green {
+      background: rgba(33, 74, 54, 0.68);
+      border: 1px solid rgba(141, 184, 154, 0.42);
+      color: #cfe6d7;
+    }
+    .badge.amber {
+      background: rgba(216, 179, 116, 0.09);
+      border: 1px solid rgba(216, 179, 116, 0.45);
+      color: #d8b374;
+    }
+    .shield {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+    }
+    .card-foot {
+      position: absolute;
+      left: 38px;
+      right: 38px;
+      bottom: 26px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      letter-spacing: 0.05em;
+      color: #8fa397;
+    }
+    .task-row {
+      display: flex;
+      gap: 26px;
+      margin-top: 28px;
+    }
+    .task {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      letter-spacing: 0.02em;
+      color: #b9c8be;
+      white-space: nowrap;
+    }
+    .task b {
+      margin-right: 7px;
+      font-weight: 700;
+      color: #d8b374;
+    }
+    .junie .card-head {
+      gap: 16px;
+    }
+    .junie .card-name {
+      font-size: 52px;
+    }
+    .junie-badge {
+      margin-left: auto;
+    }
+    .junie-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .junie-role {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9fb0a5;
+    }
+    .glow-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #8db89a;
+      transform-origin: 0% 50%;
+      box-shadow: 0 0 18px rgba(141, 184, 154, 0.5);
+    }
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(760px 560px at 50% 16%, rgba(33, 74, 54, 0.52), transparent 72%),
+        radial-gradient(520px 420px at 88% 86%, rgba(109, 152, 123, 0.14), transparent 72%),
+        radial-gradient(480px 380px at 8% 70%, rgba(33, 74, 54, 0.26), transparent 72%),
+        linear-gradient(165deg, #0f1211 0%, #0b0f0d 58%, #121814 100%);
+    }
+    .scene-bg .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(141, 184, 154, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 184, 154, 0.075) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+      -webkit-mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+    }
+    .scene-bg .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(760px 820px at 50% 46%, transparent 40%, rgba(5, 8, 6, 0.72) 100%);
+    }
+    .scene-content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .mark-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1350" data-scene-duration="16.237" data-exit-fade="0.2">
+    <div class="scene-bg">
+      <div class="grid"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+    <div id="s4-top-clip" class="clip" data-start="0" data-duration="16.237">
+      <div id="s4-top" class="topline">
+        <span class="left"><span class="dot"></span>Flujo multi-agente · Parte 1</span>
+        <span class="num">04 / 06</span>
+      </div>
+    </div>
+
+    <div id="s4-head-clip" class="clip" data-start="0.05" data-duration="16.187">
+      <div id="s4-head" class="head">
+        <div class="title">OpenCode <span class="amber">+</span> Junie</div>
+        <div class="subtitle">Ejecución · Research · Tests</div>
+      </div>
+    </div>
+
+    <div id="s4-stage-clip" class="clip stage" data-start="0" data-duration="16.237" data-layout-allow-overlap>
+      <div id="s4-opencode" class="card opencode">
+        <div class="card-head">
+          <span class="mark"><img class="mark-logo" src="assets/logos/opencode.svg" alt="" /></span>
+          <span class="card-name">OpenCode</span>
+          <span class="card-role">Implementación<br />Research</span>
+        </div>
+        <div class="badges">
+          <span id="s4-b1" class="badge green">Pesos abiertos</span>
+          <span id="s4-b2" class="badge green">Tiers gratuitos</span>
+          <span id="s4-b3" class="badge amber">
+            <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            Zero Data Retention
+          </span>
+        </div>
+        <div id="s4-tasks" class="task-row">
+          <span class="task"><b>01</b> implementar</span>
+          <span class="task"><b>02</b> investigar</span>
+          <span class="task"><b>03</b> correr tests</span>
+        </div>
+        <div class="card-foot">Modelos abiertos · tier gratis · OpenCode Go</div>
+        <div id="s4-glow-open" class="glow-line" style="bottom: 0;"></div>
+      </div>
+
+      <div id="s4-junie" class="card junie">
+        <div class="card-head">
+          <span class="mark" style="background: rgba(216, 179, 116, 0.12); border-color: rgba(216, 179, 116, 0.45); color: #d8b374;"><img class="mark-logo" src="assets/logos/junie.svg" alt="" /></span>
+          <span class="card-name">Junie</span>
+          <span class="badge amber junie-badge">Velocidad en tests</span>
+        </div>
+        <div class="junie-row">
+          <span class="junie-role">JetBrains</span>
+          <span class="junie-role" style="color: #8fa397;">·</span>
+          <span class="junie-role">Iteración · Tests</span>
+        </div>
+        <div id="s4-glow-junie" class="glow-line" style="bottom: 0;"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const sceneEl = document.getElementById("root");
+    const sceneDur = parseFloat(sceneEl.dataset.sceneDuration || "0");
+    const exitFade = parseFloat(sceneEl.dataset.exitFade || "0.20");
+    tl.fromTo(".scene-content", { opacity: 0, y: 26, scale: 1.006 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "power2.out" }, 0);
+    if (sceneDur > exitFade) {
+      tl.to(".scene-content", { opacity: 0, y: -14, scale: 0.982,
+        duration: exitFade, ease: "power2.in" }, sceneDur - exitFade);
+    }
+
+    tl.fromTo("#s4-top", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 0.02);
+    tl.fromTo("#s4-head", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.08);
+
+    tl.fromTo("#s4-opencode", { opacity: 0, y: 32, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s4-junie", { opacity: 0, y: 26, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.62);
+    tl.fromTo("#s4-b1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 4.7);
+    tl.fromTo("#s4-b2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 4.95);
+    tl.fromTo("#s4-b3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 11.0);
+    tl.fromTo("#s4-tasks", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, 0.95);
+
+    tl.fromTo("#s4-glow-open", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 1.0);
+    tl.to("#s4-glow-open", { opacity: 0, duration: 0.35, ease: "power2.in" }, 1.55);
+
+    tl.to("#s4-b3", { borderColor: "rgba(216, 179, 116, 0.95)", backgroundColor: "rgba(216, 179, 116, 0.16)", duration: 0.32 }, 11.25);
+    tl.to("#s4-b3", { borderColor: "rgba(216, 179, 116, 0.45)", backgroundColor: "rgba(216, 179, 116, 0.09)", duration: 0.5 }, 11.8);
+
+    tl.to("#s4-junie", { borderColor: "rgba(216, 179, 116, 0.72)", boxShadow: "0 30px 80px rgba(0,0,0,0.55), 0 0 38px rgba(216,179,116,0.14)", duration: 0.4 }, 14.35);
+    tl.fromTo("#s4-glow-junie", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 14.9);
+    tl.to("#s4-glow-junie", { opacity: 0, duration: 0.3, ease: "power2.in" }, 15.35);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

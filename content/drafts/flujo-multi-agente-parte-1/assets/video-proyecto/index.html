@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generado por scripts/build-index.py. No edites a mano: cambia los scripts. -->
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"seriesTag","type":"string","label":"Etiqueta de serie","default":"Flujo multi-agente · Parte 1"},
+    {"id":"brandColor","type":"color","label":"Color acento","default":"#6d987b"},
+    {"id":"tipColor","type":"color","label":"Color tip","default":"#d8b374"}
+  ]'
+>
+<head>
+  <meta charset="UTF-8" />
+  <title>Flujo multi-agente sin vendor lock-in — Parte 1</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #0f1211;
+      font-family: "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #0f1211;
+    }
+    #backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(760px 560px at 50% 16%, rgba(33, 74, 54, 0.52), transparent 72%),
+        radial-gradient(520px 420px at 88% 86%, rgba(109, 152, 123, 0.14), transparent 72%),
+        radial-gradient(480px 380px at 8% 70%, rgba(33, 74, 54, 0.26), transparent 72%),
+        linear-gradient(165deg, #0f1211 0%, #0b0f0d 58%, #121814 100%);
+    }
+    #backdrop .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(141, 184, 154, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 184, 154, 0.075) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+      -webkit-mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+    }
+    #backdrop .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(760px 820px at 50% 46%, transparent 40%, rgba(5, 8, 6, 0.72) 100%);
+    }
+    .scene-host {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .caption-host {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="105.64" data-width="1080" data-height="1350" data-fps="30">
+    <div id="backdrop">
+      <div class="grid"></div>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Escenas (una sub-composición por escena, con cross-dissolve) -->
+    <div id="s1" class="scene-host" data-composition-id="s1" data-composition-src="compositions/s1-hook.html" data-start="0.0" data-duration="9.516" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap data-width="1080" data-height="1350"></div>
+    <div id="s2" class="scene-host" data-composition-id="s2" data-composition-src="compositions/s2-decouple.html" data-start="9.516" data-duration="13.757" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap data-width="1080" data-height="1350"></div>
+    <div id="s3" class="scene-host" data-composition-id="s3" data-composition-src="compositions/s3-brain.html" data-start="23.273" data-duration="15.825" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap data-width="1080" data-height="1350"></div>
+    <div id="s4" class="scene-host" data-composition-id="s4" data-composition-src="compositions/s4-hands.html" data-start="39.098" data-duration="16.237" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap data-width="1080" data-height="1350"></div>
+    <div id="s5" class="scene-host" data-composition-id="s5" data-composition-src="compositions/s5-glue.html" data-start="55.335" data-duration="11.365" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap data-width="1080" data-height="1350"></div>
+    <div id="s6" class="scene-host" data-composition-id="s6" data-composition-src="compositions/s6-close.html" data-start="66.7" data-duration="38.94" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap data-width="1080" data-height="1350"></div>
+
+    <!-- Subtítulos quemados (data-track-kind="captions") -->
+    <div id="captions-01" class="caption-host" data-composition-id="captions-01" data-composition-src="compositions/captions-01.html" data-start="0.09" data-duration="5.57" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-02" class="caption-host" data-composition-id="captions-02" data-composition-src="compositions/captions-02.html" data-start="5.57" data-duration="3.73" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-03" class="caption-host" data-composition-id="captions-03" data-composition-src="compositions/captions-03.html" data-start="9.7" data-duration="6.79" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-04" class="caption-host" data-composition-id="captions-04" data-composition-src="compositions/captions-04.html" data-start="16.4" data-duration="4.51" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-05" class="caption-host" data-composition-id="captions-05" data-composition-src="compositions/captions-05.html" data-start="20.82" data-duration="6.31" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-06" class="caption-host" data-composition-id="captions-06" data-composition-src="compositions/captions-06.html" data-start="27.04" data-duration="6.03" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-07" class="caption-host" data-composition-id="captions-07" data-composition-src="compositions/captions-07.html" data-start="32.98" data-duration="3.69" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-08" class="caption-host" data-composition-id="captions-08" data-composition-src="compositions/captions-08.html" data-start="36.58" data-duration="4.74" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-09" class="caption-host" data-composition-id="captions-09" data-composition-src="compositions/captions-09.html" data-start="41.23" data-duration="4.65" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-10" class="caption-host" data-composition-id="captions-10" data-composition-src="compositions/captions-10.html" data-start="45.79" data-duration="5.89" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-11" class="caption-host" data-composition-id="captions-11" data-composition-src="compositions/captions-11.html" data-start="51.78" data-duration="5.72" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-12" class="caption-host" data-composition-id="captions-12" data-composition-src="compositions/captions-12.html" data-start="57.41" data-duration="5.49" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-13" class="caption-host" data-composition-id="captions-13" data-composition-src="compositions/captions-13.html" data-start="63.18" data-duration="6.3" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-14" class="caption-host" data-composition-id="captions-14" data-composition-src="compositions/captions-14.html" data-start="69.6" data-duration="3.83" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-15" class="caption-host" data-composition-id="captions-15" data-composition-src="compositions/captions-15.html" data-start="73.34" data-duration="4.78" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-16" class="caption-host" data-composition-id="captions-16" data-composition-src="compositions/captions-16.html" data-start="78.2" data-duration="6.02" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-17" class="caption-host" data-composition-id="captions-17" data-composition-src="compositions/captions-17.html" data-start="84.36" data-duration="5.41" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-18" class="caption-host" data-composition-id="captions-18" data-composition-src="compositions/captions-18.html" data-start="89.68" data-duration="6.17" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-19" class="caption-host" data-composition-id="captions-19" data-composition-src="compositions/captions-19.html" data-start="95.76" data-duration="4.7" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+    <div id="captions-20" class="caption-host" data-composition-id="captions-20" data-composition-src="compositions/captions-20.html" data-start="100.78" data-duration="2.82" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1350"></div>
+
+    <!-- Voz en off normalizada a -16 LUFS (ver scripts/build-voiceover.py) -->
+    <audio id="vo-01" class="clip" src="assets/vo-01.wav" data-start="0.15" data-duration="9.016" data-track-index="5" data-volume="0.708" preload="auto"></audio>
+    <audio id="vo-02" class="clip" src="assets/vo-02.wav" data-start="9.816" data-duration="13.107" data-track-index="5" data-volume="0.708" preload="auto"></audio>
+    <audio id="vo-03" class="clip" src="assets/vo-03.wav" data-start="23.573" data-duration="15.175" data-track-index="5" data-volume="0.708" preload="auto"></audio>
+    <audio id="vo-04" class="clip" src="assets/vo-04.wav" data-start="39.398" data-duration="15.587" data-track-index="5" data-volume="0.708" preload="auto"></audio>
+    <audio id="vo-05" class="clip" src="assets/vo-05.wav" data-start="55.635" data-duration="10.715" data-track-index="5" data-volume="0.708" preload="auto"></audio>
+    <audio id="vo-06" class="clip" src="assets/vo-06.wav" data-start="67.0" data-duration="36.44" data-track-index="5" data-volume="0.708" preload="auto"></audio>
+
+    <!-- Música ambiental y SFX sintetizados (ver scripts/build-music-sfx.py) -->
+    <audio id="music-bed" class="clip" src="assets/music-bed.wav" data-start="0" data-duration="105.64" data-track-index="7" data-volume="0.708" preload="auto"></audio>
+    <audio id="sfx-01" class="clip" src="assets/sfx-whoosh-1.wav" data-start="9.416" data-duration="0.55" data-track-index="6" data-volume="0.184" preload="auto"></audio>
+    <audio id="sfx-02" class="clip" src="assets/sfx-whoosh-1.wav" data-start="23.173" data-duration="0.55" data-track-index="6" data-volume="0.184" preload="auto"></audio>
+    <audio id="sfx-03" class="clip" src="assets/sfx-pop.wav" data-start="28.493" data-duration="0.16" data-track-index="6" data-volume="0.156" preload="auto"></audio>
+    <audio id="sfx-04" class="clip" src="assets/sfx-whoosh-1.wav" data-start="38.998" data-duration="0.55" data-track-index="6" data-volume="0.184" preload="auto"></audio>
+    <audio id="sfx-05" class="clip" src="assets/sfx-pop.wav" data-start="50.098" data-duration="0.16" data-track-index="6" data-volume="0.156" preload="auto"></audio>
+    <audio id="sfx-06" class="clip" src="assets/sfx-pop.wav" data-start="53.448" data-duration="0.16" data-track-index="6" data-volume="0.170" preload="auto"></audio>
+    <audio id="sfx-07" class="clip" src="assets/sfx-whoosh-1.wav" data-start="55.235" data-duration="0.55" data-track-index="6" data-volume="0.184" preload="auto"></audio>
+    <audio id="sfx-08" class="clip" src="assets/sfx-pop.wav" data-start="58.935" data-duration="0.16" data-track-index="6" data-volume="0.170" preload="auto"></audio>
+    <audio id="sfx-09" class="clip" src="assets/sfx-whoosh-1.wav" data-start="66.6" data-duration="0.55" data-track-index="6" data-volume="0.184" preload="auto"></audio>
+    <audio id="sfx-10" class="clip" src="assets/sfx-pop.wav" data-start="72.6" data-duration="0.16" data-track-index="6" data-volume="0.142" preload="auto"></audio>
+    <audio id="sfx-11" class="clip" src="assets/sfx-pop.wav" data-start="77.5" data-duration="0.16" data-track-index="6" data-volume="0.156" preload="auto"></audio>
+    <audio id="sfx-12" class="clip" src="assets/sfx-whoosh-2.wav" data-start="90.1" data-duration="0.65" data-track-index="6" data-volume="0.184" preload="auto"></audio>
+    <audio id="sfx-13" class="clip" src="assets/sfx-tick.wav" data-start="94.6" data-duration="0.06" data-track-index="6" data-volume="0.113" preload="auto"></audio>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const mainTl = gsap.timeline({ paused: true });
+
+    mainTl.set({}, {}, 105.64);
+    window.__timelines["main"] = mainTl;
+  </script>
+</body>
+</html>

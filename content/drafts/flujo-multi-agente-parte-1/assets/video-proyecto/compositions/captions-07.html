@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 150px;
+      display: flex;
+      justify-content: center;
+      padding: 0 96px;
+      text-align: center;
+    }
+    .cap-text {
+      display: inline-block;
+      max-width: 880px;
+      padding: 16px 26px 18px;
+      border-radius: 18px;
+      background: rgba(8, 11, 10, 0.90);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 45px;
+      font-weight: 600;
+      line-height: 1.20;
+      letter-spacing: -0.012em;
+      color: #f3f7f4;
+      text-wrap: balance;
+    }
+    .w {
+      display: inline-block;
+      opacity: 0.20;
+      transform: translateY(3px);
+      margin: 0 0.11em;
+      white-space: nowrap;
+    }
+    .w.hi {
+      color: #a8cfb5;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-07" data-width="1080" data-height="1350">
+    <div id="cap-07-a-clip" class="clip cap-wrap" data-start="0.04" data-duration="1.91" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-07-a" class="cap-text"><span id="w-07-a-0" class="w">calidad-precio</span> <span id="w-07-a-1" class="w">no</span> <span id="w-07-a-2" class="w">tiene</span> <span id="w-07-a-3" class="w">nada</span> <span id="w-07-a-4" class="w">que</span> <span id="w-07-a-5" class="w">envidiarle</span></div>
+    </div>
+    <div id="cap-07-b-clip" class="clip cap-wrap" data-start="1.96" data-duration="0.56" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-07-b" class="cap-text"><span id="w-07-b-0" class="w">a</span> <span id="w-07-b-1" class="w">Opus.</span></div>
+    </div>
+    <div id="cap-07-c-clip" class="clip cap-wrap" data-start="2.747" data-duration="0.883" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-07-c" class="cap-text"><span id="w-07-c-0" class="w">La</span> <span id="w-07-c-1" class="w">clave</span> <span id="w-07-c-2" class="w">es</span> <span id="w-07-c-3" class="w">que</span> <span id="w-07-c-4" class="w">el</span> <span id="w-07-c-5" class="w">orquestador</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#w-07-a-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-07-a-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.120);
+    tl.to("#w-07-a-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.120);
+    tl.to("#w-07-a-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.380);
+    tl.to("#w-07-a-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.550);
+    tl.to("#w-07-a-5", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.710);
+    tl.to("#cap-07-a", { opacity: 0, duration: 0.10, ease: "power2.in" }, 1.850);
+    tl.set("#cap-07-a", { opacity: 0 }, 1.950);
+    tl.to("#w-07-b-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.020);
+    tl.to("#w-07-b-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.060);
+    tl.to("#cap-07-b", { opacity: 0, duration: 0.10, ease: "power2.in" }, 2.420);
+    tl.set("#cap-07-b", { opacity: 0 }, 2.520);
+    tl.to("#w-07-c-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.807);
+    tl.to("#w-07-c-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.807);
+    tl.to("#w-07-c-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.870);
+    tl.to("#w-07-c-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.960);
+    tl.to("#w-07-c-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.020);
+    tl.to("#w-07-c-5", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.120);
+    tl.to("#cap-07-c", { opacity: 0, duration: 0.10, ease: "power2.in" }, 3.530);
+    tl.set("#cap-07-c", { opacity: 0 }, 3.630);
+
+    window.__timelines["captions-07"] = tl;
+  </script>
+</template>

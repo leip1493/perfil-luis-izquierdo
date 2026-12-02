@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 150px;
+      display: flex;
+      justify-content: center;
+      padding: 0 96px;
+      text-align: center;
+    }
+    .cap-text {
+      display: inline-block;
+      max-width: 880px;
+      padding: 16px 26px 18px;
+      border-radius: 18px;
+      background: rgba(8, 11, 10, 0.90);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 45px;
+      font-weight: 600;
+      line-height: 1.20;
+      letter-spacing: -0.012em;
+      color: #f3f7f4;
+      text-wrap: balance;
+    }
+    .w {
+      display: inline-block;
+      opacity: 0.20;
+      transform: translateY(3px);
+      margin: 0 0.11em;
+      white-space: nowrap;
+    }
+    .w.hi {
+      color: #a8cfb5;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-08" data-width="1080" data-height="1350">
+    <div id="cap-08-a-clip" class="clip cap-wrap" data-start="0.04" data-duration="1.47" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-08-a" class="cap-text"><span id="w-08-a-0" class="w">es</span> <span id="w-08-a-1" class="w">una</span> <span id="w-08-a-2" class="w">pieza</span> <span id="w-08-a-3" class="w">intercambiable</span> <span id="w-08-a-4" class="w">dentro</span></div>
+    </div>
+    <div id="cap-08-b-clip" class="clip cap-wrap" data-start="1.52" data-duration="0.82" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-08-b" class="cap-text"><span id="w-08-b-0" class="w">del</span> <span id="w-08-b-1" class="w">flujo.</span></div>
+    </div>
+    <div id="cap-08-c-clip" class="clip cap-wrap" data-start="2.758" data-duration="1.922" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-08-c" class="cap-text"><span id="w-08-c-0" class="w">Para</span> <span id="w-08-c-1" class="w">implementar,</span> <span id="w-08-c-2" class="w">investigar</span> <span id="w-08-c-3" class="w">y</span> <span id="w-08-c-4" class="w">ejecución</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#w-08-a-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-08-a-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.170);
+    tl.to("#w-08-a-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.370);
+    tl.to("#w-08-a-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.620);
+    tl.to("#w-08-a-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.270);
+    tl.to("#cap-08-a", { opacity: 0, duration: 0.10, ease: "power2.in" }, 1.410);
+    tl.set("#cap-08-a", { opacity: 0 }, 1.510);
+    tl.to("#w-08-b-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.580);
+    tl.to("#w-08-b-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.720);
+    tl.to("#cap-08-b", { opacity: 0, duration: 0.10, ease: "power2.in" }, 2.240);
+    tl.set("#cap-08-b", { opacity: 0 }, 2.340);
+    tl.to("#w-08-c-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.818);
+    tl.to("#w-08-c-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.950);
+    tl.to("#w-08-c-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 3.390);
+    tl.to("#w-08-c-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.070);
+    tl.to("#w-08-c-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.200);
+    tl.to("#cap-08-c", { opacity: 0, duration: 0.10, ease: "power2.in" }, 4.580);
+    tl.set("#cap-08-c", { opacity: 0 }, 4.680);
+
+    window.__timelines["captions-08"] = tl;
+  </script>
+</template>

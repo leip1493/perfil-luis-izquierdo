@@ -1,0 +1,1540 @@
+{
+  "source": "vo-full.wav",
+  "words": [
+    {
+      "text": "Cuando",
+      "start": 0.19,
+      "end": 0.45
+    },
+    {
+      "text": "Cloud",
+      "start": 0.45,
+      "end": 0.92
+    },
+    {
+      "text": "Code",
+      "start": 0.92,
+      "end": 1.19
+    },
+    {
+      "text": "dejó",
+      "start": 1.19,
+      "end": 1.44
+    },
+    {
+      "text": "de",
+      "start": 1.44,
+      "end": 1.57
+    },
+    {
+      "text": "funcionar",
+      "start": 1.57,
+      "end": 2.35
+    },
+    {
+      "text": "por",
+      "start": 2.35,
+      "end": 2.41
+    },
+    {
+      "text": "restricciones",
+      "start": 2.41,
+      "end": 2.99
+    },
+    {
+      "text": "regionales",
+      "start": 2.99,
+      "end": 3.44
+    },
+    {
+      "text": "en",
+      "start": 3.44,
+      "end": 3.53
+    },
+    {
+      "text": "Venezuela,",
+      "start": 3.53,
+      "end": 3.96
+    },
+    {
+      "text": "entendí",
+      "start": 4.24,
+      "end": 4.48
+    },
+    {
+      "text": "algo",
+      "start": 4.48,
+      "end": 4.78
+    },
+    {
+      "text": "de",
+      "start": 4.78,
+      "end": 4.93
+    },
+    {
+      "text": "inmediato",
+      "start": 4.93,
+      "end": 5.67
+    },
+    {
+      "text": "y",
+      "start": 5.67,
+      "end": 5.68
+    },
+    {
+      "text": "es",
+      "start": 5.68,
+      "end": 5.82
+    },
+    {
+      "text": "que",
+      "start": 5.82,
+      "end": 6.04
+    },
+    {
+      "text": "tenía",
+      "start": 6.04,
+      "end": 6.42
+    },
+    {
+      "text": "un",
+      "start": 6.42,
+      "end": 6.58
+    },
+    {
+      "text": "punto",
+      "start": 6.58,
+      "end": 7.0
+    },
+    {
+      "text": "único",
+      "start": 7.0,
+      "end": 7.33
+    },
+    {
+      "text": "de",
+      "start": 7.33,
+      "end": 7.48
+    },
+    {
+      "text": "fallo",
+      "start": 7.48,
+      "end": 7.92
+    },
+    {
+      "text": "en",
+      "start": 7.92,
+      "end": 8.05
+    },
+    {
+      "text": "mi",
+      "start": 8.05,
+      "end": 8.14
+    },
+    {
+      "text": "forma",
+      "start": 8.14,
+      "end": 8.46
+    },
+    {
+      "text": "de",
+      "start": 8.46,
+      "end": 8.52
+    },
+    {
+      "text": "trabajar.",
+      "start": 8.52,
+      "end": 9.14
+    },
+    {
+      "text": "Opus",
+      "start": 9.8,
+      "end": 9.8
+    },
+    {
+      "text": "y",
+      "start": 9.8,
+      "end": 9.8
+    },
+    {
+      "text": "el",
+      "start": 9.8,
+      "end": 9.99
+    },
+    {
+      "text": "sistema",
+      "start": 9.99,
+      "end": 10.41
+    },
+    {
+      "text": "de",
+      "start": 10.41,
+      "end": 10.59
+    },
+    {
+      "text": "Antropic",
+      "start": 10.59,
+      "end": 11.31
+    },
+    {
+      "text": "son",
+      "start": 11.31,
+      "end": 11.58
+    },
+    {
+      "text": "excelentes,",
+      "start": 11.58,
+      "end": 12.66
+    },
+    {
+      "text": "no",
+      "start": 12.66,
+      "end": 12.84
+    },
+    {
+      "text": "hay",
+      "start": 12.84,
+      "end": 13.11
+    },
+    {
+      "text": "duda",
+      "start": 13.11,
+      "end": 13.47
+    },
+    {
+      "text": "de",
+      "start": 13.47,
+      "end": 13.65
+    },
+    {
+      "text": "ello,",
+      "start": 13.65,
+      "end": 14.28
+    },
+    {
+      "text": "pero",
+      "start": 14.4,
+      "end": 14.6
+    },
+    {
+      "text": "en",
+      "start": 14.6,
+      "end": 14.76
+    },
+    {
+      "text": "vez",
+      "start": 14.76,
+      "end": 15.0
+    },
+    {
+      "text": "de",
+      "start": 15.0,
+      "end": 15.16
+    },
+    {
+      "text": "forzar",
+      "start": 15.16,
+      "end": 15.64
+    },
+    {
+      "text": "el",
+      "start": 15.64,
+      "end": 15.84
+    },
+    {
+      "text": "acceso,",
+      "start": 15.84,
+      "end": 16.5
+    },
+    {
+      "text": "decidí",
+      "start": 16.5,
+      "end": 16.93
+    },
+    {
+      "text": "soltar",
+      "start": 16.93,
+      "end": 17.38
+    },
+    {
+      "text": "y",
+      "start": 17.38,
+      "end": 17.45
+    },
+    {
+      "text": "diseñar",
+      "start": 17.45,
+      "end": 17.96
+    },
+    {
+      "text": "un",
+      "start": 17.96,
+      "end": 18.11
+    },
+    {
+      "text": "flux",
+      "start": 18.11,
+      "end": 18.41
+    },
+    {
+      "text": "multiagente",
+      "start": 18.41,
+      "end": 19.31
+    },
+    {
+      "text": "desacoplado.",
+      "start": 19.31,
+      "end": 20.18
+    },
+    {
+      "text": "Básicamente",
+      "start": 20.74,
+      "end": 20.92
+    },
+    {
+      "text": "separar",
+      "start": 20.92,
+      "end": 21.19
+    },
+    {
+      "text": "la",
+      "start": 21.19,
+      "end": 21.29
+    },
+    {
+      "text": "orquestación",
+      "start": 21.29,
+      "end": 21.96
+    },
+    {
+      "text": "de",
+      "start": 21.96,
+      "end": 22.18
+    },
+    {
+      "text": "la",
+      "start": 22.18,
+      "end": 22.18
+    },
+    {
+      "text": "ejecución.",
+      "start": 22.18,
+      "end": 22.92
+    },
+    {
+      "text": "Como",
+      "start": 23.52,
+      "end": 23.52
+    },
+    {
+      "text": "orquestador,",
+      "start": 23.52,
+      "end": 23.96
+    },
+    {
+      "text": "actualmente",
+      "start": 23.96,
+      "end": 24.71
+    },
+    {
+      "text": "utilizo",
+      "start": 24.71,
+      "end": 25.08
+    },
+    {
+      "text": "Antigravity",
+      "start": 25.08,
+      "end": 25.74
+    },
+    {
+      "text": "en",
+      "start": 25.74,
+      "end": 25.87
+    },
+    {
+      "text": "la",
+      "start": 25.87,
+      "end": 25.98
+    },
+    {
+      "text": "CLI",
+      "start": 25.98,
+      "end": 26.16
+    },
+    {
+      "text": "con",
+      "start": 26.16,
+      "end": 26.34
+    },
+    {
+      "text": "mi",
+      "start": 26.34,
+      "end": 26.46
+    },
+    {
+      "text": "suscripción",
+      "start": 26.46,
+      "end": 27.14
+    },
+    {
+      "text": "de",
+      "start": 27.14,
+      "end": 27.33
+    },
+    {
+      "text": "Google",
+      "start": 27.33,
+      "end": 27.76
+    },
+    {
+      "text": "y",
+      "start": 27.86,
+      "end": 27.94
+    },
+    {
+      "text": "su",
+      "start": 27.94,
+      "end": 28.06
+    },
+    {
+      "text": "modelo",
+      "start": 28.06,
+      "end": 28.68
+    },
+    {
+      "text": "neón",
+      "start": 28.68,
+      "end": 29.06
+    },
+    {
+      "text": "es",
+      "start": 29.06,
+      "end": 29.26
+    },
+    {
+      "text": "el",
+      "start": 29.26,
+      "end": 29.55
+    },
+    {
+      "text": "que",
+      "start": 29.55,
+      "end": 29.76
+    },
+    {
+      "text": "razona,",
+      "start": 29.76,
+      "end": 30.56
+    },
+    {
+      "text": "planifica",
+      "start": 30.56,
+      "end": 31.46
+    },
+    {
+      "text": "y",
+      "start": 31.46,
+      "end": 31.57
+    },
+    {
+      "text": "revisa",
+      "start": 31.57,
+      "end": 32.22
+    },
+    {
+      "text": "que",
+      "start": 32.22,
+      "end": 32.42
+    },
+    {
+      "text": "en",
+      "start": 32.42,
+      "end": 32.55
+    },
+    {
+      "text": "relación",
+      "start": 32.55,
+      "end": 33.08
+    },
+    {
+      "text": "calidad-precio",
+      "start": 33.08,
+      "end": 34.1
+    },
+    {
+      "text": "no",
+      "start": 34.1,
+      "end": 34.1
+    },
+    {
+      "text": "tienen",
+      "start": 34.1,
+      "end": 34.36
+    },
+    {
+      "text": "nada",
+      "start": 34.36,
+      "end": 34.53
+    },
+    {
+      "text": "que",
+      "start": 34.53,
+      "end": 34.69
+    },
+    {
+      "text": "enviarle",
+      "start": 34.69,
+      "end": 35.0
+    },
+    {
+      "text": "a",
+      "start": 35.0,
+      "end": 35.04
+    },
+    {
+      "text": "Opus.",
+      "start": 35.04,
+      "end": 35.4
+    },
+    {
+      "text": "La",
+      "start": 35.76,
+      "end": 35.76
+    },
+    {
+      "text": "clave",
+      "start": 35.76,
+      "end": 35.85
+    },
+    {
+      "text": "es",
+      "start": 35.85,
+      "end": 35.94
+    },
+    {
+      "text": "que",
+      "start": 35.94,
+      "end": 36.0
+    },
+    {
+      "text": "el",
+      "start": 36.0,
+      "end": 36.1
+    },
+    {
+      "text": "orquestador",
+      "start": 36.1,
+      "end": 36.68
+    },
+    {
+      "text": "es",
+      "start": 36.68,
+      "end": 36.75
+    },
+    {
+      "text": "una",
+      "start": 36.75,
+      "end": 36.95
+    },
+    {
+      "text": "pieza",
+      "start": 36.95,
+      "end": 37.2
+    },
+    {
+      "text": "intercambiable",
+      "start": 37.2,
+      "end": 37.85
+    },
+    {
+      "text": "dentro",
+      "start": 37.85,
+      "end": 38.16
+    },
+    {
+      "text": "del",
+      "start": 38.16,
+      "end": 38.3
+    },
+    {
+      "text": "flujo.",
+      "start": 38.3,
+      "end": 38.82
+    },
+    {
+      "text": "Para",
+      "start": 39.34,
+      "end": 39.53
+    },
+    {
+      "text": "implementar,",
+      "start": 39.53,
+      "end": 39.97
+    },
+    {
+      "text": "investigar",
+      "start": 39.97,
+      "end": 40.65
+    },
+    {
+      "text": "y",
+      "start": 40.65,
+      "end": 40.78
+    },
+    {
+      "text": "ejecución",
+      "start": 40.78,
+      "end": 41.33
+    },
+    {
+      "text": "de",
+      "start": 41.33,
+      "end": 41.44
+    },
+    {
+      "text": "test,",
+      "start": 41.44,
+      "end": 41.97
+    },
+    {
+      "text": "delegué",
+      "start": 41.97,
+      "end": 42.37
+    },
+    {
+      "text": "el",
+      "start": 42.37,
+      "end": 42.49
+    },
+    {
+      "text": "trabajo",
+      "start": 42.49,
+      "end": 42.93
+    },
+    {
+      "text": "pesado",
+      "start": 42.93,
+      "end": 43.31
+    },
+    {
+      "text": "a",
+      "start": 43.31,
+      "end": 43.37
+    },
+    {
+      "text": "Open",
+      "start": 43.37,
+      "end": 43.62
+    },
+    {
+      "text": "Code,",
+      "start": 43.62,
+      "end": 43.92
+    },
+    {
+      "text": "modelos",
+      "start": 44.36,
+      "end": 44.54
+    },
+    {
+      "text": "de",
+      "start": 44.54,
+      "end": 44.55
+    },
+    {
+      "text": "peso",
+      "start": 44.55,
+      "end": 44.83
+    },
+    {
+      "text": "abierto",
+      "start": 44.83,
+      "end": 45.32
+    },
+    {
+      "text": "en",
+      "start": 45.32,
+      "end": 45.46
+    },
+    {
+      "text": "su",
+      "start": 45.46,
+      "end": 45.6
+    },
+    {
+      "text": "tier",
+      "start": 45.6,
+      "end": 45.89
+    },
+    {
+      "text": "gratuito",
+      "start": 45.89,
+      "end": 46.44
+    },
+    {
+      "text": "y",
+      "start": 46.44,
+      "end": 46.51
+    },
+    {
+      "text": "la",
+      "start": 46.51,
+      "end": 46.71
+    },
+    {
+      "text": "suscripción",
+      "start": 46.71,
+      "end": 47.42
+    },
+    {
+      "text": "de",
+      "start": 47.42,
+      "end": 47.57
+    },
+    {
+      "text": "Open",
+      "start": 47.57,
+      "end": 47.84
+    },
+    {
+      "text": "Code",
+      "start": 47.84,
+      "end": 48.17
+    },
+    {
+      "text": "Go,",
+      "start": 48.17,
+      "end": 48.42
+    },
+    {
+      "text": "siempre",
+      "start": 48.8,
+      "end": 48.98
+    },
+    {
+      "text": "vigilando",
+      "start": 48.98,
+      "end": 49.25
+    },
+    {
+      "text": "que",
+      "start": 49.25,
+      "end": 49.39
+    },
+    {
+      "text": "tengan",
+      "start": 49.39,
+      "end": 49.72
+    },
+    {
+      "text": "políticas",
+      "start": 49.72,
+      "end": 50.24
+    },
+    {
+      "text": "de",
+      "start": 50.24,
+      "end": 50.27
+    },
+    {
+      "text": "cera",
+      "start": 50.27,
+      "end": 50.47
+    },
+    {
+      "text": "retención",
+      "start": 50.47,
+      "end": 50.92
+    },
+    {
+      "text": "de",
+      "start": 50.92,
+      "end": 51.02
+    },
+    {
+      "text": "datos.",
+      "start": 51.02,
+      "end": 51.52
+    },
+    {
+      "text": "Y",
+      "start": 51.88,
+      "end": 51.88
+    },
+    {
+      "text": "para",
+      "start": 51.88,
+      "end": 51.98
+    },
+    {
+      "text": "la",
+      "start": 51.98,
+      "end": 52.06
+    },
+    {
+      "text": "ejecución",
+      "start": 52.06,
+      "end": 52.58
+    },
+    {
+      "text": "de",
+      "start": 52.58,
+      "end": 52.8
+    },
+    {
+      "text": "testing",
+      "start": 52.8,
+      "end": 53.19
+    },
+    {
+      "text": "rápido",
+      "start": 53.19,
+      "end": 53.67
+    },
+    {
+      "text": "me",
+      "start": 53.67,
+      "end": 53.73
+    },
+    {
+      "text": "apoyo",
+      "start": 53.73,
+      "end": 54.07
+    },
+    {
+      "text": "en",
+      "start": 54.07,
+      "end": 54.23
+    },
+    {
+      "text": "Juni",
+      "start": 54.23,
+      "end": 54.5
+    },
+    {
+      "text": "de",
+      "start": 54.5,
+      "end": 54.64
+    },
+    {
+      "text": "JetBrains.",
+      "start": 54.64,
+      "end": 55.52
+    },
+    {
+      "text": "¿Y",
+      "start": 55.58,
+      "end": 55.71
+    },
+    {
+      "text": "cómo",
+      "start": 55.71,
+      "end": 55.89
+    },
+    {
+      "text": "conecto",
+      "start": 55.89,
+      "end": 56.44
+    },
+    {
+      "text": "todo",
+      "start": 56.44,
+      "end": 56.57
+    },
+    {
+      "text": "esto",
+      "start": 56.57,
+      "end": 56.82
+    },
+    {
+      "text": "sin",
+      "start": 56.82,
+      "end": 57.0
+    },
+    {
+      "text": "volverme",
+      "start": 57.0,
+      "end": 57.51
+    },
+    {
+      "text": "loco",
+      "start": 57.51,
+      "end": 57.73
+    },
+    {
+      "text": "entre",
+      "start": 57.73,
+      "end": 58.04
+    },
+    {
+      "text": "tantas",
+      "start": 58.04,
+      "end": 58.41
+    },
+    {
+      "text": "terminales?",
+      "start": 58.41,
+      "end": 59.28
+    },
+    {
+      "text": "Pues",
+      "start": 59.62,
+      "end": 59.77
+    },
+    {
+      "text": "utilizo",
+      "start": 59.77,
+      "end": 59.96
+    },
+    {
+      "text": "Herder.",
+      "start": 59.96,
+      "end": 60.54
+    },
+    {
+      "text": "Antigravity",
+      "start": 61.06,
+      "end": 61.31
+    },
+    {
+      "text": "planifica",
+      "start": 61.31,
+      "end": 61.98
+    },
+    {
+      "text": "y",
+      "start": 61.98,
+      "end": 62.01
+    },
+    {
+      "text": "orquesta,",
+      "start": 62.01,
+      "end": 62.74
+    },
+    {
+      "text": "y",
+      "start": 63.28,
+      "end": 63.28
+    },
+    {
+      "text": "Herder",
+      "start": 63.28,
+      "end": 63.46
+    },
+    {
+      "text": "coordina",
+      "start": 63.46,
+      "end": 63.64
+    },
+    {
+      "text": "a",
+      "start": 63.64,
+      "end": 63.73
+    },
+    {
+      "text": "los",
+      "start": 63.73,
+      "end": 63.88
+    },
+    {
+      "text": "ejecutores",
+      "start": 63.88,
+      "end": 64.48
+    },
+    {
+      "text": "en",
+      "start": 64.48,
+      "end": 64.72
+    },
+    {
+      "text": "paralelo",
+      "start": 64.72,
+      "end": 65.08
+    },
+    {
+      "text": "dentro",
+      "start": 65.08,
+      "end": 65.45
+    },
+    {
+      "text": "del",
+      "start": 65.45,
+      "end": 65.62
+    },
+    {
+      "text": "mismo",
+      "start": 65.62,
+      "end": 65.93
+    },
+    {
+      "text": "flujo.",
+      "start": 65.93,
+      "end": 66.52
+    },
+    {
+      "text": "Cuando",
+      "start": 66.9,
+      "end": 67.05
+    },
+    {
+      "text": "desacoplas",
+      "start": 67.05,
+      "end": 67.49
+    },
+    {
+      "text": "la",
+      "start": 67.49,
+      "end": 67.61
+    },
+    {
+      "text": "orquestación",
+      "start": 67.61,
+      "end": 68.35
+    },
+    {
+      "text": "de",
+      "start": 68.35,
+      "end": 68.47
+    },
+    {
+      "text": "la",
+      "start": 68.47,
+      "end": 68.59
+    },
+    {
+      "text": "ejecución,",
+      "start": 68.59,
+      "end": 69.32
+    },
+    {
+      "text": "de",
+      "start": 69.7,
+      "end": 69.7
+    },
+    {
+      "text": "verdad",
+      "start": 69.7,
+      "end": 69.84
+    },
+    {
+      "text": "que",
+      "start": 69.84,
+      "end": 69.88
+    },
+    {
+      "text": "no",
+      "start": 69.88,
+      "end": 69.93
+    },
+    {
+      "text": "hay",
+      "start": 69.93,
+      "end": 70.07
+    },
+    {
+      "text": "ningún",
+      "start": 70.07,
+      "end": 70.36
+    },
+    {
+      "text": "proveedor",
+      "start": 70.36,
+      "end": 70.79
+    },
+    {
+      "text": "que",
+      "start": 70.79,
+      "end": 70.93
+    },
+    {
+      "text": "te",
+      "start": 70.93,
+      "end": 71.14
+    },
+    {
+      "text": "frene.",
+      "start": 71.14,
+      "end": 71.46
+    },
+    {
+      "text": "Hace",
+      "start": 72.0,
+      "end": 72.11
+    },
+    {
+      "text": "poco",
+      "start": 72.11,
+      "end": 72.18
+    },
+    {
+      "text": "lo",
+      "start": 72.18,
+      "end": 72.27
+    },
+    {
+      "text": "puse",
+      "start": 72.27,
+      "end": 72.59
+    },
+    {
+      "text": "a",
+      "start": 72.59,
+      "end": 72.67
+    },
+    {
+      "text": "prueba,",
+      "start": 72.67,
+      "end": 73.44
+    },
+    {
+      "text": "me",
+      "start": 73.44,
+      "end": 73.49
+    },
+    {
+      "text": "puse",
+      "start": 73.49,
+      "end": 73.75
+    },
+    {
+      "text": "a",
+      "start": 73.75,
+      "end": 73.78
+    },
+    {
+      "text": "implementar",
+      "start": 73.78,
+      "end": 74.34
+    },
+    {
+      "text": "directo",
+      "start": 74.34,
+      "end": 74.76
+    },
+    {
+      "text": "sin",
+      "start": 74.76,
+      "end": 74.87
+    },
+    {
+      "text": "delegar,",
+      "start": 74.87,
+      "end": 75.3
+    },
+    {
+      "text": "y",
+      "start": 75.7,
+      "end": 75.7
+    },
+    {
+      "text": "me",
+      "start": 75.7,
+      "end": 75.7
+    },
+    {
+      "text": "comí",
+      "start": 75.7,
+      "end": 75.88
+    },
+    {
+      "text": "toda",
+      "start": 75.88,
+      "end": 76.0
+    },
+    {
+      "text": "la",
+      "start": 76.0,
+      "end": 76.15
+    },
+    {
+      "text": "cuota",
+      "start": 76.15,
+      "end": 76.45
+    },
+    {
+      "text": "semanal",
+      "start": 76.45,
+      "end": 76.89
+    },
+    {
+      "text": "de",
+      "start": 76.89,
+      "end": 77.14
+    },
+    {
+      "text": "Antigravity,",
+      "start": 77.14,
+      "end": 77.96
+    },
+    {
+      "text": "faltándome",
+      "start": 78.3,
+      "end": 78.6
+    },
+    {
+      "text": "unos",
+      "start": 78.6,
+      "end": 78.86
+    },
+    {
+      "text": "cuantos",
+      "start": 78.86,
+      "end": 79.31
+    },
+    {
+      "text": "días",
+      "start": 79.31,
+      "end": 79.57
+    },
+    {
+      "text": "para",
+      "start": 79.57,
+      "end": 79.83
+    },
+    {
+      "text": "el",
+      "start": 79.83,
+      "end": 79.96
+    },
+    {
+      "text": "renie.",
+      "start": 79.96,
+      "end": 80.56
+    },
+    {
+      "text": "Realmente",
+      "start": 80.88,
+      "end": 81.24
+    },
+    {
+      "text": "pude",
+      "start": 81.24,
+      "end": 81.48
+    },
+    {
+      "text": "haber",
+      "start": 81.48,
+      "end": 81.78
+    },
+    {
+      "text": "cambiado",
+      "start": 81.78,
+      "end": 82.26
+    },
+    {
+      "text": "el",
+      "start": 82.26,
+      "end": 82.38
+    },
+    {
+      "text": "orquestador",
+      "start": 82.38,
+      "end": 83.04
+    },
+    {
+      "text": "usando",
+      "start": 83.04,
+      "end": 83.46
+    },
+    {
+      "text": "Open",
+      "start": 83.46,
+      "end": 83.64
+    },
+    {
+      "text": "Code,",
+      "start": 83.64,
+      "end": 84.06
+    },
+    {
+      "text": "pero",
+      "start": 84.46,
+      "end": 84.65
+    },
+    {
+      "text": "realmente",
+      "start": 84.65,
+      "end": 85.07
+    },
+    {
+      "text": "es",
+      "start": 85.07,
+      "end": 85.22
+    },
+    {
+      "text": "que",
+      "start": 85.22,
+      "end": 85.45
+    },
+    {
+      "text": "Neon",
+      "start": 85.45,
+      "end": 85.75
+    },
+    {
+      "text": "razona",
+      "start": 85.75,
+      "end": 86.24
+    },
+    {
+      "text": "muy",
+      "start": 86.24,
+      "end": 86.45
+    },
+    {
+      "text": "bien",
+      "start": 86.45,
+      "end": 86.81
+    },
+    {
+      "text": "y",
+      "start": 86.81,
+      "end": 86.82
+    },
+    {
+      "text": "no",
+      "start": 86.82,
+      "end": 86.97
+    },
+    {
+      "text": "quería",
+      "start": 86.97,
+      "end": 87.44
+    },
+    {
+      "text": "perderlo.",
+      "start": 87.44,
+      "end": 88.38
+    },
+    {
+      "text": "Así",
+      "start": 88.74,
+      "end": 88.74
+    },
+    {
+      "text": "que",
+      "start": 88.74,
+      "end": 88.92
+    },
+    {
+      "text": "aproveché",
+      "start": 88.92,
+      "end": 89.23
+    },
+    {
+      "text": "que",
+      "start": 89.23,
+      "end": 89.4
+    },
+    {
+      "text": "mi",
+      "start": 89.4,
+      "end": 89.51
+    },
+    {
+      "text": "flujo",
+      "start": 89.51,
+      "end": 89.78
+    },
+    {
+      "text": "estaba",
+      "start": 89.78,
+      "end": 90.18
+    },
+    {
+      "text": "desacoplado",
+      "start": 90.18,
+      "end": 90.8
+    },
+    {
+      "text": "para",
+      "start": 90.8,
+      "end": 91.05
+    },
+    {
+      "text": "enchufar",
+      "start": 91.05,
+      "end": 91.54
+    },
+    {
+      "text": "Gemini",
+      "start": 91.54,
+      "end": 91.98
+    },
+    {
+      "text": "y",
+      "start": 91.98,
+      "end": 91.99
+    },
+    {
+      "text": "duplicar",
+      "start": 91.99,
+      "end": 92.48
+    },
+    {
+      "text": "prácticamente",
+      "start": 92.48,
+      "end": 93.31
+    },
+    {
+      "text": "mi",
+      "start": 93.31,
+      "end": 93.44
+    },
+    {
+      "text": "cuota.",
+      "start": 93.44,
+      "end": 94.04
+    },
+    {
+      "text": "Si",
+      "start": 94.42,
+      "end": 94.6
+    },
+    {
+      "text": "quieres",
+      "start": 94.6,
+      "end": 94.68
+    },
+    {
+      "text": "ver",
+      "start": 94.68,
+      "end": 94.89
+    },
+    {
+      "text": "cómo",
+      "start": 94.89,
+      "end": 95.18
+    },
+    {
+      "text": "lo",
+      "start": 95.18,
+      "end": 95.34
+    },
+    {
+      "text": "hice,",
+      "start": 95.34,
+      "end": 95.86
+    },
+    {
+      "text": "nos",
+      "start": 95.86,
+      "end": 95.95
+    },
+    {
+      "text": "vemos",
+      "start": 95.95,
+      "end": 96.2
+    },
+    {
+      "text": "en",
+      "start": 96.2,
+      "end": 96.41
+    },
+    {
+      "text": "la",
+      "start": 96.41,
+      "end": 96.43
+    },
+    {
+      "text": "parte",
+      "start": 96.43,
+      "end": 96.77
+    },
+    {
+      "text": "2.",
+      "start": 96.77,
+      "end": 97.06
+    },
+    {
+      "text": "Realmente",
+      "start": 97.44,
+      "end": 97.69
+    },
+    {
+      "text": "agradecido",
+      "start": 97.69,
+      "end": 98.4
+    },
+    {
+      "text": "por",
+      "start": 98.4,
+      "end": 98.63
+    },
+    {
+      "text": "que",
+      "start": 98.63,
+      "end": 98.88
+    },
+    {
+      "text": "hayas",
+      "start": 98.88,
+      "end": 99.22
+    },
+    {
+      "text": "llegado",
+      "start": 99.22,
+      "end": 99.66
+    },
+    {
+      "text": "hasta",
+      "start": 99.66,
+      "end": 100.07
+    },
+    {
+      "text": "acá.",
+      "start": 100.07,
+      "end": 100.3
+    },
+    {
+      "text": "Y",
+      "start": 100.88,
+      "end": 100.88
+    },
+    {
+      "text": "bueno,",
+      "start": 100.88,
+      "end": 100.88
+    },
+    {
+      "text": "te",
+      "start": 100.88,
+      "end": 100.95
+    },
+    {
+      "text": "leo",
+      "start": 100.95,
+      "end": 101.06
+    },
+    {
+      "text": "en",
+      "start": 101.06,
+      "end": 101.11
+    },
+    {
+      "text": "los",
+      "start": 101.11,
+      "end": 101.27
+    },
+    {
+      "text": "comentarios.",
+      "start": 101.27,
+      "end": 102.08
+    },
+    {
+      "text": "Gracias,",
+      "start": 102.64,
+      "end": 102.82
+    },
+    {
+      "text": "nos",
+      "start": 102.82,
+      "end": 102.84
+    },
+    {
+      "text": "leemos.",
+      "start": 102.84,
+      "end": 103.44
+    }
+  ]
+}

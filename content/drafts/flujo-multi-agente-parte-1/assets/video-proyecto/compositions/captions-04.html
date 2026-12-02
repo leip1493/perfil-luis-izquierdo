@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 150px;
+      display: flex;
+      justify-content: center;
+      padding: 0 96px;
+      text-align: center;
+    }
+    .cap-text {
+      display: inline-block;
+      max-width: 880px;
+      padding: 16px 26px 18px;
+      border-radius: 18px;
+      background: rgba(8, 11, 10, 0.90);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 45px;
+      font-weight: 600;
+      line-height: 1.20;
+      letter-spacing: -0.012em;
+      color: #f3f7f4;
+      text-wrap: balance;
+    }
+    .w {
+      display: inline-block;
+      opacity: 0.20;
+      transform: translateY(3px);
+      margin: 0 0.11em;
+      white-space: nowrap;
+    }
+    .w.hi {
+      color: #a8cfb5;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-04" data-width="1080" data-height="1350">
+    <div id="cap-04-a-clip" class="clip cap-wrap" data-start="0.04" data-duration="1.9" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-04-a" class="cap-text"><span id="w-04-a-0" class="w">decidí</span> <span id="w-04-a-1" class="w">soltar</span> <span id="w-04-a-2" class="w">y</span> <span id="w-04-a-3" class="w">diseñar</span> <span id="w-04-a-4" class="w">un</span> <span id="w-04-a-5" class="w">flujo</span></div>
+    </div>
+    <div id="cap-04-b-clip" class="clip cap-wrap" data-start="1.95" data-duration="1.93" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-04-b" class="cap-text"><span id="w-04-b-0" class="w">multi-agente</span> <span id="w-04-b-1" class="w">desacoplado.</span></div>
+    </div>
+    <div id="cap-04-c-clip" class="clip cap-wrap" data-start="3.9" data-duration="0.55" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-04-c" class="cap-text"><span id="w-04-c-0" class="w">Básicamente,</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#w-04-a-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-04-a-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.530);
+    tl.to("#w-04-a-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.980);
+    tl.to("#w-04-a-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.050);
+    tl.to("#w-04-a-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.560);
+    tl.to("#w-04-a-5", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.710);
+    tl.to("#cap-04-a", { opacity: 0, duration: 0.10, ease: "power2.in" }, 1.840);
+    tl.set("#cap-04-a", { opacity: 0 }, 1.940);
+    tl.to("#w-04-b-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.010);
+    tl.to("#w-04-b-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.910);
+    tl.to("#cap-04-b", { opacity: 0, duration: 0.10, ease: "power2.in" }, 3.780);
+    tl.set("#cap-04-b", { opacity: 0 }, 3.880);
+    tl.to("#w-04-c-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 4.340);
+    tl.to("#cap-04-c", { opacity: 0, duration: 0.10, ease: "power2.in" }, 4.350);
+    tl.set("#cap-04-c", { opacity: 0 }, 4.450);
+
+    window.__timelines["captions-04"] = tl;
+  </script>
+</template>

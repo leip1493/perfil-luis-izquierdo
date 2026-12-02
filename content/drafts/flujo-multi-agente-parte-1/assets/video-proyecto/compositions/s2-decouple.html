@@ -1,0 +1,278 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #eef3ef;
+    }
+    .topline {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8db89a;
+    }
+    .topline .left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topline .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8db89a;
+      box-shadow: 0 0 14px 3px rgba(141, 184, 154, 0.45);
+    }
+    .topline .num {
+      color: #d8b374;
+    }
+    .title {
+      position: absolute;
+      left: 108px;
+      top: 188px;
+      width: 864px;
+      font-size: 66px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: #f4f9f5;
+    }
+    .title .brain {
+      color: #a8cfb5;
+    }
+    .title .hands {
+      color: #d8b374;
+    }
+    .note {
+      position: absolute;
+      left: 108px;
+      top: 356px;
+      width: 864px;
+      font-size: 25px;
+      line-height: 1.35;
+      color: #9fb0a5;
+    }
+    .note .hi {
+      color: #d8ecdf;
+      font-weight: 600;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+    }
+    .layer {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      height: 214px;
+      padding: 32px 40px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(23, 32, 27, 0.96) 0%, rgba(12, 17, 14, 0.96) 100%);
+      border: 1px solid rgba(141, 184, 154, 0.28);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .layer.brain-layer {
+      top: 430px;
+    }
+    .layer.hands-layer {
+      top: 780px;
+      border-color: rgba(216, 179, 116, 0.30);
+    }
+    .layer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8db89a;
+    }
+    .hands-layer .layer-tag {
+      color: #d8b374;
+    }
+    .layer-title {
+      margin-top: 10px;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #f2f7f3;
+    }
+    .layer-desc {
+      margin-top: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      color: #9fb0a5;
+    }
+    .connector {
+      position: absolute;
+      left: 539px;
+      top: 650px;
+      width: 2px;
+      height: 124px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(141, 184, 154, 0.62) 0 10px,
+        transparent 10px 20px
+      );
+      transform-origin: 50% 0%;
+    }
+    .connector-label {
+      position: absolute;
+      left: 440px;
+      top: 692px;
+      width: 200px;
+      padding: 8px 0;
+      text-align: center;
+      background: #0f1411;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8db89a;
+      border-top: 1px solid rgba(141, 184, 154, 0.2);
+      border-bottom: 1px solid rgba(141, 184, 154, 0.2);
+    }
+    .split-flash {
+      position: absolute;
+      left: 110px;
+      top: 706px;
+      width: 860px;
+      height: 2px;
+      background: #8db89a;
+      transform-origin: 50% 50%;
+      box-shadow: 0 0 22px rgba(141, 184, 154, 0.7);
+    }
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(760px 560px at 50% 16%, rgba(33, 74, 54, 0.52), transparent 72%),
+        radial-gradient(520px 420px at 88% 86%, rgba(109, 152, 123, 0.14), transparent 72%),
+        radial-gradient(480px 380px at 8% 70%, rgba(33, 74, 54, 0.26), transparent 72%),
+        linear-gradient(165deg, #0f1211 0%, #0b0f0d 58%, #121814 100%);
+    }
+    .scene-bg .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(141, 184, 154, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 184, 154, 0.075) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+      -webkit-mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+    }
+    .scene-bg .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(760px 820px at 50% 46%, transparent 40%, rgba(5, 8, 6, 0.72) 100%);
+    }
+    .scene-content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .layer-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .layer-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1350" data-scene-duration="13.757" data-exit-fade="0.2">
+    <div class="scene-bg">
+      <div class="grid"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+    <div id="s2-top-clip" class="clip" data-start="0" data-duration="13.757">
+      <div id="s2-top" class="topline">
+        <span class="left"><span class="dot"></span>Flujo multi-agente · Parte 1</span>
+        <span class="num">02 / 06</span>
+      </div>
+    </div>
+
+    <div id="s2-title-clip" class="clip" data-start="0.05" data-duration="13.707">
+      <div id="s2-title" class="title">
+        Separa la <span class="brain">orquestación</span><br />
+        de la <span class="hands">ejecución</span>.
+      </div>
+      <div id="s2-note" class="note">
+        Mismo principio que en arquitectura de software: <span class="hi">desacoplar</span>.
+      </div>
+    </div>
+
+    <div id="s2-stage-clip" class="clip stage" data-start="0" data-duration="13.757" data-layout-allow-overlap>
+      <div id="s2-brain" class="layer brain-layer">
+        <div class="layer-tag"><span>ORQUESTACIÓN</span></div>
+        <div class="layer-title"><img class="layer-logo" src="assets/logos/antigravity.svg" alt="" />Antigravity</div>
+        <div class="layer-desc">decide · planifica · revisa</div>
+      </div>
+
+      <div id="s2-hands" class="layer hands-layer">
+        <div class="layer-tag"><span>EJECUCIÓN</span></div>
+        <div class="layer-title"><img class="layer-logo" src="assets/logos/opencode.svg" alt="" />OpenCode</div>
+        <div class="layer-desc">implementa · investiga · testea</div>
+      </div>
+
+      <div id="s2-connector" class="connector"></div>
+      <div id="s2-connector-label" class="connector-label">contrato</div>
+      <div id="s2-flash" class="split-flash"></div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const sceneEl = document.getElementById("root");
+    const sceneDur = parseFloat(sceneEl.dataset.sceneDuration || "0");
+    const exitFade = parseFloat(sceneEl.dataset.exitFade || "0.20");
+    tl.fromTo(".scene-content", { opacity: 0, y: 26, scale: 1.006 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "power2.out" }, 0);
+    if (sceneDur > exitFade) {
+      tl.to(".scene-content", { opacity: 0, y: -14, scale: 0.982,
+        duration: exitFade, ease: "power2.in" }, sceneDur - exitFade);
+    }
+
+    tl.fromTo("#s2-top", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 0.02);
+    tl.fromTo("#s2-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.08);
+    tl.fromTo("#s2-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.44, ease: "power2.out" }, 1.2);
+
+    tl.fromTo("#s2-brain", { opacity: 0, y: 178, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: "power3.out" }, 0.32);
+    tl.fromTo("#s2-hands", { opacity: 0, y: -178, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: "power3.out" }, 0.42);
+    tl.fromTo("#s2-flash", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.out" }, 0.95);
+    tl.to("#s2-flash", { opacity: 0, duration: 0.4, ease: "power2.in" }, 1.3);
+
+    tl.fromTo("#s2-connector", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power2.out" }, 2.0);
+    tl.fromTo("#s2-connector-label", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 2.3);
+
+    tl.to("#s2-brain", { borderColor: "rgba(141, 184, 154, 0.62)", duration: 0.4 }, 10.6);
+    tl.to("#s2-hands", { borderColor: "rgba(216, 179, 116, 0.62)", duration: 0.4 }, 10.6);
+    tl.to("#s2-connector-label", { color: "#d8ecdf", duration: 0.3 }, 10.6);
+
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

@@ -9,6 +9,13 @@ Backlog rápido de temas, series y ganchos para LinkedIn y artículos. Cuando un
   - Flujo dev-friendly sin perder lo de Google ($0, Sheets, auth): `clasp`, módulos (`src/` + `dev/`), vista previa local, TDD (`node:test`), Husky/CI, entornos `/dev` → `/exec` sin cambiar URL y agente con reglas definidas.
   - Enfoque inclusivo para perfiles no-dev + repositorio plantilla como CTA.
 
+- **Flujo multi-agente sin vendor lock-in — Parte 1** (`content/drafts/flujo-multi-agente-parte-1/` · **listo para publicar**)
+  - Video de motion graphics + voice-off (`1:45`): cómo separé la *orquestación* de la *ejecución* tras el bloqueo de Claude Code en Venezuela — **Antigravity CLI + Neon** como orquestador, **OpenCode** + **Junie** como ejecutores y **Herdr** como coordinador.
+  - Entregables listos: `.mp4`, `.srt`, miniatura y copy de LinkedIn; queda publicar.
+
+- **Flujo multi-agente sin vendor lock-in — Parte 2** (`content/drafts/flujo-multi-agente-parte-2/` · *pendiente de Parte 1*)
+  - Video demo híbrido (65–80 s) + post: al agotarse la cuota semanal de Antigravity CLI, construir un servidor MCP local para **Herdr** (con OpenCode + **DeepSeek 4.1**) y conectarlo a la **app de escritorio de Gemini** (cuota independiente con Neon, Hydrogen, Argon y Carbon) para duplicar la cuota manteniendo el mismo workflow.
+
 ## Backlog
 
 - _Agrega aquí nuevas ideas con 1–2 líneas de contexto y el gancho principal._

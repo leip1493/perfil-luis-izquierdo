@@ -1,0 +1,391 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #eef3ef;
+    }
+    .topline {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8db89a;
+    }
+    .topline .left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topline .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8db89a;
+      box-shadow: 0 0 14px 3px rgba(141, 184, 154, 0.45);
+    }
+    .topline .num {
+      color: #d8b374;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+    }
+    .status {
+      position: absolute;
+      left: 108px;
+      top: 188px;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 22px 13px;
+      border-radius: 999px;
+      background: rgba(33, 74, 54, 0.55);
+      border: 1px solid rgba(141, 184, 154, 0.48);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #d8ecdf;
+    }
+    .check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #6d987b;
+      color: #0f1211;
+    }
+    .mini-flow {
+      position: absolute;
+      left: 108px;
+      top: 276px;
+      width: 864px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .mini-node {
+      flex: 1;
+      padding: 16px 12px;
+      text-align: center;
+      border-radius: 16px;
+      background: rgba(18, 25, 21, 0.84);
+      border: 1px solid rgba(109, 152, 123, 0.30);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #dbe8df;
+      white-space: nowrap;
+    }
+    .mini-node.amber {
+      border-color: rgba(216, 179, 116, 0.45);
+      color: #d8b374;
+    }
+    .mini-arrow {
+      font-size: 22px;
+      color: #8fa397;
+    }
+    .quota {
+      position: absolute;
+      left: 108px;
+      top: 426px;
+      width: 864px;
+      height: 222px;
+      padding: 26px 34px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(23, 32, 27, 0.96) 0%, rgba(12, 17, 14, 0.96) 100%);
+      border: 1px solid rgba(141, 184, 154, 0.28);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .quota-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9fb0a5;
+    }
+    .quota-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 26px;
+    }
+    .quota-track {
+      flex: 1;
+      height: 34px;
+      border-radius: 999px;
+      background: #1a241f;
+      border: 1px solid rgba(109, 152, 123, 0.24);
+      overflow: hidden;
+    }
+    .quota-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d8b374, #c99a4f);
+      transform-origin: 0% 50%;
+      box-shadow: 0 0 24px rgba(216, 179, 116, 0.35);
+    }
+    .quota-value {
+      min-width: 120px;
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 42px;
+      font-weight: 700;
+      color: #d8b374;
+    }
+    .quota-note {
+      margin-top: 16px;
+      font-size: 23px;
+      color: #9fb0a5;
+    }
+    .final-card {
+      position: absolute;
+      left: 108px;
+      top: 370px;
+      width: 864px;
+      padding: 42px 46px 38px;
+      border-radius: 30px;
+      background:
+        radial-gradient(520px 240px at 18% 0%, rgba(216, 179, 116, 0.14), transparent 72%),
+        radial-gradient(420px 220px at 88% 100%, rgba(109, 152, 123, 0.14), transparent 72%),
+        linear-gradient(160deg, rgba(25, 31, 27, 0.98) 0%, rgba(11, 15, 13, 0.98) 100%);
+      border: 1px solid rgba(216, 179, 116, 0.45);
+      box-shadow:
+        0 34px 96px rgba(0, 0, 0, 0.62),
+        0 0 48px rgba(216, 179, 116, 0.10);
+    }
+    .final-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .final-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(216, 179, 116, 0.14);
+      border: 1px solid rgba(216, 179, 116, 0.45);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d8b374;
+    }
+    .final-mcp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(18, 26, 22, 0.92);
+      border: 1px solid rgba(141, 184, 154, 0.34);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #dbe8df;
+    }
+    .final-mcp-pill img {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .final-mcp-pill .mcp-sep {
+      color: #d8b374;
+    }
+    .final-title {
+      margin-top: 28px;
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #f4f9f5;
+    }
+    .final-title .arrow {
+      color: #d8b374;
+      display: inline-block;
+    }
+    .final-divider {
+      margin-top: 30px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(216, 179, 116, 0.45), rgba(141, 184, 154, 0.18), transparent);
+    }
+    .signature {
+      margin-top: 22px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      color: #9cb0a3;
+    }
+    .signature .sep {
+      color: #d8b374;
+      margin: 0 10px;
+    }
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(760px 560px at 50% 16%, rgba(33, 74, 54, 0.52), transparent 72%),
+        radial-gradient(520px 420px at 88% 86%, rgba(109, 152, 123, 0.14), transparent 72%),
+        radial-gradient(480px 380px at 8% 70%, rgba(33, 74, 54, 0.26), transparent 72%),
+        linear-gradient(165deg, #0f1211 0%, #0b0f0d 58%, #121814 100%);
+    }
+    .scene-bg .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(141, 184, 154, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 184, 154, 0.075) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+      -webkit-mask-image: radial-gradient(720px 760px at 50% 44%, rgba(0,0,0,0.9), transparent 78%);
+    }
+    .scene-bg .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(760px 820px at 50% 46%, transparent 40%, rgba(5, 8, 6, 0.72) 100%);
+    }
+    .scene-content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .mini-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      vertical-align: -5px;
+      margin-right: 5px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1350" data-scene-duration="38.94" data-exit-fade="0.85">
+    <div class="scene-bg">
+      <div class="grid"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+    <div id="s6-top-clip" class="clip" data-start="0" data-duration="38.94">
+      <div id="s6-top" class="topline">
+        <span class="left"><span class="dot"></span>Flujo multi-agente · Parte 1</span>
+        <span class="num">06 / 06</span>
+      </div>
+    </div>
+
+    <div id="s6-stage-clip" class="clip stage" data-start="0" data-duration="38.94" data-layout-allow-overlap>
+      <div id="s6-status" class="status">
+        <span class="check">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12l5 5L20 6"></path>
+          </svg>
+        </span>
+        Flujo desacoplado
+      </div>
+
+      <div id="s6-mini" class="mini-flow">
+        <div class="mini-node"><img class="mini-logo" src="assets/logos/antigravity.svg" alt="" />Antigravity · Neon</div>
+        <span class="mini-arrow">→</span>
+        <div class="mini-node amber"><img class="mini-logo" src="assets/logos/herdr.svg" alt="" />Herdr</div>
+        <span class="mini-arrow">→</span>
+        <div class="mini-node"><img class="mini-logo" src="assets/logos/opencode.svg" alt="" /><img class="mini-logo" src="assets/logos/junie.svg" alt="" />OpenCode + Junie</div>
+      </div>
+
+      <div id="s6-quota" class="quota">
+        <div class="quota-label">Cuota semanal · Antigravity</div>
+        <div class="quota-row">
+          <div class="quota-track">
+            <div id="s6-quota-fill" class="quota-fill"></div>
+          </div>
+          <div id="s6-quota-value" class="quota-value">100%</div>
+        </div>
+        <div id="s6-quota-note" class="quota-note">Se agotó en plena semana.</div>
+      </div>
+    </div>
+
+    <div id="s6-final-clip" class="clip" data-start="23.4" data-duration="15.54" data-layout-allow-occlusion>
+      <div id="s6-final" class="final-card">
+        <div class="final-top">
+          <div id="s6-final-tag" class="final-tag">Próximamente · Parte 2</div>
+          <div id="s6-final-mcp" class="final-mcp-pill">
+            <img src="assets/logos/gemini.svg" alt="" />
+            <span>MCP</span>
+            <span class="mcp-sep">→</span>
+            <img src="assets/logos/herdr.svg?v=final" alt="" />
+            <span>Herdr</span>
+          </div>
+        </div>
+        <div id="s6-final-title" class="final-title">
+          Cómo dupliqué mi cuota armando un MCP para Herdr <span id="s6-final-arrow" class="arrow">→</span>
+        </div>
+        <div id="s6-final-divider" class="final-divider"></div>
+        <div id="s6-signature" class="signature">
+          Luis Izquierdo<span class="sep">·</span>Senior Software Engineer
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const sceneEl = document.getElementById("root");
+    const sceneDur = parseFloat(sceneEl.dataset.sceneDuration || "0");
+    const exitFade = parseFloat(sceneEl.dataset.exitFade || "0.85");
+    tl.fromTo(".scene-content", { opacity: 0, y: 26, scale: 1.006 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "power2.out" }, 0);
+    if (sceneDur > exitFade) {
+      tl.to(".scene-content", { opacity: 0,
+        duration: exitFade, ease: "power1.inOut" }, sceneDur - exitFade);
+    }
+
+    tl.fromTo("#s6-top", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 0.02);
+    tl.fromTo("#s6-status", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.44, ease: "power2.out" }, 0.12);
+    tl.fromTo("#s6-mini", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.44, ease: "power2.out" }, 0.5);
+
+    tl.fromTo("#s6-quota", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power2.out" }, 5.9);
+    tl.fromTo("#s6-quota-fill", { scaleX: 1 }, { scaleX: 0, duration: 1.2, ease: "power2.inOut" }, 9.6);
+    tl.set("#s6-quota-value", { innerText: "0%" }, 10.8);
+    tl.fromTo("#s6-quota-value", { scale: 1 }, { scale: 1.14, duration: 0.18, ease: "power2.out" }, 10.8);
+    tl.to("#s6-quota-value", { scale: 1, duration: 0.22, ease: "power2.inOut" }, 10.98);
+    tl.fromTo("#s6-quota-note", { opacity: 0.55 }, { opacity: 1, color: "#d8b374", duration: 0.4 }, 11.2);
+
+    // Transición orgánica hacia la tarjeta protagonista de la Parte 2
+    tl.to(["#s6-status", "#s6-mini", "#s6-quota"], {
+      opacity: 0,
+      y: -24,
+      duration: 0.55,
+      stagger: 0.06,
+      ease: "power2.inOut"
+    }, 22.2);
+
+    tl.fromTo("#s6-final", { opacity: 0, y: 24, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power2.out" }, 23.4);
+    tl.fromTo("#s6-final-tag", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 23.57);
+    tl.fromTo("#s6-final-mcp", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 23.69);
+    tl.fromTo("#s6-final-title", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.50, ease: "power2.out" }, 23.83);
+    tl.fromTo("#s6-final-divider", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 24.1);
+    tl.fromTo("#s6-signature", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 24.2);
+    tl.to("#s6-final-arrow", { x: 8, duration: 0.55, ease: "power1.inOut", yoyo: true, repeat: 1 }, 27.9);
+
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

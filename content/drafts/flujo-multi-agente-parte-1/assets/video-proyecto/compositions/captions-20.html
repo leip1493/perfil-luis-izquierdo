@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 150px;
+      display: flex;
+      justify-content: center;
+      padding: 0 96px;
+      text-align: center;
+    }
+    .cap-text {
+      display: inline-block;
+      max-width: 880px;
+      padding: 16px 26px 18px;
+      border-radius: 18px;
+      background: rgba(8, 11, 10, 0.90);
+      border: 1px solid rgba(141, 184, 154, 0.30);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 45px;
+      font-weight: 600;
+      line-height: 1.20;
+      letter-spacing: -0.012em;
+      color: #f3f7f4;
+      text-wrap: balance;
+    }
+    .w {
+      display: inline-block;
+      opacity: 0.20;
+      transform: translateY(3px);
+      margin: 0 0.11em;
+      white-space: nowrap;
+    }
+    .w.hi {
+      color: #a8cfb5;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-20" data-width="1080" data-height="1350">
+    <div id="cap-20-a-clip" class="clip cap-wrap" data-start="0.04" data-duration="1.36" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-20-a" class="cap-text"><span id="w-20-a-0" class="w">Y</span> <span id="w-20-a-1" class="w">bueno,</span> <span id="w-20-a-2" class="w">te</span> <span id="w-20-a-3" class="w">leo</span> <span id="w-20-a-4" class="w">en</span> <span id="w-20-a-5" class="w">los</span> <span id="w-20-a-6" class="w">comentarios.</span></div>
+    </div>
+    <div id="cap-20-b-clip" class="clip cap-wrap" data-start="1.8" data-duration="0.96" data-layout-allow-occlusion data-layout-allow-caption-zone>
+      <div id="cap-20-b" class="cap-text"><span id="w-20-b-0" class="w">Gracias,</span> <span id="w-20-b-1" class="w">nos</span> <span id="w-20-b-2" class="w">leemos.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#w-20-a-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-20-a-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-20-a-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.100);
+    tl.to("#w-20-a-3", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.170);
+    tl.to("#w-20-a-4", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.280);
+    tl.to("#w-20-a-5", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.330);
+    tl.to("#w-20-a-6", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.490);
+    tl.to("#cap-20-a", { opacity: 0, duration: 0.10, ease: "power2.in" }, 1.300);
+    tl.set("#cap-20-a", { opacity: 0 }, 1.400);
+    tl.to("#w-20-b-0", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 1.860);
+    tl.to("#w-20-b-1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.040);
+    tl.to("#w-20-b-2", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.060);
+    tl.to("#cap-20-b", { opacity: 0, duration: 0.10, ease: "power2.in" }, 2.660);
+    tl.set("#cap-20-b", { opacity: 0 }, 2.760);
+
+    window.__timelines["captions-20"] = tl;
+  </script>
+</template>

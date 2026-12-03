@@ -14,13 +14,14 @@ Backlog rápido de temas, series y ganchos para LinkedIn y artículos. Cuando un
 
 ## Publicados (`content/published/`)
 
+- **Hasta “el árabe” se pasa a Rust: mi historia con Laravel** (`content/published/2026-12-laravel-rust-nostalgia/` · publicado `2026-12-03`)
+  - Post + GIF animado: del Laravel 5 LTS en Sublime Text al anuncio de Laravel Rust, con el cubo saltando de PHP a Rust.
+  - Enlace: https://lnkd.in/p/em_iXPia
+
 - **Flujo multi-agente sin vendor lock-in — Parte 1** (`content/published/2026-12-flujo-multi-agente-parte-1/` · publicado `2026-12-02`)
   - Video de motion graphics + voice-off (`1:45`): cómo separé la *orquestación* de la *ejecución* tras el bloqueo de Claude Code en Venezuela — **Antigravity CLI + Neon** como orquestador, **OpenCode** + **Junie** como ejecutores y **Herdr** como coordinador.
   - Enlace: https://lnkd.in/p/e-cT96Wh
 
 ## Backlog
 
-- **Laravel Rust: de escuchar “el árabe” en la uni a querer volver a Rust** (`content/drafts/laravel-rust-nostalgia/post.md` · *idea*)
-  - Post + imagen de transiciones (Sublime Text + Laravel 5 LTS → Agentes IA + Laravel Rust) a partir de la beta pública de Laravel Rust anunciada el `2026-12-01`.
-  - Gancho jocoso: hoy la programación parece tener dos bandos, los que *vibe-codean* y los que migran todo a Rust; y justo Laravel se suma al segundo.
-  - Cierre: nostalgia de Eloquent, la tentación de acoplarse al framework y las ganas de reencontrarme con Rust en un paradigma sin clases.
+- _Agrega aquí nuevas ideas con 1–2 líneas de contexto y el gancho principal._

@@ -1,11 +1,13 @@
 ---
 title: "De escuchar “el árabe” en la uni a querer volver a Rust: mi historia con Laravel"
 series: "Laravel Rust"
-status: draft
+status: published
 format: "post + imagen de transiciones"
 topic: "Laravel Rust, nostalgia y crecimiento como ingeniero"
 platform: linkedin
 created_at: "2026-12-03"
+published_at: "2026-12-03"
+linkedin_url: "https://lnkd.in/p/em_iXPia"
 tags:
   - Laravel
   - Rust

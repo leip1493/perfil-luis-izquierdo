@@ -1,5 +1,30 @@
 [
   {
+    "id": "activity-20",
+    "type": "post",
+    "author": "Luis Izquierdo",
+    "authorRole": "Senior Software Engineer",
+    "publishedAt": "2026-12-03",
+    "dateLabel": "3 dic 2026",
+    "title": "Hasta “el árabe” se pasa a Rust: mi historia con Laravel",
+    "summary": "Anécdota personal sobre mis inicios con Laravel 5 LTS en Sublime Text, lo fácil que es acoplarse al framework y las ganas de retomar Rust tras el anuncio de Laravel Rust.",
+    "thumbnail": "content/published/2026-12-laravel-rust-nostalgia/assets/transicion-laravel-rust.png",
+    "mediaBadge": "GIF · Transición",
+    "tags": [
+      "Laravel",
+      "Rust",
+      "SoftwareEngineering",
+      "AgenticAI",
+      "Backend"
+    ],
+    "reactions": null,
+    "comments": null,
+    "reposts": null,
+    "impressions": null,
+    "link": "https://lnkd.in/p/em_iXPia",
+    "content": "Hoy parece que la programación se divide en dos: los que están haciendo apps vibe-codeando y los que están migrando todo a Rust.\n\nEl 1 de diciembre Taylor Otwell anunció la beta de Laravel Rust, y la verdad me dio nostalgia.\n\nLaravel fue el primer framework que usé. Yo venía de PHP básico en la universidad y recuerdo cuando un compañero hablaba de Laravel y yo entendía \"el árabe\", porque ni siquiera sabía qué era un framework.\n\nTiempo después, en mis pasantías, me tocó trabajar con Laravel 5 (LTS) aprendiendo desde cero con cursos en YouTube y Udemy. No entendía bien qué eran rutas, controladores, modelos ni qué era Eloquent; solo veía que definías algo y mágicamente te traía los datos. Ni siquiera sabía paginar bien, me traía todos los registros y ya. Lo más complicado en ese entonces era montar el servidor.\n\nAdemás programaba en Sublime Text, sin IntelliSense ni sugerencias de métodos, así que tocaba leer la documentación sí o sí. En ese momento me parecía demasiado, pero años después ayudando a una colega confirmé lo buena e intuitiva que era. Hoy le pasas la documentación a la IA y resuelves, y encima Laravel Rust ya viene pensado para trabajar con agentes.\n\nCon los años mi stack me llevó por otro camino, pero le guardo mucho cariño a Laravel y a Eloquent. También veo algo que antes no notaba: lo fácil que es trabajar muy acoplado al framework, como hacer consultas directo en el controller (justo lo que hacía al empezar).\n\nAntes de todo este boom de la IA yo estaba estudiando Rust. Ver que mi primer framework da este paso me da ganas de retomarlo y ver cómo se acomoda a un paradigma sin clases, tan distinto a PHP.\n\nDejo los enlaces al anuncio oficial de Laravel Rust en el primer comentario por si quieres darle un vistazo.\n\n¿Cuál fue tu primer framework y qué recuerdas de esa etapa?\n\n#Laravel #Rust #SoftwareEngineering #AgenticAI #Backend"
+  },
+  {
     "id": "activity-19",
     "type": "post",
     "author": "Luis Izquierdo",
@@ -297,30 +322,5 @@
     "impressions": null,
     "link": null,
     "content": "La app del súper ya funciona con Google Sheets e IA. El siguiente problema no es la app: es el flujo de trabajo cuando copiar y pegar código en Apps Script deja de escalar.\n\nEn esta parte voy a mostrar cómo monté un entorno dev-friendly sin perder nada de Google: clasp, módulos en src/ y dev/, vista previa local, pruebas con node:test, Husky y CI, entornos /dev → /exec sin cambiar la URL y un agente con reglas definidas.\n\nTodo sigue costando $0 y el enfoque está pensado también para perfiles no-dev, con un repositorio plantilla como CTA.\n\nSe publica primero en LinkedIn."
-  },
-  {
-    "id": "wip-3",
-    "type": "wip",
-    "author": "Luis Izquierdo",
-    "authorRole": "Senior Software Engineer",
-    "publishedAt": null,
-    "dateLabel": "Idea en curso",
-    "title": "Laravel Rust: de escuchar “el árabe” en la uni a querer volver a Rust",
-    "summary": "Nostalgia de Laravel 5 LTS en Sublime Text, la tentación del acoplamiento y la curiosidad por ver cómo encaja Laravel en un paradigma sin clases.",
-    "thumbnail": null,
-    "mediaBadge": "Post · Borrador",
-    "tags": [
-      "Laravel",
-      "Rust",
-      "SoftwareEngineering",
-      "AgenticAI",
-      "Trayectoria"
-    ],
-    "reactions": null,
-    "comments": null,
-    "reposts": null,
-    "impressions": null,
-    "link": null,
-    "content": "Cuando un compañero de la universidad hablaba de Laravel, yo escuchaba “el árabe”: no sabía qué era un framework. Mi primer trabajo real fue Laravel 5 LTS desde cero, en Sublime Text, sin IntelliSense y con la documentación como única red de seguridad.\n\nAños después, con la primera beta pública de Laravel Rust y su enfoque para agentes, me tocó mirar atrás: sigo queriendo a Eloquent, pero hoy veo lo fácil que es acoplarse de más al framework.\n\nAntes del boom de la IA ya estaba estudiando Rust, así que esta nota es nostalgia, sí, pero también es la excusa para volver a encontrarme con los dos mundos y ver cómo encaja su filosofía sin clases.\n\nSe publica primero en LinkedIn."
   }
 ]

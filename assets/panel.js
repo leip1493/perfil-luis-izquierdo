@@ -294,11 +294,22 @@
     return raw;
   }
 
+  function activityTags(tags) {
+    return Array.isArray(tags) && tags.length ? `
+      <div class="activity-tags" style="margin-bottom: 12px;">
+        ${tags.slice(0, 5).map((tag) => `<span class="activity-tag">#${escapeHtml(tag)}</span>`).join("")}
+      </div>
+    ` : "";
+  }
+
   function renderActivity() {
     const container = $("#activityGrid");
     if (!container) return;
 
-    container.innerHTML = ACTIVITY.slice(0, 8).map((post) => {
+    const published = ACTIVITY.filter((post) => post.type !== "wip");
+    const wip = ACTIVITY.filter((post) => post.type === "wip");
+
+    container.innerHTML = published.slice(0, 8).map((post) => {
       const tags = Array.isArray(post.tags) ? post.tags : [];
       const metrics = [];
       if (post.reactions != null) metrics.push(`${post.reactions} reacciones`);
@@ -337,6 +348,46 @@
         </article>
       `;
     }).join("");
+
+    renderActivityWip(wip);
+  }
+
+  function renderActivityWip(wip) {
+    const section = $("#activityWip");
+    const grid = $("#activityWipGrid");
+    if (!section || !grid) return;
+
+    if (!wip.length) {
+      section.hidden = true;
+      grid.innerHTML = "";
+      return;
+    }
+
+    grid.innerHTML = wip.map((post) => {
+      const tags = Array.isArray(post.tags) ? post.tags : [];
+
+      return `
+        <article class="activity-card is-wip">
+          <div>
+            <div class="activity-meta">
+              <span>${escapeHtml(post.dateLabel || "En progreso")}</span>
+              <span>${escapeHtml(post.mediaBadge || "Próximamente")}</span>
+            </div>
+            <h3 class="activity-title">${escapeHtml(post.title)}</h3>
+            <p class="activity-summary">${escapeHtml(post.summary)}</p>
+          </div>
+          <div>
+            ${activityTags(tags)}
+            <div class="activity-footer">
+              <span class="activity-metrics">Próximamente en LinkedIn</span>
+              <span class="activity-wip-pill">En preparación</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    section.hidden = false;
   }
 
   function renderContact() {

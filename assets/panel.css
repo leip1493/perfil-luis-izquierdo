@@ -1225,6 +1225,66 @@ ol {
   color: var(--muted);
 }
 
+/* En preparación (WIP) */
+.activity-wip {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.activity-wip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.activity-wip-title {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.activity-wip-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+.activity-wip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.activity-card.is-wip {
+  background: var(--surface);
+  border-style: dashed;
+  border-color: rgba(109, 152, 123, 0.34);
+}
+
+.activity-card.is-wip .activity-meta span:first-child {
+  color: var(--lichen);
+}
+
+.activity-wip-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(109, 152, 123, 0.45);
+  background: var(--moss-soft);
+  color: var(--moss);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* 6. CONTACTO TAB */
 .contact-grid {
   display: grid;
@@ -1399,6 +1459,7 @@ ol {
 
   .projects-grid,
   .activity-grid,
+  .activity-wip-grid,
   .stack-groups,
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

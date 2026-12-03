@@ -354,46 +354,88 @@
     return raw;
   }
 
-  function renderActivity() {
-    const query = normalize(activityQuery.trim());
-    const items = ACTIVITY.filter((item) => {
-      return !query || normalize(`${item.title} ${item.summary} ${item.content} ${item.author} ${item.tags.join(" ")}`).includes(query);
-    });
+  function activityMatches(item, query) {
+    const tags = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+    return !query || normalize(`${item.title} ${item.summary} ${item.content || ""} ${item.author || ""} ${tags}`).includes(query);
+  }
 
-    $("#activityCount").textContent = `Mostrando ${items.length} de ${ACTIVITY.length} publicaciones propias · datos públicos de LinkedIn`;
-    if (!items.length) {
-      $("#activityGrid").innerHTML = `<div class="empty-state">No hay publicaciones que coincidan con “${escapeHtml(activityQuery)}”.</div>`;
-      return;
-    }
+  function activityCard(item) {
+    const isWip = item.type === "wip";
+    const tags = Array.isArray(item.tags) ? item.tags : [];
+    const hasLink = Boolean(item.link);
+    const typeLabel = isWip ? "En preparación" : item.type === "post" ? "Publicación propia" : "Compartido";
+    const typeIcon = isWip ? "pen" : item.type === "post" ? "pen" : "repeat";
 
-    $("#activityGrid").innerHTML = items.map((item) => `
-      <article class="activity-card" data-type="${escapeHtml(item.type)}" data-activity-id="${escapeHtml(item.id)}">
+    const thumb = item.thumbnail ? `
+      ${hasLink
+        ? `<a class="activity-thumb" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(item.title)} en LinkedIn">`
+        : `<div class="activity-thumb">`}
+        <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        ${item.mediaBadge ? `<span class="activity-thumb-badge">${escapeHtml(item.mediaBadge)}</span>` : ""}
+      ${hasLink ? "</a>" : "</div>"}
+    ` : "";
+
+    const footerRight = isWip
+      ? `${item.content ? `<button class="activity-expand" type="button" data-expand-activity="${escapeHtml(item.id)}" aria-expanded="false" aria-controls="body-${escapeHtml(item.id)}">Ver adelanto ${icon("chevronDown")}</button>` : ""}
+         <span class="activity-wip-pill">Próximamente</span>`
+      : (item.content
+        ? `<button class="activity-expand" type="button" data-expand-activity="${escapeHtml(item.id)}" aria-expanded="false" aria-controls="body-${escapeHtml(item.id)}">Leer publicación ${icon("chevronDown")}</button>`
+        : "");
+
+    return `
+      <article class="activity-card${isWip ? " is-wip" : ""}" data-type="${escapeHtml(item.type)}" data-activity-id="${escapeHtml(item.id)}">
         <div class="activity-top">
-          <span class="activity-type ${item.type === "repost" ? "repost" : ""}">${icon(item.type === "post" ? "pen" : "repeat")}${item.type === "post" ? "Publicación propia" : "Compartido"}</span>
+          <span class="activity-type ${isWip ? "wip" : item.type === "repost" ? "repost" : ""}">${icon(typeIcon)}${typeLabel}</span>
           <span class="activity-date">${escapeHtml(formatActivityDate(item))}</span>
         </div>
         <div class="activity-author">
           <span class="author-avatar">${escapeHtml(initials(item.author))}</span>
           <div><strong>${escapeHtml(item.author)}</strong><small>${escapeHtml(item.authorRole)}</small></div>
         </div>
-        ${item.thumbnail ? `
-          <a class="activity-thumb" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(item.title)} en LinkedIn">
-            <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy">
-            ${item.mediaBadge ? `<span class="activity-thumb-badge">${escapeHtml(item.mediaBadge)}</span>` : ""}
-          </a>
-        ` : ""}
+        ${thumb}
         <h3>${escapeHtml(item.title)}</h3>
         <p class="activity-summary">${escapeHtml(item.summary)}</p>
-        ${item.tags.length ? `<div class="activity-tags">${item.tags.map((tag) => `<span class="activity-tag">#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+        ${tags.length ? `<div class="activity-tags">${tags.map((tag) => `<span class="activity-tag">#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
         <div class="activity-footer">
           <div class="activity-stats">${activityStats(item)}</div>
-          <button class="activity-expand" type="button" data-expand-activity="${escapeHtml(item.id)}" aria-expanded="false" aria-controls="body-${escapeHtml(item.id)}">Leer publicación ${icon("chevronDown")}</button>
+          ${footerRight}
         </div>
-        <div class="activity-body" id="body-${escapeHtml(item.id)}" hidden>
-          <p>${linkify(item.content)}</p>
-        </div>
+        ${item.content ? `
+          <div class="activity-body" id="body-${escapeHtml(item.id)}" hidden>
+            <p>${linkify(item.content)}</p>
+          </div>
+        ` : ""}
       </article>
-    `).join("");
+    `;
+  }
+
+  function renderActivity() {
+    const query = normalize(activityQuery.trim());
+    const matches = ACTIVITY.filter((item) => activityMatches(item, query));
+    const published = matches.filter((item) => item.type !== "wip");
+    const wip = matches.filter((item) => item.type === "wip");
+    const totalPublished = ACTIVITY.filter((item) => item.type !== "wip").length;
+    const totalWip = ACTIVITY.length - totalPublished;
+
+    const countParts = [`${published.length} de ${totalPublished} publicaciones`];
+    if (totalWip) countParts.push(`${wip.length} de ${totalWip} en preparación`);
+    $("#activityCount").textContent = `Mostrando ${countParts.join(" · ")} · datos públicos de LinkedIn`;
+
+    $("#activityGrid").innerHTML = published.length
+      ? published.map(activityCard).join("")
+      : `<div class="empty-state">No hay publicaciones que coincidan con “${escapeHtml(activityQuery)}”.</div>`;
+
+    const wipSection = $("#activityWip");
+    const wipGrid = $("#activityWipGrid");
+    if (wipSection && wipGrid) {
+      if (wip.length) {
+        wipGrid.innerHTML = wip.map(activityCard).join("");
+        wipSection.hidden = false;
+      } else {
+        wipGrid.innerHTML = "";
+        wipSection.hidden = true;
+      }
+    }
   }
 
   function openProject(index) {
@@ -491,16 +533,24 @@
       activityQuery = event.target.value;
       renderActivity();
     });
-    $("#activityGrid").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-expand-activity]");
-      if (!button) return;
-      const card = button.closest(".activity-card");
-      const body = $("#body-" + button.dataset.expandActivity);
-      const isOpen = card.classList.toggle("is-open");
-      if (body) body.hidden = !isOpen;
-      button.setAttribute("aria-expanded", String(isOpen));
-      button.innerHTML = isOpen ? `Cerrar ${icon("chevronDown")}` : `Leer publicación ${icon("chevronDown")}`;
-    });
+
+    const bindExpander = (container) => {
+      container.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-expand-activity]");
+        if (!button) return;
+        const card = button.closest(".activity-card");
+        const body = $("#body-" + button.dataset.expandActivity);
+        const isOpen = card.classList.toggle("is-open");
+        if (body) body.hidden = !isOpen;
+        button.setAttribute("aria-expanded", String(isOpen));
+        const label = card.classList.contains("is-wip") ? "Ver adelanto" : "Leer publicación";
+        button.innerHTML = isOpen ? `Cerrar ${icon("chevronDown")}` : `${label} ${icon("chevronDown")}`;
+      });
+    };
+
+    bindExpander($("#activityGrid"));
+    const wipGrid = $("#activityWipGrid");
+    if (wipGrid) bindExpander(wipGrid);
   }
 
   function initFlow() {

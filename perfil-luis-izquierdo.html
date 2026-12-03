@@ -2182,6 +2182,79 @@ ol {
   word-break: break-word;
 }
 
+/* En preparación (WIP) */
+.activity-wip {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.activity-wip-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.activity-wip-head .section-index {
+  margin: 0 0 8px;
+}
+
+.activity-wip-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.activity-wip-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+}
+
+.activity-wip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.activity-card.is-wip {
+  background: var(--bg-elevated);
+  border-style: dashed;
+  border-color: rgba(109, 152, 123, 0.34);
+}
+
+.activity-card.is-wip .activity-date {
+  color: var(--lichen);
+}
+
+.activity-type.wip {
+  color: var(--moss);
+}
+
+.activity-wip-pill {
+  padding: 4px 10px;
+  border: 1px dashed rgba(109, 152, 123, 0.45);
+  border-radius: 999px;
+  background: var(--moss-soft);
+  color: var(--moss);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.activity-card.is-wip .activity-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .empty-state {
   grid-column: 1 / -1;
   padding: 28px;
@@ -2561,6 +2634,7 @@ ol {
   .impact-grid,
   .projects-grid,
   .activity-grid,
+  .activity-wip-grid,
   .certifications-grid,
   .principles-grid {
     grid-template-columns: 1fr;
@@ -3979,6 +4053,81 @@ window.ACTIVITY_DATA = [
     "impressions": 2968,
     "link": "https://www.linkedin.com/in/luis-enrique-izquierdo-pe%C3%B1a/",
     "content": "Hoy cierro una etapa de casi 2 años y abro la búsqueda de mi próximo desafío en remoto como Senior Software Engineer. 🚀\nEn este tiempo formé parte de Backoffice Core, construyendo desde cero la plataforma de backoffice multi-tenant sobre la que trabajaban los squads de todo el grupo. Me llevo resultados de los que estoy muy orgulloso:\n📦 El Backoffice Manager llevó la integración de un módulo de una semana a menos de 30 minutos, autogestionado por cada equipo, y llegamos a 80 integraciones.\n🏗️ La API core y los BFFs, construidos con NestJS, TypeScript y Arquitectura Hexagonal, sostenían el día a día de más de 60 squads y miles de usuarios internos.\nSi tuviera que elegir un aprendizaje técnico, sería este: TDD para validar casos de uso. 🧪\nEscribir primero el test que describe el comportamiento esperado del caso de uso, y después la implementación, nos dio:\n✅ Casos de uso validados desde el negocio, no solo código que compila.\n✅ Más del 90% de coverage como consecuencia, no como objetivo.\n✅ Confianza para refactorizar y evolucionar una plataforma crítica.\nY hoy, con la programación agéntica, TDD es más importante que nunca. Los tests son la especificación más clara que le puedes dar a un agente y la forma más objetiva de validar lo que genera: planificar primero (apoyado en skills o MCP solo cuando el caso lo requiere), escribir el test del caso de uso, implementar con el agente y validar. 🤖\nPero más allá del código y la arquitectura, lo más valioso de toda esta aventura son los colegas y amigos que uno hace en el camino. 💙\nGracias a Lucas Sequeira, Eric Fumarola y Alan Guillermo Mayo Landolfi por la confianza y por ser grandes maestros en este camino: con ustedes aprendí sobre gestión de equipos y a ponerme en los zapatos de un lead, viendo los problemas desde una perspectiva más amplia que la del desarrollador.\nY a mis compañeros de Backoffice Core, con quienes fue un placer compartir y construir el día a día: Germán Cáceres, Vanessa López, Gimena Leguizamón, Delfina Vecchietti, Cristhian Chavez, Cristian Ariel Morales, Facundo Humenny, Giuliano Greco, Héctor Gabriel Oviedo Alcaraz, Jorge Morel, Mauricio Aragno, Luis Alberto Sinisterra Muñoz y Dario Brazeiro . 🙌\nEstoy abierto a escuchar propuestas remotas donde pueda aportar desde la ingeniería de software, la arquitectura o el liderazgo técnico (Node.js / NestJS / TypeScript). Si sabes de algo o quieres conversar, mis mensajes están abiertos 📩 leip1493@gmail.com\nUn comentario o compartir también ayuda muchísimo. ¡Gracias! 🙏\n#OpenToWork #TDD #NodeJS #NestJS #TypeScript #SoftwareArchitecture #TechLead #AgenticAI #Remote"
+  },
+  {
+    "id": "wip-1",
+    "type": "wip",
+    "author": "Luis Izquierdo",
+    "authorRole": "Senior Software Engineer",
+    "publishedAt": null,
+    "dateLabel": "En progreso",
+    "title": "Flujo multi-agente sin vendor lock-in — Parte 2",
+    "summary": "Servidor MCP local para Herdr + app de escritorio de Gemini para duplicar la cuota semanal manteniendo el mismo flujo.",
+    "thumbnail": null,
+    "mediaBadge": "Video demo · En curso",
+    "tags": [
+      "AgenticAI",
+      "MCP",
+      "Gemini",
+      "OpenCode",
+      "SoftwareEngineering"
+    ],
+    "reactions": null,
+    "comments": null,
+    "reposts": null,
+    "impressions": null,
+    "link": null,
+    "content": "La Parte 1 ya está publicada; esto es lo que viene.\n\nEn la Parte 2 te muestro el caso real: la semana en que me comí la cuota de Antigravity faltándome varios días para el reinicio. En vez de cambiar de orquestador, armé un servidor MCP local para Herdr y conecté la app de escritorio de Gemini como segundo orquestador, con cuota independiente.\n\nResultado: mismo flujo de trabajo, cuota prácticamente duplicada y la entrada estandarizada por MCP para el día en que quiera cambiar de cliente.\n\nSe publica primero en LinkedIn."
+  },
+  {
+    "id": "wip-2",
+    "type": "wip",
+    "author": "Luis Izquierdo",
+    "authorRole": "Senior Software Engineer",
+    "publishedAt": null,
+    "dateLabel": "En progreso",
+    "title": "App del súper con Google Sheets + IA — Parte 3",
+    "summary": "Pasar de copiar y pegar en Apps Script a un flujo dev-friendly con clasp, TDD (node:test), CI y agentes sin perder el costo $0.",
+    "thumbnail": null,
+    "mediaBadge": "Post + plantilla",
+    "tags": [
+      "GoogleSheets",
+      "AppsScript",
+      "TDD",
+      "AgenticAI",
+      "Productividad"
+    ],
+    "reactions": null,
+    "comments": null,
+    "reposts": null,
+    "impressions": null,
+    "link": null,
+    "content": "La app del súper ya funciona con Google Sheets e IA. El siguiente problema no es la app: es el flujo de trabajo cuando copiar y pegar código en Apps Script deja de escalar.\n\nEn esta parte voy a mostrar cómo monté un entorno dev-friendly sin perder nada de Google: clasp, módulos en src/ y dev/, vista previa local, pruebas con node:test, Husky y CI, entornos /dev → /exec sin cambiar la URL y un agente con reglas definidas.\n\nTodo sigue costando $0 y el enfoque está pensado también para perfiles no-dev, con un repositorio plantilla como CTA.\n\nSe publica primero en LinkedIn."
+  },
+  {
+    "id": "wip-3",
+    "type": "wip",
+    "author": "Luis Izquierdo",
+    "authorRole": "Senior Software Engineer",
+    "publishedAt": null,
+    "dateLabel": "Idea en curso",
+    "title": "Laravel Rust: de escuchar “el árabe” en la uni a querer volver a Rust",
+    "summary": "Nostalgia de Laravel 5 LTS en Sublime Text, la tentación del acoplamiento y la curiosidad por ver cómo encaja Laravel en un paradigma sin clases.",
+    "thumbnail": null,
+    "mediaBadge": "Post · Borrador",
+    "tags": [
+      "Laravel",
+      "Rust",
+      "SoftwareEngineering",
+      "AgenticAI",
+      "Trayectoria"
+    ],
+    "reactions": null,
+    "comments": null,
+    "reposts": null,
+    "impressions": null,
+    "link": null,
+    "content": "Cuando un compañero de la universidad hablaba de Laravel, yo escuchaba “el árabe”: no sabía qué era un framework. Mi primer trabajo real fue Laravel 5 LTS desde cero, en Sublime Text, sin IntelliSense y con la documentación como única red de seguridad.\n\nAños después, con la primera beta pública de Laravel Rust y su enfoque para agentes, me tocó mirar atrás: sigo queriendo a Eloquent, pero hoy veo lo fácil que es acoplarse de más al framework.\n\nAntes del boom de la IA ya estaba estudiando Rust, así que esta nota es nostalgia, sí, pero también es la excusa para volver a encontrarme con los dos mundos y ver cómo encaja su filosofía sin clases.\n\nSe publica primero en LinkedIn."
   }
 ];
 
@@ -4340,46 +4489,88 @@ window.ACTIVITY_DATA = [
     return raw;
   }
 
-  function renderActivity() {
-    const query = normalize(activityQuery.trim());
-    const items = ACTIVITY.filter((item) => {
-      return !query || normalize(`${item.title} ${item.summary} ${item.content} ${item.author} ${item.tags.join(" ")}`).includes(query);
-    });
+  function activityMatches(item, query) {
+    const tags = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+    return !query || normalize(`${item.title} ${item.summary} ${item.content || ""} ${item.author || ""} ${tags}`).includes(query);
+  }
 
-    $("#activityCount").textContent = `Mostrando ${items.length} de ${ACTIVITY.length} publicaciones propias · datos públicos de LinkedIn`;
-    if (!items.length) {
-      $("#activityGrid").innerHTML = `<div class="empty-state">No hay publicaciones que coincidan con “${escapeHtml(activityQuery)}”.</div>`;
-      return;
-    }
+  function activityCard(item) {
+    const isWip = item.type === "wip";
+    const tags = Array.isArray(item.tags) ? item.tags : [];
+    const hasLink = Boolean(item.link);
+    const typeLabel = isWip ? "En preparación" : item.type === "post" ? "Publicación propia" : "Compartido";
+    const typeIcon = isWip ? "pen" : item.type === "post" ? "pen" : "repeat";
 
-    $("#activityGrid").innerHTML = items.map((item) => `
-      <article class="activity-card" data-type="${escapeHtml(item.type)}" data-activity-id="${escapeHtml(item.id)}">
+    const thumb = item.thumbnail ? `
+      ${hasLink
+        ? `<a class="activity-thumb" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(item.title)} en LinkedIn">`
+        : `<div class="activity-thumb">`}
+        <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        ${item.mediaBadge ? `<span class="activity-thumb-badge">${escapeHtml(item.mediaBadge)}</span>` : ""}
+      ${hasLink ? "</a>" : "</div>"}
+    ` : "";
+
+    const footerRight = isWip
+      ? `${item.content ? `<button class="activity-expand" type="button" data-expand-activity="${escapeHtml(item.id)}" aria-expanded="false" aria-controls="body-${escapeHtml(item.id)}">Ver adelanto ${icon("chevronDown")}</button>` : ""}
+         <span class="activity-wip-pill">Próximamente</span>`
+      : (item.content
+        ? `<button class="activity-expand" type="button" data-expand-activity="${escapeHtml(item.id)}" aria-expanded="false" aria-controls="body-${escapeHtml(item.id)}">Leer publicación ${icon("chevronDown")}</button>`
+        : "");
+
+    return `
+      <article class="activity-card${isWip ? " is-wip" : ""}" data-type="${escapeHtml(item.type)}" data-activity-id="${escapeHtml(item.id)}">
         <div class="activity-top">
-          <span class="activity-type ${item.type === "repost" ? "repost" : ""}">${icon(item.type === "post" ? "pen" : "repeat")}${item.type === "post" ? "Publicación propia" : "Compartido"}</span>
+          <span class="activity-type ${isWip ? "wip" : item.type === "repost" ? "repost" : ""}">${icon(typeIcon)}${typeLabel}</span>
           <span class="activity-date">${escapeHtml(formatActivityDate(item))}</span>
         </div>
         <div class="activity-author">
           <span class="author-avatar">${escapeHtml(initials(item.author))}</span>
           <div><strong>${escapeHtml(item.author)}</strong><small>${escapeHtml(item.authorRole)}</small></div>
         </div>
-        ${item.thumbnail ? `
-          <a class="activity-thumb" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(item.title)} en LinkedIn">
-            <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy">
-            ${item.mediaBadge ? `<span class="activity-thumb-badge">${escapeHtml(item.mediaBadge)}</span>` : ""}
-          </a>
-        ` : ""}
+        ${thumb}
         <h3>${escapeHtml(item.title)}</h3>
         <p class="activity-summary">${escapeHtml(item.summary)}</p>
-        ${item.tags.length ? `<div class="activity-tags">${item.tags.map((tag) => `<span class="activity-tag">#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+        ${tags.length ? `<div class="activity-tags">${tags.map((tag) => `<span class="activity-tag">#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
         <div class="activity-footer">
           <div class="activity-stats">${activityStats(item)}</div>
-          <button class="activity-expand" type="button" data-expand-activity="${escapeHtml(item.id)}" aria-expanded="false" aria-controls="body-${escapeHtml(item.id)}">Leer publicación ${icon("chevronDown")}</button>
+          ${footerRight}
         </div>
-        <div class="activity-body" id="body-${escapeHtml(item.id)}" hidden>
-          <p>${linkify(item.content)}</p>
-        </div>
+        ${item.content ? `
+          <div class="activity-body" id="body-${escapeHtml(item.id)}" hidden>
+            <p>${linkify(item.content)}</p>
+          </div>
+        ` : ""}
       </article>
-    `).join("");
+    `;
+  }
+
+  function renderActivity() {
+    const query = normalize(activityQuery.trim());
+    const matches = ACTIVITY.filter((item) => activityMatches(item, query));
+    const published = matches.filter((item) => item.type !== "wip");
+    const wip = matches.filter((item) => item.type === "wip");
+    const totalPublished = ACTIVITY.filter((item) => item.type !== "wip").length;
+    const totalWip = ACTIVITY.length - totalPublished;
+
+    const countParts = [`${published.length} de ${totalPublished} publicaciones`];
+    if (totalWip) countParts.push(`${wip.length} de ${totalWip} en preparación`);
+    $("#activityCount").textContent = `Mostrando ${countParts.join(" · ")} · datos públicos de LinkedIn`;
+
+    $("#activityGrid").innerHTML = published.length
+      ? published.map(activityCard).join("")
+      : `<div class="empty-state">No hay publicaciones que coincidan con “${escapeHtml(activityQuery)}”.</div>`;
+
+    const wipSection = $("#activityWip");
+    const wipGrid = $("#activityWipGrid");
+    if (wipSection && wipGrid) {
+      if (wip.length) {
+        wipGrid.innerHTML = wip.map(activityCard).join("");
+        wipSection.hidden = false;
+      } else {
+        wipGrid.innerHTML = "";
+        wipSection.hidden = true;
+      }
+    }
   }
 
   function openProject(index) {
@@ -4477,16 +4668,24 @@ window.ACTIVITY_DATA = [
       activityQuery = event.target.value;
       renderActivity();
     });
-    $("#activityGrid").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-expand-activity]");
-      if (!button) return;
-      const card = button.closest(".activity-card");
-      const body = $("#body-" + button.dataset.expandActivity);
-      const isOpen = card.classList.toggle("is-open");
-      if (body) body.hidden = !isOpen;
-      button.setAttribute("aria-expanded", String(isOpen));
-      button.innerHTML = isOpen ? `Cerrar ${icon("chevronDown")}` : `Leer publicación ${icon("chevronDown")}`;
-    });
+
+    const bindExpander = (container) => {
+      container.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-expand-activity]");
+        if (!button) return;
+        const card = button.closest(".activity-card");
+        const body = $("#body-" + button.dataset.expandActivity);
+        const isOpen = card.classList.toggle("is-open");
+        if (body) body.hidden = !isOpen;
+        button.setAttribute("aria-expanded", String(isOpen));
+        const label = card.classList.contains("is-wip") ? "Ver adelanto" : "Leer publicación";
+        button.innerHTML = isOpen ? `Cerrar ${icon("chevronDown")}` : `${label} ${icon("chevronDown")}`;
+      });
+    };
+
+    bindExpander($("#activityGrid"));
+    const wipGrid = $("#activityWipGrid");
+    if (wipGrid) bindExpander(wipGrid);
   }
 
   function initFlow() {
@@ -5219,6 +5418,16 @@ window.ACTIVITY_DATA = [
       </div>
       <p class="activity-count" id="activityCount" aria-live="polite"></p>
       <div class="activity-grid" id="activityGrid"></div>
+      <section class="activity-wip" id="activityWip" aria-labelledby="activityWipTitle" hidden>
+        <div class="activity-wip-head">
+          <div>
+            <p class="section-index">EN PREPARACIÓN</p>
+            <h3 class="activity-wip-title" id="activityWipTitle">Ideas y borradores en curso</h3>
+          </div>
+          <p class="activity-wip-note">Próximamente en LinkedIn</p>
+        </div>
+        <div class="activity-wip-grid" id="activityWipGrid"></div>
+      </section>
     </section>
 
     <section class="contact-section section-shell" id="contacto" aria-labelledby="contactTitle">

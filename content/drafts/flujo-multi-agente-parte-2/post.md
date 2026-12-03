@@ -3,10 +3,10 @@ title: "Me quedé sin cuota en Antigravity, armé un MCP local para Herdr y ench
 series: "Flujo multi-agente sin vendor lock-in"
 part: 2
 status: draft
-depends_on: "content/drafts/flujo-multi-agente-parte-1/"
+depends_on: "content/published/2026-12-flujo-multi-agente-parte-1/"
 platform: linkedin
 format: "video nativo (demo real + motion graphics)"
-related_post: "PENDIENTE — agregar link de Parte 1 al publicar"
+related_post: "https://lnkd.in/p/e-cT96Wh"
 tags:
   - AgenticAI
   - MCP
@@ -53,5 +53,5 @@ En el primer comentario te dejo el enlace a la Parte 1 por si te la perdiste. �
 
 ## Notas para el primer comentario
 
-- Enlace a la **Parte 1** (una vez publicada).
+- Enlace a la **Parte 1**: https://lnkd.in/p/e-cT96Wh
 - Enlace al repositorio del MCP local de Herdr (si decides hacerlo público).

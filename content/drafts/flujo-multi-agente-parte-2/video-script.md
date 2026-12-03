@@ -3,13 +3,13 @@ title: "Guión de Video Demo — Cómo dupliqué mi cuota de Google armando un M
 series: "Flujo multi-agente sin vendor lock-in"
 part: 2
 status: draft
-depends_on: "content/drafts/flujo-multi-agente-parte-1/"
+depends_on: "content/published/2026-12-flujo-multi-agente-parte-1/"
 format: "video-demo-hibrido-75s"
 ---
 
 # Guión de video demo — Híbrido (intro motion graphics + pantalla real, 65–80 segundos)
 
-> **Dependencia:** Publicar después de la **Parte 1** (`content/drafts/flujo-multi-agente-parte-1/`).
+> **Dependencia:** Continúa la **Parte 1** ya publicada (`content/published/2026-12-flujo-multi-agente-parte-1/`) · https://lnkd.in/p/e-cT96Wh
 > **Enfoque:** Intro breve en motion graphics retomando el final de la Parte 1 (cuota en `0%`) y salto directo a **pantalla real** mostrando la app de escritorio de Gemini disparando `herdr` vía MCP hacia OpenCode / Junie.
 
 ---
@@ -53,9 +53,9 @@ format: "video-demo-hibrido-75s"
 
 ---
 
-## Checklist antes de grabar (pendiente de Parte 1)
+## Checklist antes de grabar (Parte 1 publicada)
 
-- [ ] Publicar primero la **Parte 1** y anotar su link (`related_post`) para el primer comentario.
+- [x] Publicar la **Parte 1** y anotar su link (`related_post`) para el primer comentario: https://lnkd.in/p/e-cT96Wh
 - [ ] Preparar una tarea corta y visual para grabar en pantalla: prompt en Gemini Desktop → tool call MCP de `herdr` → agente ejecutando en OpenCode / Junie.
 - [ ] Verificar que no aparezcan tokens, rutas sensibles ni correos en la grabación.
 - [ ] Decidir si el servidor MCP local de Herdr se publica en GitHub para dejar el enlace en el primer comentario.

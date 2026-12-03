@@ -3,7 +3,7 @@ title: "Historia base — Flujo multi-agente (Serie Partes 1 y 2)"
 type: "source-story"
 date: "2026-12-01"
 related_drafts:
-  - "content/drafts/flujo-multi-agente-parte-1/"
+  - "content/published/2026-12-flujo-multi-agente-parte-1/"
   - "content/drafts/flujo-multi-agente-parte-2/"
 ---
 

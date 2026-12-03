@@ -1,5 +1,31 @@
 window.ACTIVITY_DATA = [
   {
+    "id": "activity-19",
+    "type": "post",
+    "author": "Luis Izquierdo",
+    "authorRole": "Senior Software Engineer",
+    "publishedAt": "2026-12-02",
+    "dateLabel": "2 dic 2026",
+    "title": "Cómo dejé de depender de un solo proveedor de IA y armé mi flujo multi-agente (Parte 1)",
+    "summary": "Video en menos de 2 minutos sobre cómo desacoplé la orquestación (Antigravity CLI + Neon) de la ejecución (OpenCode + OpenCode Go + Junie) coordinados con Herdr.",
+    "thumbnail": "content/published/2026-12-flujo-multi-agente-parte-1/assets/video-flujo-multi-agente-parte-1-thumbnail.jpg",
+    "mediaBadge": "▶ Video · 1:45",
+    "tags": [
+      "AgenticAI",
+      "SoftwareEngineering",
+      "Productividad",
+      "OpenCode",
+      "Gemini",
+      "IA"
+    ],
+    "reactions": null,
+    "comments": null,
+    "reposts": null,
+    "impressions": null,
+    "link": "https://lnkd.in/p/e-cT96Wh",
+    "content": "Si mañana pierdes acceso a tu proveedor principal de IA, ¿sigues produciendo igual?\nCuando Claude Code dejó de funcionar en Venezuela, descubrí que tenía un punto único de fallo.\nOpus y el ecosistema de Anthropic son excelentes, pero en lugar de forzar el acceso decidí aplicar el mismo principio que uso en arquitectura de software: desacoplar la orquestación de la ejecución.\nEn este video de menos de 2 minutos te muestro cómo está armado mi flujo multi-agente actual:\n🎯 Orquestación (pieza intercambiable): hoy uso Antigravity CLI con mi suscripción de Google. Su modelo Neon razona, planifica y revisa, y en relación calidad/precio no tiene nada que envidiarle a Opus.\n🛠️ Ejecución, research y tests: OpenCode (modelos de pesos abiertos en su tier gratuito y OpenCode Go, siempre cuidando políticas de cero retención de datos) + Junie de JetBrains para testing rápido.\n🔗 Coordinación: Herdr para conectar y coordinar a los ejecutores en paralelo dentro del mismo flujo, sin volverme loco entre terminales.\nLa ventaja de este enfoque es que el orquestador es intercambiable: si cambia una regla, un precio o la disponibilidad regional, ajustas una pieza y sigues trabajando.\n🔜 Hace poco lo puse a prueba cuando me comí la cuota semanal de Antigravity faltándome varios días para el reinicio. Pude haber cambiado el orquestador a OpenCode, pero Neon razona demasiado bien y no quería perderlo… así que aproveché el flujo desacoplado para enchufar Gemini y duplicar prácticamente mi cuota. En la Parte 2 te muestro cómo lo hice.\n¿Tú hoy dependes de un solo proveedor de IA para programar o ya combinas varios? Te leo en los comentarios 👇\n#AgenticAI #SoftwareEngineering #Productividad #OpenCode #Gemini #IA"
+  },
+  {
     "id": "activity-18",
     "type": "post",
     "author": "Luis Izquierdo",

@@ -7,7 +7,7 @@
 <style>
   /* ============================================================
      Identidad visual verde grafito — content/styles/verde-grafito.css
-     Carrusel LinkedIn 4:5 · 1080 × 1350 px · 9 slides
+     Carrusel LinkedIn 4:5 · 1080 × 1350 px · 10 slides
      ============================================================ */
   :root {
     --bg: #0f1211;
@@ -747,6 +747,97 @@
   .lane-card.old .blocks .blk.wait { flex: 0.82; }
   .lane-card.old .blocks .blk.answer { flex: 1.16; }
 
+  /* ============================================================
+     09 · LA PRUEBA REAL (TAMAGOTCHI 3D)
+     ============================================================ */
+  .tama-stage {
+    margin-top: 22px;
+    position: relative;
+    height: 446px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(109, 152, 123, 0.36);
+    background: linear-gradient(180deg, #cad9df 0%, #d6e3e8 54%, #b9ccd3 100%);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  }
+  .tama-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .tama-pill {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(15, 18, 17, 0.88);
+    border: 1px solid rgba(141, 184, 154, 0.45);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d6eadc;
+  }
+  .tama-pill i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7fc096;
+  }
+  .tama-kpis {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .tkpi {
+    padding: 16px 22px;
+    border-radius: 20px;
+    background: rgba(25, 30, 28, 0.82);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .tkpi strong {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--lichen);
+    white-space: nowrap;
+  }
+  .tkpi span {
+    font-size: 22px;
+    line-height: 1.28;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+  .tama-cta-bar {
+    margin-top: 18px;
+    padding: 18px 22px;
+    border-radius: 20px;
+    background: linear-gradient(100deg, rgba(33, 74, 54, 0.44), rgba(109, 152, 123, 0.1));
+    border: 1px solid rgba(109, 152, 123, 0.42);
+    font-size: 25px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .tama-cta-bar b { color: var(--ink); }
+
+  #slide-10 .verdicts { margin-top: 22px; gap: 13px; }
+  #slide-10 .vrow { padding: 18px 22px; }
+  #slide-10 .cta-box { margin-top: 20px; padding: 22px 26px; font-size: 32px; }
+  #slide-10 .quip { margin-top: 16px; }
+  #slide-10 .srcs { margin-top: 12px; }
+
   /* ---------- Viewer / impresión ---------- */
   @media print {
     @page { size: 1080px 1350px; margin: 0; }
@@ -770,7 +861,7 @@
     <div class="cover-copy">
       <span class="birthday-tag"><span class="cake" aria-hidden="true">🎂</span><span>14 de diciembre · mi cumpleaños</span></span>
       <h1 class="cover-title">DeepSeek me regaló una <span class="accent">build</span> por mi cumpleaños</h1>
-      <p class="lead">Yo esperaba torta, chocolates o que me dejaran dormir… y DeepSeek sacó la build <b>1214</b>. Bueno, regalo aceptado: mismo precio, mismo <code>deepseek-flash</code> y más mañas. Aquí va, <b>en simple y sin humo</b>.</p>
+      <p class="lead">La build anterior (1017) ya me abrió los ojos sobre los pesos abiertos en <b>OpenCode Go</b>. La nueva <b>1214</b> trae mismo precio, herramientas en paralelo y computer use. <b>Al final te muestro el Tamagotchi 3D jugable que armé con ella.</b></p>
     </div>
 
     <div class="cover-visual">
@@ -793,11 +884,11 @@
       <div class="cs"><strong>$0</strong><span>de cambio en el precio</span></div>
     </div>
 
-    <div class="swipe-hint"><span>Desliza → qué cambió, dónde renta y dónde no</span><span>9 slides</span></div>
+    <div class="swipe-hint"><span>Desliza → qué cambió, dónde rinde y el Tamagotchi 3D</span><span>10 slides</span></div>
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">01/09</span>
+      <span class="page">01/10</span>
     </footer>
   </section>
 
@@ -828,7 +919,7 @@
       <article class="card piece">
         <div class="piece-head"><span class="piece-ico" aria-hidden="true">🦾</span><h3>El cuerpo</h3></div>
         <p>El <b>harness</b> lo conecta con la terminal, los archivos y la pantalla. Sin cuerpo, solo conversa.</p>
-        <div class="piece-foot"><span class="tag">DeepSeek Harness</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">OpenCode</span></div>
+        <div class="piece-foot"><span class="tag">OpenCode Go</span><span class="tag">Herdr</span><span class="tag">Claude Code</span><span class="tag">Codex</span></div>
       </article>
 
       <article class="card piece">
@@ -840,7 +931,7 @@
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">02/09</span>
+      <span class="page">02/10</span>
     </footer>
   </section>
 
@@ -911,7 +1002,7 @@
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">03/09</span>
+      <span class="page">03/10</span>
     </footer>
   </section>
 
@@ -964,7 +1055,7 @@
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">04/09</span>
+      <span class="page">04/10</span>
     </footer>
   </section>
 
@@ -1018,7 +1109,7 @@
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">05/09</span>
+      <span class="page">05/10</span>
     </footer>
   </section>
 
@@ -1070,32 +1161,32 @@
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">06/09</span>
+      <span class="page">06/10</span>
     </footer>
   </section>
 
-  <!-- ======================= 07 · ¿RENTA O NO? ======================= -->
-  <section class="slide" id="slide-7" aria-label="¿Dónde renta y dónde no? Sweet spot">
+  <!-- ======================= 07 · ¿RINDE O NO? ======================= -->
+  <section class="slide" id="slide-7" aria-label="¿Dónde rinde y dónde no?">
     <div class="top">
-      <span class="kicker">07 · ¿Renta o no?</span>
+      <span class="kicker">07 · ¿Rinde o no?</span>
       <span class="badge"><span class="dot"></span>Semáforo rápido</span>
     </div>
 
-    <h2 class="title">¿Dónde <span class="accent">renta</span> y dónde <span class="accent">no</span>?</h2>
-    <p class="lead">Dónde vale la pena gastarlo… y dónde mejor buscas por otro lado.</p>
+    <h2 class="title">¿Dónde <span class="accent">rinde</span> y dónde <span class="accent">no</span>?</h2>
+    <p class="lead">Dónde conviene delegarle trabajo… y dónde usar otro modelo.</p>
 
     <div class="traffic">
       <div class="trow green">
-        <div class="tlabel"><i></i>Renta</div>
+        <div class="tlabel"><i></i>Rinde</div>
         <ul class="tbody">
-          <li><b>Agentes que programan:</b> bugs con tests, refactors, apps desde cero.</li>
+          <li><b>Implementador y tester:</b> bugs con tests, refactors y apps desde cero en OpenCode Go.</li>
           <li><b>Tareas largas con herramientas</b> y computer use con permisos. Thinking: <b>high</b>.</li>
         </ul>
       </div>
       <div class="trow yellow">
         <div class="tlabel"><i></i>Depende</div>
         <ul class="tbody">
-          <li><b>Clasificar datos o chat rápido:</b> renta por precio, no por agencia. Apaga thinking o usa low.</li>
+          <li><b>Clasificar datos o chat rápido:</b> conviene por precio, no por agencia. Apaga thinking o usa low.</li>
           <li><b>Matemática de investigación:</b> 65.7 vs 86.2 (GPT-6.2 Sol) y 81.3 (Opus 5.5).</li>
         </ul>
       </div>
@@ -1103,20 +1194,20 @@
         <div class="tlabel"><i></i>Aquí no</div>
         <ul class="tbody">
           <li><b>Manejar tu compu sin harness ni permisos:</b> así no funciona.</li>
-          <li><b>Thinking en max para todo</b> o <b>líder absoluto en Terminal-Bench 4.1</b> (61.1 vs Kimi 68.2 y Opus 66.4).</li>
+          <li><b>Thinking en max para todo</b> o buscar el <b>#1 en Terminal-Bench 4.1</b> (61.1 vs Kimi 68.2 y Opus 66.4).</li>
         </ul>
       </div>
     </div>
 
     <div class="sweet">
       <span class="ssi" aria-hidden="true">🍯</span>
-      <span><span class="lab">Sweet spot</span><b>Agente de programación con herramientas</b>, tareas de varios pasos, thinking <b>high</b> y, si puedes, horario valle o caché. Ahí pagas precio de Flash y tienes rendimiento de modelo grande.</span>
+      <span><span class="lab">Donde mejor rinde</span><b>Implementar y testear sobre una spec clara</b>, tareas con herramientas, thinking <b>high</b> y horario valle o caché. Pagas precio de Flash y obtienes desempeño de primer nivel.</span>
     </div>
     <p class="small-note">Semáforo práctico con las cifras públicas de la model card (14 dic 2026); no es una promesa del fabricante.</p>
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">07/09</span>
+      <span class="page">07/10</span>
     </footer>
   </section>
 
@@ -1173,51 +1264,81 @@
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">08/09</span>
+      <span class="page">08/10</span>
     </footer>
   </section>
 
-  <!-- ======================= 09 · CIERRE ======================= -->
-  <section class="slide" id="slide-9" aria-label="Veredicto en una servilleta">
+  <!-- ======================= 09 · LA PRUEBA REAL (TAMAGOTCHI 3D) ======================= -->
+  <section class="slide" id="slide-9" aria-label="La prueba real: Tamagotchi 3D jugable hecho con DeepSeek 1214">
     <div class="top">
-      <span class="kicker">09 · Para cerrar</span>
+      <span class="kicker">09 · La prueba real</span>
+      <span class="badge"><span class="dot"></span>Nano Banana 2 + 1214</span>
+    </div>
+
+    <h2 class="title">Le pedí un <span class="accent">Tamagotchi 3D</span> jugable</h2>
+    <p class="lead">Me gustan los videojuegos, así que puse a prueba la 1214: le di <b>una sola imagen de referencia</b> (Nano Banana 2) y todo lo demás lo construyó ella en <b>OpenCode Go</b>.</p>
+
+    <div class="tama-stage">
+      <img src="tamagotchi-front.webp" alt="Vista frontal del Tamagotchi 3D procedural construido con DeepSeek 1214 en Three.js" />
+      <span class="tama-pill"><i aria-hidden="true"></i>100 % Three.js · sin .glb</span>
+    </div>
+
+    <div class="tama-kpis">
+      <div class="tkpi"><strong>9 turnos</strong><span>4 h 30 m de sesión real</span></div>
+      <div class="tkpi"><strong>325 pasos</strong><span>473 llamadas a herramientas</span></div>
+      <div class="tkpi"><strong>21 / 21</strong><span>tests unitarios + CI/CD</span></div>
+      <div class="tkpi"><strong>$0 extra</strong><span>68.7 M tokens · 96.6 % caché</span></div>
+    </div>
+
+    <div class="tama-cta-bar">🕹️ <b>Pruébalo en vivo:</b> en el primer comentario te dejo el enlace al juego en GitHub Pages, el repo y el <code>BUILD-LOG.md</code> real.</div>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">09/10</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 10 · CIERRE ======================= -->
+  <section class="slide" id="slide-10" aria-label="Veredicto en una servilleta">
+    <div class="top">
+      <span class="kicker">10 · Para cerrar</span>
       <span class="badge amber"><span class="dot"></span>Regalo aceptado</span>
     </div>
 
     <h2 class="title">¿Vale la pena? <span class="accent">En una servilleta.</span></h2>
-    <p class="lead">Si ya usas <code>deepseek-flash</code>: actualiza tranquilo. Si estás por probarlo: hazlo con tus tareas y mira el bolsillo.</p>
+    <p class="lead">No necesitas dejar Sonnet, Opus, Gemini ni GPT: 1214 brilla como <b>complemento económico</b> para implementar, testear e investigar.</p>
 
     <div class="verdicts">
       <div class="vrow good">
         <span class="vico" aria-hidden="true">✓</span>
         <div>
-          <h3>Actualiza tranquilo</h3>
-          <p>Mismo precio, misma API y más agente: <b>el nombre ya apunta a 1214</b>.</p>
+          <h3>Actualiza o pruébala</h3>
+          <p>Mismo precio, pesos abiertos (MIT) y más agencia: <b><code>deepseek-flash</code> ya apunta a 1214</b>.</p>
         </div>
       </div>
       <div class="vrow warn">
         <span class="vico" aria-hidden="true">≈</span>
         <div>
-          <h3>Mídelo en tus tareas</h3>
-          <p>Matemática de élite o liderar Terminal-Bench 4.1 <b>no son su sweet spot</b> (por ahora).</p>
+          <h3>Mídela en tus tareas</h3>
+          <p>Matemática de élite o liderar Terminal-Bench 4.1 <b>no son su punto fuerte</b> (por ahora).</p>
         </div>
       </div>
       <div class="vrow risk">
         <span class="vico" aria-hidden="true">!</span>
         <div>
-          <h3>No lo fuerces</h3>
+          <h3>Dale spec y tests</h3>
           <p>Sin harness ni permisos no maneja tu compu; y <b>thinking en max para todo</b> solo gasta más.</p>
         </div>
       </div>
     </div>
 
-    <div class="cta-box">¿Ya lo probaste? <em>¿En qué tarea te rentó y en cuál no?</em> Te leo en comentarios.</div>
-    <p class="quip">Y sí: fue el mejor regalo del 14 de diciembre. La torta sigue pendiente. 🎂</p>
-    <p class="srcs">Fuentes: model card de DeepSeek-V4.1-Flash-1214, changelog de la API y guía de Thinking Mode (14 dic 2026). Cifras autoevaluadas por el fabricante; el semáforo es una recomendación práctica.</p>
+    <div class="cta-box">En el primer comentario: <em>presentación interactiva + Tamagotchi 3D.</em> ¿Ya pruebas pesos abiertos?</div>
+    <p class="quip">Y sí: fue un buen regalo del 14 de diciembre. La torta sigue pendiente. 🎂</p>
+    <p class="srcs">Fuentes: model card DeepSeek-V4.1-Flash-1214, changelog API, Thinking Mode (14 dic 2026) y BUILD-LOG del repo tamagotchi-3d. Benchmarks autoevaluados por el fabricante.</p>
 
     <footer class="foot">
       <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
-      <span class="page">09/09</span>
+      <span class="page">10/10</span>
     </footer>
   </section>
 

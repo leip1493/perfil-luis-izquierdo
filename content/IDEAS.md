@@ -12,13 +12,12 @@ Backlog rápido de temas, series y ganchos para LinkedIn y artículos. Cuando un
 - **Flujo multi-agente sin vendor lock-in — Parte 2** (`content/drafts/flujo-multi-agente-parte-2/` · *continúa la Parte 1 ya publicada*)
   - Video demo híbrido (65–80 s) + post: al agotarse la cuota semanal de Antigravity CLI, construir un servidor MCP local para **Herdr** (con OpenCode + **DeepSeek 4.1**) y conectarlo a la **app de escritorio de Gemini** (cuota independiente con Neon, Hydrogen, Argon y Carbon) para duplicar la cuota manteniendo el mismo workflow.
 
-- **DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple** (`content/drafts/deepseek-flash-1214-vs-1017/` · *estilo verde grafito, variantes deck interactivo 16:9 y carrusel 4:5*)
-  - **Presentación interactiva** (`assets/slides.html`, 10 diapositivas, mobile-first): contada sin poses de gurú desde el flujo real de Luis con **OpenCode Go** y **Herdr**, donde DeepSeek actúa como implementador, tester e investigador. Explica cómo la 1017 le abrió los ojos sobre los pesos abiertos, qué mejora en la build 1214 lanzada en su cumpleaños (14 dic), cómo convive con Sonnet/Opus, Gemini y GPT/Codex, simulador de herramientas en paralelo, perilla de thinking + API, semáforo de tareas + checklist práctico y guía de entrada para quienes aún no prueban pesos abiertos.
-  - **Carrusel LinkedIn 4:5** (`assets/carrusel.html` + `assets/carrusel.pdf`, 9 slides de 1080×1350): versión visual y aireada para publicar, con barras, diagrama de carriles, perilla de thinking, semáforo de «¿Renta o no?» y sweet spot. Pie con autoría y numeración `01/09`.
-  - La interactiva incluye diagrama clickable del flujo real, boletín unificado con ranking vs Opus 5.5 y GPT-6.2 Sol, perilla de **thinking** (apagado / low / high / max) con vista opcional de API, glosario de 27 términos (con enlaces a herramientas y suscripciones) con **tooltip al hover/focus** y control de tamaño de texto 100–130 % sin scroll interno en escritorio.
-  - Estilo registrado en `content/styles/verde-grafito.css` y `content/styles/README.md`; guion, tabla del carrusel y metadatos en `slides.md`.
-
 ## Publicados (`content/published/`)
+
+- **DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple** (`content/published/2026-12-deepseek-flash-1214-vs-1017/` · *listo para publicar `2026-12-15`*)
+  - **Presentación interactiva** (`assets/slides.html`, 11 diapositivas, mobile-first) + URL corta `https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/`: flujo real con **OpenCode Go** y **Herdr**, simulador en paralelo, perilla de thinking, glosario de 30 términos y **Slide 11** con el **Tamagotchi 3D jugable** construido desde 1 imagen de Nano Banana 2.
+  - **Carrusel LinkedIn 4:5** (`assets/carrusel.html` + `assets/carrusel.pdf`, 10 slides de 1080×1350) + **post y primer comentario** (`post.md`).
+  - Demo Tamagotchi 3D: https://leip1493.github.io/tamagotchi-3d/
 
 - **Hasta “el árabe” se pasa a Rust: mi historia con Laravel** (`content/published/2026-12-laravel-rust-nostalgia/` · publicado `2026-12-03`)
   - Post + GIF animado: del Laravel 5 LTS en Sublime Text al anuncio de Laravel Rust, con el cubo saltando de PHP a Rust.

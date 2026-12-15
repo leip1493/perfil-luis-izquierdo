@@ -5,7 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0f1211" />
-  <meta name="description" content="DeepSeek V4.1-Flash 1214 vs 1017 desde mi flujo real con OpenCode Go: pesos abiertos, herramientas en paralelo, comparación y cuándo vale la pena probarlo." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23214a36'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='28' font-weight='700' fill='%238db89a'%3ELI%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="DeepSeek V4.1-Flash 1214 vs 1017 desde mi flujo real con OpenCode Go: pesos abiertos, herramientas en paralelo, comparación y un Tamagotchi 3D jugable." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:site_name" content="Luis Izquierdo · Senior Software Engineer" />
+  <meta property="og:title" content="DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple" />
+  <meta property="og:description" content="Presentación interactiva (11 diapositivas) con simulador de herramientas en paralelo, perilla de thinking, glosario de 30 términos y un Tamagotchi 3D jugable." />
+  <meta property="og:url" content="https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/" />
+  <meta property="og:image" content="https://leip1493.github.io/perfil-luis-izquierdo/content/published/2026-12-deepseek-flash-1214-vs-1017/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple" />
+  <meta name="twitter:description" content="Presentación interactiva sobre DeepSeek V4.1-Flash 1214 + Tamagotchi 3D jugable hecho desde una sola imagen." />
+  <meta name="twitter:image" content="https://leip1493.github.io/perfil-luis-izquierdo/content/published/2026-12-deepseek-flash-1214-vs-1017/assets/og-preview.png" />
   <title>DeepSeek 1214 · Pesos abiertos en mi flujo real (OpenCode Go)</title>
   <style>
     :root {
@@ -186,7 +200,7 @@
 
     .card { background: linear-gradient(180deg, rgba(27, 32, 30, 0.96), rgba(21, 25, 24, 0.98)); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     .card-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
-    .hero-grid > *, .flow-layout > *, .duel-layout > *, .sim-layout > *, .cu-layout > *, .think-layout > *, .rent-layout > *, .close-layout > * { min-width: 0; }
+    .hero-grid > *, .flow-layout > *, .duel-layout > *, .sim-layout > *, .cu-layout > *, .think-layout > *, .rent-layout > *, .close-layout > *, .tama-layout > * { min-width: 0; }
 
     .kicker-chip { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
     .kicker-chip.new { color: var(--lichen); background: var(--moss-soft); border: 1px solid rgba(109, 152, 123, 0.34); }
@@ -279,6 +293,12 @@
     .hero-sub { color: var(--ink-soft); font-size: 0.96rem; line-height: 1.56; max-width: 62ch; }
     .hero-sub b { color: var(--ink); font-weight: 600; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .hero-teaser {
+      display: inline-flex; align-items: flex-start; gap: 8px; padding: 7px 11px; border-radius: 10px;
+      background: rgba(33, 74, 54, 0.18); border: 1px dashed rgba(141, 184, 154, 0.36);
+      font-size: 0.78rem; line-height: 1.42; color: var(--ink-soft); max-width: 60ch;
+    }
+    .hero-teaser b { color: var(--lichen); font-weight: 600; }
     .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; margin-top: 2px; }
     .stat { padding: 9px 11px; border-radius: 11px; background: rgba(25, 30, 28, 0.8); border: 1px solid var(--line); }
     .stat strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.28rem; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; line-height: 1.15; white-space: nowrap; }
@@ -684,6 +704,78 @@
     .sources a:hover { color: var(--ink); border-color: var(--ink); }
     .sources .sep { margin: 0 4px; opacity: 0.5; }
 
+    /* ---------- S11: Prueba real (Tamagotchi 3D) ---------- */
+    .tama-layout { display: flex; flex-direction: column; gap: 10px; }
+    .tama-visual, .tama-panel { padding: 12px 13px; display: flex; flex-direction: column; gap: 9px; position: relative; overflow: hidden; }
+    .tama-visual::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--moss), var(--lichen)); }
+    .tama-frame {
+      appearance: none; -webkit-appearance: none; padding: 0; display: block; text-align: left;
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(180deg, #cad9df 0%, #d6e3e8 50%, #b9ccd3 100%);
+      border: 1px solid rgba(237, 241, 238, 0.16); cursor: zoom-in;
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s var(--ease);
+    }
+    .tama-frame[data-view="ref"] {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(180deg, #dfe3e6 0%, #e1e5e8 50%, #dfe5e8 100%);
+    }
+    .tama-frame:hover { border-color: rgba(141, 184, 154, 0.65); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); }
+    .tama-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity 0.25s ease, transform 0.32s var(--ease); }
+    .tama-frame:hover img { transform: scale(1.015); }
+    .tama-frame.swap img { animation: swapIn 0.28s var(--ease) both; }
+    .tama-zoom {
+      position: absolute; right: 9px; bottom: 9px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(15, 18, 17, 0.84); border: 1px solid rgba(237, 241, 238, 0.2);
+      color: var(--ink); font-family: var(--font-mono); font-size: clamp(11.5px, 0.62rem, 13px); letter-spacing: 0.06em; text-transform: uppercase;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .tama-frame:hover .tama-zoom { background: var(--forest); border-color: var(--lichen); transform: translateY(-1px); }
+    .tama-caption { font-size: 0.75rem; line-height: 1.42; color: var(--ink-soft); }
+    .tama-caption b { color: var(--ink); font-weight: 600; }
+    .tama-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .tama-actions .btn { flex: 1 1 auto; }
+    .tama-body { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .tama-body.swap { animation: swapIn 0.28s var(--ease) both; }
+    .tama-point { display: flex; gap: 9px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: rgba(8, 10, 9, 0.42); border: 1px solid var(--line); }
+    .tama-point .tp-ico { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; background: var(--moss-soft); border: 1px solid rgba(109, 152, 123, 0.28); }
+    .tama-point > div > b { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .tama-point span { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--ink-soft); margin-top: 1px; }
+    .tama-point span b { display: inline; font-size: inherit; font-weight: 600; color: var(--ink); }
+    .tama-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .tama-kpi { padding: 8px 10px; border-radius: 10px; background: rgba(8, 10, 9, 0.44); border: 1px solid var(--line); }
+    .tama-kpi strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.18rem; line-height: 1.15; color: var(--lichen); font-variant-numeric: lining-nums tabular-nums; }
+    .tama-kpi span { display: block; font-size: 0.7rem; line-height: 1.35; color: var(--ink-soft); margin-top: 2px; }
+    .tama-foot { margin-top: auto; padding: 7px 10px; border-radius: 9px; background: rgba(33, 74, 54, 0.2); border: 1px solid rgba(109, 152, 123, 0.3); font-size: 0.74rem; line-height: 1.42; color: var(--ink-soft); }
+    .tama-foot b { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Lightbox de imagen (Slide 11) ---------- */
+    .tama-lb {
+      position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 14px;
+      background: rgba(8, 10, 9, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      opacity: 0; visibility: hidden; transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .tama-lb.open { opacity: 1; visibility: visible; }
+    .tama-lb-panel {
+      width: min(1160px, 100%); max-height: 94vh; display: flex; flex-direction: column; gap: 10px;
+      padding: 13px 15px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+      transform: scale(0.97); transition: transform 0.28s var(--ease);
+    }
+    .tama-lb.open .tama-lb-panel { transform: none; }
+    .tama-lb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tama-lb-stage {
+      position: relative; flex: 1 1 auto; min-height: 0; border-radius: 12px; overflow: hidden;
+      display: grid; place-items: center; border: 1px solid rgba(237, 241, 238, 0.14);
+      background: linear-gradient(180deg, #cad9df 0%, #d6e3e8 50%, #b9ccd3 100%);
+    }
+    .tama-lb-stage[data-view="ref"] { background: linear-gradient(180deg, #dfe3e6 0%, #e1e5e8 50%, #dfe5e8 100%); }
+    .tama-lb-stage img { max-width: 100%; max-height: 74vh; width: auto; height: auto; object-fit: contain; display: block; }
+    .tama-lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tama-lb-foot p { font-size: 0.78rem; line-height: 1.44; color: var(--ink-soft); margin: 0; max-width: 72ch; }
+    .tama-lb-foot p b { color: var(--ink); font-weight: 600; }
+
     /* ---------- Overlays: índice y glosario ---------- */
     .overview { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(8, 10, 9, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.28s, visibility 0.28s; }
     .overview.open { opacity: 1; visibility: visible; }
@@ -759,12 +851,14 @@
       .flow-item:hover { transform: none; }
       .flow-item.on .fn-body { display: flex; flex-direction: column; gap: 9px; padding: 10px 15px 14px; border-top: 1px solid rgba(141, 184, 154, 0.22); animation: swapIn 0.26s var(--ease) both; }
       .flow-detail { display: none; }
-      .flow-node, .gloss-card, .use-card, .detail-card, .cu-card, .dial-card, .think-right, .rent-result, .rule-card, .path-card { padding: 14px 15px; }
+      .flow-node, .gloss-card, .use-card, .detail-card, .cu-card, .dial-card, .think-right, .rent-result, .rule-card, .path-card, .tama-visual, .tama-panel { padding: 14px 15px; }
       .bench-row { padding: 6px 8px; }
       .seg { width: 100%; border-radius: 12px; padding: 4px; gap: 3px; }
       .seg button { flex: 1 1 auto; text-align: center; border-radius: 9px; padding: 7px 10px; }
       #useTabs, #startTabs { flex-direction: column; align-items: stretch; }
       #useTabs button, #startTabs button { text-align: left; }
+      #tamaViewTabs button, #tamaInfoTabs button { padding: 6px 8px; font-size: 0.7rem; }
+      .tama-kpis { grid-template-columns: 1fr; }
       .mr-row { grid-template-columns: 1.25rem minmax(0, 7.6rem) minmax(0, 1fr) 2.5rem; gap: 5px; }
       .simseg { font-size: clamp(7.5px, 2.05vw, 9.5px); letter-spacing: -0.02em; padding: 0 1px; }
       .simseg.wait { font-size: 0; }
@@ -882,6 +976,8 @@
 
       .think-layout { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 14px; align-items: stretch; }
       .rent-layout { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 14px; align-items: stretch; }
+      .tama-layout { display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 14px; align-items: stretch; }
+      .tama-frame, .tama-frame[data-view="ref"] { aspect-ratio: auto; flex: 1 1 auto; min-height: clamp(220px, 34vh, 390px); }
       .case-chips { gap: 6px; }
 
       .glossary-panel { width: min(580px, 100%); }
@@ -914,6 +1010,8 @@
       html[data-ts="3"] .lede { line-height: 1.35; }
       html[data-ts="3"] .ver-card { padding: 11px 14px; }
       html[data-ts="3"] .stat { padding: 7px 10px; }
+      html[data-ts="3"] .hero-copy { gap: 8px; }
+      html[data-ts="3"] .hero-teaser { padding: 5px 9px; font-size: 0.72rem; line-height: 1.32; }
 
       html[data-ts="2"] .flow-layout { gap: 8px; }
       html[data-ts="3"] .flow-layout { gap: 6px; }
@@ -957,6 +1055,25 @@
       html[data-ts="3"] .final-row { padding: 7px 10px; flex-wrap: nowrap; }
       html[data-ts="3"] .final-actions { flex: none; }
       html[data-ts="3"] .footnote, html[data-ts="3"] .sources { font-size: 0.7rem; line-height: 1.34; }
+      .tama-frame, .tama-frame[data-view="ref"] { min-height: 240px; }
+      html[data-ts="2"] .tama-layout, html[data-ts="3"] .tama-layout { gap: 10px; }
+      html[data-ts="2"] .tama-visual, html[data-ts="2"] .tama-panel { padding: 9px 11px; gap: 6px; }
+      html[data-ts="3"] .tama-visual, html[data-ts="3"] .tama-panel { padding: 8px 10px; gap: 5px; }
+      html[data-ts="2"] .tama-frame, html[data-ts="2"] .tama-frame[data-view="ref"] { min-height: 255px; }
+      html[data-ts="3"] .tama-frame, html[data-ts="3"] .tama-frame[data-view="ref"] { min-height: 255px; }
+      html[data-ts="3"] .tama-caption { font-size: 0.7rem; line-height: 1.3; }
+      html[data-ts="3"] .tama-actions .btn { min-height: 32px; padding: 5px 10px; font-size: 0.74rem; }
+      html[data-ts="2"] .tama-body, html[data-ts="3"] .tama-body { gap: 5px; }
+      html[data-ts="2"] .tama-point { padding: 6px 9px; gap: 8px; }
+      html[data-ts="3"] .tama-point { padding: 5px 8px; gap: 7px; }
+      html[data-ts="3"] .tama-point > div > b { font-size: 0.74rem; }
+      html[data-ts="3"] .tama-point span { font-size: 0.68rem; line-height: 1.28; }
+      html[data-ts="3"] .tama-kpis { gap: 5px; }
+      html[data-ts="3"] .tama-kpi { padding: 5px 8px; }
+      html[data-ts="3"] .tama-kpi strong { font-size: 0.98rem; }
+      html[data-ts="3"] .tama-kpi span { font-size: 0.64rem; line-height: 1.24; }
+      html[data-ts="2"] .tama-foot { padding: 6px 9px; }
+      html[data-ts="3"] .tama-foot { padding: 5px 8px; font-size: 0.67rem; line-height: 1.28; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -966,7 +1083,7 @@
       .hero-cake { animation: none; }
     }
 
-    .dial-note code, .no-think-mini code, .footnote code, .final-cta code, .use-card code, .fd-box code, .rent-box code, .path-box code {
+    .dial-note code, .no-think-mini code, .footnote code, .final-cta code, .use-card code, .fd-box code, .rent-box code, .path-box code, .tama-point code, .tama-foot code {
       white-space: normal; overflow-wrap: anywhere;
     }
   </style>
@@ -1000,18 +1117,19 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="hero-badge reveal" style="--d:0"><i></i>14 de diciembre · mi cumpleaños + build 1214</span>
-            <h1 class="reveal" style="--d:1">DeepSeek tiró la build <em>1214</em> justo en mi cumpleaños</h1>
+            <h1 class="reveal" style="--d:1">DeepSeek lanzó la build <em>1214</em> justo en mi cumpleaños</h1>
             <div class="hero-duel-line reveal" style="--d:2">
               <span class="hero-ver old">1017</span>
               <span class="hero-arrow" aria-hidden="true">→</span>
               <span class="hero-ver new">1214</span>
               <span class="hero-cake" aria-hidden="true">🎂</span>
             </div>
-            <p class="hero-sub reveal" style="--d:3">Sin poses de gurú: apenas la estoy probando. La 1017 en <button class="term" type="button" data-term="opencode-go"><b>OpenCode Go</b></button> ya me abrió los ojos sobre los <button class="term" type="button" data-term="mit">pesos abiertos</button>; y como DeepSeek lanzó la <b>1214</b> justo en mi cumpleaños (14 de diciembre), le dedico esta presentación para contarte qué cambia de verdad en mi flujo.</p>
+            <p class="hero-sub reveal" style="--d:3">Apenas la estoy probando en serio, pero la 1017 en <button class="term" type="button" data-term="opencode-go"><b>OpenCode Go</b></button> ya me abrió los ojos sobre los <button class="term" type="button" data-term="mit">pesos abiertos</button>. Como la <b>1214</b> salió justo el 14 de diciembre, aprovecho para contarte qué cambia de verdad en mi flujo.</p>
             <div class="hero-cta reveal" style="--d:4">
               <a class="btn primary" href="#s2" data-goto="s2">Ver cómo lo uso →</a>
               <button class="btn" type="button" id="heroGlossaryBtn">Abrir glosario</button>
             </div>
+            <div class="hero-teaser reveal" style="--d:5"><span aria-hidden="true">🕹️</span><span><b>Quédate hasta el final:</b> puse a prueba la 1214 con algo nostálgico y jugable, construido desde una sola imagen.</span></div>
           </div>
 
           <div class="duel reveal" style="--d:2" aria-label="Comparación rápida entre 1017 y 1214">
@@ -1026,7 +1144,7 @@
             </article>
             <div class="vs-badge" aria-hidden="true">VS</div>
             <article class="ver-card new">
-              <div class="ver-head"><span class="ver-tag">Regalo de hoy · 14 dic</span><span class="ver-date">build 1214 · MIT</span></div>
+              <div class="ver-head"><span class="ver-tag">Build nueva · 14 dic</span><span class="ver-date">build 1214 · MIT</span></div>
               <div class="ver-num">1214</div>
               <div class="ver-mini">
                 <div><span>Herramientas</span><b>En paralelo</b></div>
@@ -1204,7 +1322,7 @@
               <div class="feature-item"><span class="fi-ico" aria-hidden="true">⚡</span><div><b>Ahora, en la misma ronda</b><span>1214 lee archivos, revisa docs y dispara comprobaciones juntas. Menos <button class="term" type="button" data-term="round-trip">idas y vueltas</button>.</span></div></div>
               <div class="feature-item"><span class="fi-ico" aria-hidden="true">🧪</span><div><b>Ideal para implementar y testear</b><span>Justo en flujos con <button class="term" type="button" data-term="opencode-go">OpenCode Go</button> o <button class="term" type="button" data-term="herdr">Herdr</button> es donde más se siente que el ejecutor no se quede pegado.</span></div></div>
             </div>
-            <div class="callout-info"><span><b>Ojo honesto:</b> DeepSeek no publicó una cifra oficial de velocidad; esta animación ilustra la diferencia de rondas.</span></div>
+            <div class="callout-info"><span><b>Para ser claro:</b> DeepSeek no publicó una cifra oficial de velocidad; esta animación ilustra la diferencia de rondas.</span></div>
           </div>
 
           <div class="card sim-card reveal" style="--d:2" id="sim">
@@ -1452,11 +1570,11 @@
       </div>
     </section>
 
-    <!-- ============ 10 · CIERRE E INVITACIÓN ============ -->
-    <section class="slide" id="s10" data-title="Cierre: pruébalo sin humo" data-sub="Por dónde empezar con pesos abiertos y qué voy a medir esta semana" aria-hidden="true">
+    <!-- ============ 10 · VEREDICTO Y FUENTES ============ -->
+    <section class="slide" id="s10" data-title="Veredicto: por dónde empezar" data-sub="Cómo sumar pesos abiertos a tu flujo y qué voy a medir esta semana" aria-hidden="true">
       <div class="slide__inner">
         <header class="slide-head reveal" style="--d:0">
-          <span class="eyebrow">10 · Para cerrar</span>
+          <span class="eyebrow">10 · Antes de ir a la demo</span>
           <h2>Vale la pena <em>no depender de un solo modelo</em></h2>
           <p class="lede">Si hoy todo tu trabajo pasa por Claude (Sonnet/Opus), Gemini o GPT/Codex, te invito a probar un modelo de pesos abiertos como ejecutor. A mí me abrió los ojos.</p>
         </header>
@@ -1482,7 +1600,7 @@
               <div class="verdict-head"><span class="verdict-ico" aria-hidden="true">✓</span><h3>Úsalo ya para…</h3></div>
               <ul>
                 <li><b>Implementar y testear</b> en OpenCode Go / agentes con herramientas.</li>
-                <li><b>Estirar tu cuota frontier:</b> guarda Opus, Sonnet o Gemini para planificar y revisar.</li>
+                <li><b>Estirar tu cuota principal:</b> guarda Opus, Sonnet o Gemini para planificar y revisar.</li>
               </ul>
             </article>
             <article class="card verdict-card warn">
@@ -1502,10 +1620,10 @@
           </div>
 
           <div class="final-row reveal" style="--d:3">
-            <div class="final-cta"><span>Va dedicada a esta 1214 de cumpleaños (14 de dic). ¿Tú ya probaste pesos abiertos en tu flujo o sigues con un solo proveedor?</span></div>
+            <div class="final-cta"><span>¿Y qué sale cuando pones a prueba la 1214 en un proyecto completo desde cero? En la siguiente slide te muestro lo prometido.</span></div>
             <div class="final-actions">
               <button class="btn sm" type="button" id="finalGlossaryBtn">Glosario</button>
-              <button class="btn sm primary" type="button" id="restartBtn">↺ Volver al inicio</button>
+              <a class="btn sm primary" href="#s11" data-goto="s11">🕹️ Ver el Tamagotchi 3D →</a>
               <button class="btn sm" type="button" id="finalOverviewBtn">Índice</button>
             </div>
           </div>
@@ -1518,8 +1636,62 @@
             <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode Go</a><span class="sep">·</span>
             <a href="https://herdr.dev" target="_blank" rel="noopener">Herdr</a><span class="sep">·</span>
             <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">MCP</a><span class="sep">·</span>
-            <a href="https://cua.ai" target="_blank" rel="noopener">Trycua</a>.
-            14–15 dic 2026 (mi cumpleaños 🎂).</p>
+            <a href="https://cua.ai" target="_blank" rel="noopener">Trycua</a><span class="sep">·</span>
+            <a href="https://github.com/leip1493/tamagotchi-3d" target="_blank" rel="noopener">Tamagotchi 3D (repo)</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · LA PRUEBA REAL: TAMAGOTCHI 3D ============ -->
+    <section class="slide" id="s11" data-title="Prueba real: Tamagotchi 3D" data-sub="1 imagen de Nano Banana 2 + todo el resto construido por DeepSeek 1214" aria-hidden="true">
+      <div class="slide__inner">
+        <header class="slide-head reveal" style="--d:0">
+          <span class="eyebrow">11 · Lo prometido al inicio</span>
+          <h2>Me gustan los videojuegos, así que le pedí <em>un Tamagotchi 3D jugable</em></h2>
+          <p class="lede">Para no quedarme solo en tablas de benchmarks —y ponerme un poco nostálgico—, le pasé <b>una sola imagen de referencia</b> hecha con <button class="term" type="button" data-term="nano-banana"><b>Nano Banana 2</b></button> y dejé que DeepSeek 1214 construyera todo lo demás en código.</p>
+        </header>
+
+        <div class="tama-layout">
+          <div class="card tama-visual reveal" style="--d:1">
+            <div class="card-top">
+              <span class="dial-kicker">Antes vs. resultado en 3D</span>
+              <div class="seg" id="tamaViewTabs" role="group" aria-label="Elegir vista del Tamagotchi">
+                <button type="button" data-tview="front" class="on" aria-pressed="true">3D Frente</button>
+                <button type="button" data-tview="back" aria-pressed="false">3D Trasera</button>
+                <button type="button" data-tview="ref" aria-pressed="false">Referencia (6 vistas)</button>
+              </div>
+            </div>
+            <button class="tama-frame" id="tamaFrame" type="button" data-view="front" aria-label="Ampliar vista del Tamagotchi 3D en pantalla completa">
+              <img id="tamaImg" src="tamagotchi-front.webp" alt="Vista frontal del Tamagotchi 3D procedural con Mochi en la pantalla LCD" loading="lazy" />
+              <span class="tama-zoom" aria-hidden="true">🔍 Ampliar</span>
+            </button>
+            <p class="tama-caption" id="tamaCaption"></p>
+            <div class="tama-actions">
+              <a class="btn primary" href="https://leip1493.github.io/tamagotchi-3d/" target="_blank" rel="noopener">🕹️ Jugar el Tamagotchi 3D ↗</a>
+              <a class="btn" href="https://github.com/leip1493/tamagotchi-3d" target="_blank" rel="noopener">Ver código y BUILD-LOG ↗</a>
+            </div>
+          </div>
+
+          <div class="card tama-panel reveal" style="--d:2">
+            <div class="card-top">
+              <span class="dial-kicker">Detrás del experimento</span>
+              <div class="seg" id="tamaInfoTabs" role="group" aria-label="Explorar detalles técnicos">
+                <button type="button" data-tinfo="what" class="on" aria-pressed="true">🕹️ Qué hace</button>
+                <button type="button" data-tinfo="tech" aria-pressed="false">⚙️ 100 % código</button>
+                <button type="button" data-tinfo="stats" aria-pressed="false">📊 La sesión real</button>
+              </div>
+            </div>
+            <div class="tama-body" id="tamaInfoBody" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="final-row reveal" style="--d:3">
+          <div class="final-cta"><span>Va dedicada a esta 1214 de cumpleaños (14 de dic). ¿Qué proyecto nostálgico o práctico pondrías a prueba primero?</span></div>
+          <div class="final-actions">
+            <button class="btn sm" type="button" id="s11GlossaryBtn">Glosario</button>
+            <button class="btn sm primary" type="button" id="restartBtn">↺ Volver al inicio</button>
+            <button class="btn sm" type="button" id="s11OverviewBtn">Índice</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1535,7 +1707,7 @@
   <footer class="hud" aria-label="Navegación de diapositivas">
     <button class="nav-btn" id="prevBtn" type="button" aria-label="Diapositiva anterior">←</button>
     <div class="dots" id="dots" role="tablist" aria-label="Ir a diapositiva"></div>
-    <span class="counter" id="counter">01 / 10</span>
+    <span class="counter" id="counter">01 / 11</span>
     <button class="nav-btn" id="nextBtn" type="button" aria-label="Siguiente diapositiva">→</button>
   </footer>
 
@@ -1555,12 +1727,12 @@
       <div class="ov-head">
         <div>
           <span class="eyebrow">Índice</span>
-          <h3>10 diapositivas</h3>
+          <h3>11 diapositivas</h3>
         </div>
         <button class="icon-btn" id="ovClose" type="button" aria-label="Cerrar índice">✕</button>
       </div>
       <div class="overview-grid" id="ovGrid"></div>
-      <p class="ov-hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>G</kbd> glosario · <kbd>+</kbd> <kbd>−</kbd> tamaño del texto · <kbd>O</kbd> índice · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> cerrar · teclas <kbd>1</kbd>–<kbd>9</kbd> y <kbd>0</kbd> saltar</p>
+      <p class="ov-hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>G</kbd> glosario · <kbd>+</kbd> <kbd>−</kbd> tamaño del texto · <kbd>O</kbd> índice · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> cerrar · teclas <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> y <kbd>Fin</kbd> saltar</p>
     </div>
   </div>
 
@@ -1583,7 +1755,7 @@
         <div class="gl-filters" id="glossaryFilters" role="group" aria-label="Filtrar por categoría"></div>
       </div>
       <div class="glossary-list" id="glossaryList" aria-live="polite"></div>
-      <p class="gl-foot"><b>Atajo:</b> pulsa <kbd>G</kbd> en cualquier diapositiva para abrir o cerrar el glosario. <kbd>Esc</kbd> también lo cierra.</p>
+      <p class="gl-foot"><b>Atajo:</b> presiona <kbd>G</kbd> en cualquier diapositiva para abrir o cerrar el glosario. <kbd>Esc</kbd> también lo cierra.</p>
     </aside>
   </div>
 
@@ -1596,6 +1768,26 @@
     <div class="term-tip-foot">
       <em id="termTipHint"></em>
       <button class="term-tip-go" id="termTipGo" type="button">Abrir en glosario →</button>
+    </div>
+  </div>
+
+  <div class="tama-lb" id="tamaLightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del Tamagotchi 3D" aria-hidden="true">
+    <div class="tama-lb-panel">
+      <div class="tama-lb-head">
+        <div class="seg" id="tamaLbTabs" role="group" aria-label="Cambiar vista ampliada">
+          <button type="button" data-tview="front" class="on" aria-pressed="true">3D Frente</button>
+          <button type="button" data-tview="back" aria-pressed="false">3D Trasera</button>
+          <button type="button" data-tview="ref" aria-pressed="false">Referencia (6 vistas)</button>
+        </div>
+        <button class="icon-btn" id="tamaLbClose" type="button" aria-label="Cerrar vista ampliada">✕</button>
+      </div>
+      <div class="tama-lb-stage" id="tamaLbStage" data-view="front">
+        <img id="tamaLbImg" src="tamagotchi-front.webp" alt="Vista ampliada del Tamagotchi 3D" />
+      </div>
+      <div class="tama-lb-foot">
+        <p id="tamaLbCaption"></p>
+        <a class="btn sm primary" href="https://leip1493.github.io/tamagotchi-3d/" target="_blank" rel="noopener">🕹️ Jugar el Tamagotchi 3D ↗</a>
+      </div>
     </div>
   </div>
 
@@ -1617,7 +1809,7 @@
         badge: "Pieza intercambiable",
         desc: "Aquí es donde más valor aporta un modelo frontier como <b>Claude (Sonnet/Opus), Gemini o GPT</b>: entender el problema completo, partir la tarea y cuidar la arquitectura.",
         role: "Escribir la especificación, definir criterios de aceptación y revisar el código que vuelve del ejecutor.",
-        why: "Como no quemas tu cuota principal picando cada archivo o corriendo pruebas a mano, tu orquestador te rinde mucho más.",
+        why: "Como no quemas tu cuota principal editando cada archivo o corriendo pruebas a mano, tu orquestador te rinde mucho más.",
         tags: ["Spec-Driven", "Arquitectura", "Revisión humana"]
       },
       {
@@ -1645,7 +1837,7 @@
         desc: "Un modelo barato y rápido sirve de poco si mete deuda silenciosa. Por eso en mis flujos siempre hay <b>pruebas automatizadas</b> y una revisión humana al final.",
         role: "Validar casos de borde, comprobar que los tests pasen de verdad y decidir qué entra al repo.",
         why: "Con respuestas más rápidas al investigar y testear, iterar sobre feedback cuesta menos tiempo y menos dinero.",
-        tags: ["TDD", "Tests como contrato", "Human-in-the-loop"]
+        tags: ["TDD", "Tests como contrato", "Revisión humana"]
       }
     ];
 
@@ -1657,7 +1849,7 @@
         { ico: "🔌", title: "Scripts y MCPs locales", text: "Me sirvió incluso para armar con OpenCode un servidor MCP local y conectar herramientas de mi día a día.", tag: "Rol: automatización" }
       ],
       rivals: [
-        { ico: "🟣", title: "Con Claude (Sonnet / Opus)", text: "Opus 5.5 sigue arriba en la tabla (ej. 87.2 en OSWorld), pero cuesta mucho más. Uso frontera para pensar; DeepSeek para picar y testear.", tag: "Complemento, no guerra" },
+        { ico: "🟣", title: "Con Claude (Sonnet / Opus)", text: "Opus 5.5 sigue arriba en la tabla (ej. 87.2 en OSWorld), pero cuesta mucho más. Uso un orquestador fuerte (como Neon/Gemini, Opus o GPT) para pensar; DeepSeek para implementar y testear.", tag: "Complemento, no guerra" },
         { ico: "🔵", title: "Con Gemini", text: "Gemini me rinde genial para orquestar y razonar arquitectura; delegar la ejecución pesada a OpenCode Go me duplica el aire de cuota.", tag: "Menos desgaste de cuota" },
         { ico: "🟢", title: "Con GPT / Codex", text: "En la tabla de DeepSeek, 1214 casi empata a GPT-6.2 Sol en terminal (61.1 vs 61.5) y lo supera en OSWorld offline y SWE-sweep.", tag: "Misma liga en terminal" },
         { ico: "🔓", title: "Cero dependencia de un solo proveedor", text: "Si mañana sube una tarifa o falla una región, cambias una pieza de tu flujo y sigues produciendo igual.", tag: "Arquitectura desacoplada" }
@@ -1768,20 +1960,20 @@
     };
 
     const CASES = [
-      { id: "impl", ico: "🛠️", label: "Implementar y correr tests (OpenCode Go)", verdict: "green", verdictLabel: "🟢 Sweet spot", title: "Implementar y correr tests en OpenCode Go",
+      { id: "impl", ico: "🛠️", label: "Implementar y correr tests (OpenCode Go)", verdict: "green", verdictLabel: "🟢 Donde mejor rinde", title: "Implementar y correr tests en OpenCode Go",
         why: "Es justo donde más lo uso. Lee archivos, edita, corre tests y corrige con <b>+21.9 pts</b> en Terminal-Bench 4.1 y llamadas en paralelo.",
         config: "<code>thinking: high</code> + spec clara de entrada + revisión humana al cierre.",
-        tip: "Si ya usas OpenCode Go, aprovechas todo esto sin gastar tu cuota de modelos frontier." },
-      { id: "mcp", ico: "🔌", label: "Scripts, utilidades o MCP local", verdict: "green", verdictLabel: "🟢 Sweet spot", title: "Armar scripts, herramientas o un MCP local",
+        tip: "Si ya usas OpenCode Go, aprovechas todo esto sin gastar tu cuota principal." },
+      { id: "mcp", ico: "🔌", label: "Scripts, utilidades o MCP local", verdict: "green", verdictLabel: "🟢 Donde mejor rinde", title: "Armar scripts, herramientas o un MCP local",
         why: "Para construir adaptadores rápidos (como un servidor MCP local leyendo docs agent-friendly) rinde altísimo por lo poco que cuesta.",
         config: "<code>thinking: high</code> + pruebas automáticas sobre el contrato.",
         tip: "Pídele primero los tests del contrato y luego la implementación." },
-      { id: "compu", ico: "🖥️", label: "Tarea larga en pantalla con permisos", verdict: "green", verdictLabel: "🟢 Renta (con control)", title: "Automatizar pasos en pantalla (Computer use)",
+      { id: "compu", ico: "🖥️", label: "Tarea larga en pantalla con permisos", verdict: "green", verdictLabel: "🟢 Rinde bien (con control)", title: "Automatizar pasos en pantalla (Computer use)",
         why: "OSWorld V2.1 subió de <b>74.9 a 83.3</b>. 1017 no estaba entrenado para esto; 1214 ya compite de cerca.",
         config: "Harness compatible + permisos acotados + <code>thinking: high</code>.",
         tip: "Úsalo en entornos aislados y revisa antes de confirmar acciones." },
       { id: "datos", ico: "📋", label: "Clasificar o sacar JSON en volumen", verdict: "yellow", verdictLabel: "🟡 Depende", title: "Procesar texto o JSON en volumen",
-        why: "Renta bien por costo, pero solo si apagas thinking; si lo dejas en high pagas razonamiento innecesario.",
+        why: "Rinde muy bien por costo, pero solo si apagas thinking; si lo dejas en high pagas razonamiento innecesario.",
         config: "<code>thinking: apagado</code> (o low) + prefijo estable si vas por API.",
         tip: "Con un prompt base repetible aprovechas <code>cache hit</code> y reduces aún más la latencia." },
       { id: "arch", ico: "🧭", label: "Planificar arquitectura o decisiones críticas", verdict: "yellow", verdictLabel: "🟡 Mejor tu orquestador", title: "Definir arquitectura o specs complejas",
@@ -1814,7 +2006,7 @@
       me: {
         leftLabel: "Lo que voy a probar en mis repos",
         leftText: "1) Velocidad real implementando y testeando con <b>Herdr + OpenCode Go</b>; 2) si reduce fallos en terminal; 3) qué tal se porta computer use en tareas repetitivas.",
-        rightLabel: "Mi regla para no vender humo",
+        rightLabel: "Mi criterio para evaluarlo",
         rightText: "Si rinde bien en código real, se queda como mi implementador de cabecera; donde flaquee frente a mis orquestadores habituales, también lo contaré."
       }
     };
@@ -1837,13 +2029,16 @@
       { id: "mcp", term: "MCP", alt: "Model Context Protocol", cat: "Herramientas", slide: "s2", url: "https://modelcontextprotocol.io", urlLabel: "modelcontextprotocol.io", def: "Protocolo abierto estándar para conectar cualquier agente o app de IA con herramientas y servidores locales o remotos sin acoplarse a un proveedor." },
       { id: "mit", term: "Pesos abiertos (MIT)", cat: "Modelo", slide: "s1", url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214", urlLabel: "Hugging Face", def: "Modelo cuyos pesos se pueden descargar, inspeccionar y usar comercialmente bajo licencia MIT sin quedar atado a un proveedor." },
       { id: "moe", term: "MoE", alt: "Mixture of Experts", cat: "Modelo", slide: "s9", def: "Mezcla de expertos: 552B de parámetros totales, pero solo activa 8B al leer y 16B al escribir para mantener bajo costo y velocidad." },
+      { id: "nano-banana", term: "Nano Banana 2", alt: "generación de imágenes", cat: "Herramientas", slide: "s11", url: "https://gemini.google.com", urlLabel: "Gemini / Imagen", def: "Modelo de generación de imágenes usado para crear la única hoja de referencia de 6 vistas del Tamagotchi 3D antes de pasarla a DeepSeek 1214." },
       { id: "opencode-go", term: "OpenCode / OpenCode Go", cat: "Herramientas", slide: "s2", url: "https://opencode.ai", urlLabel: "opencode.ai", def: "Agente open-source de terminal y suscripción accesible (OpenCode Go) con acceso a modelos de pesos abiertos y políticas de cero retención de datos." },
       { id: "osworld", term: "OSWorld V2.1", cat: "Evaluación", slide: "s7", def: "Benchmark de manejo de computadora. Los puntajes con * usan el subconjunto offline de 82 tareas sin internet." },
       { id: "pico-valle", term: "Pico / valle", alt: "Peak / off-peak", cat: "Precios y API", url: "https://api-docs.deepseek.com/quick_start/pricing/", urlLabel: "Pricing API", def: "Franjas horarias de DeepSeek en API directa (valle tiene 50% de descuento frente a la tarifa pico)." },
+      { id: "procedural", term: "Procedural", alt: "generado por código", cat: "Modelo", slide: "s11", def: "Crear figuras 3D, texturas y sonidos usando matemáticas y código en tiempo real, sin descargar modelos .glb, imágenes ni audios externos." },
       { id: "razonamiento", term: "Thinking", alt: "razonamiento", cat: "Modelo", slide: "s8", url: "https://api-docs.deepseek.com/guides/thinking_mode/", urlLabel: "Guía Thinking", def: "Pasos internos de análisis antes de contestar. Regulable de 1 a 100 (apagado, low, high, max)." },
       { id: "round-trip", term: "Round-trip", alt: "ida y vuelta", cat: "Agentes", slide: "s6", def: "Cada viaje entre el modelo y una herramienta. Lanzar llamadas en paralelo reduce estas esperas." },
       { id: "swe-sweep", term: "SWE-sweep", cat: "Evaluación", slide: "s5", def: "Evaluación de resolución de tareas de ingeniería de software de punta a punta." },
       { id: "terminal-bench", term: "Terminal-Bench", cat: "Evaluación", slide: "s5", def: "Evaluación de agentes operando en terminal. 1214 marca 61.1 en la versión 4.1 frente a 39.2 de 1017." },
+      { id: "threejs", term: "Three.js", alt: "WebGL 3D", cat: "Herramientas", slide: "s11", url: "https://threejs.org", urlLabel: "threejs.org", def: "Librería de JavaScript para dibujar escenas 3D interactivas directo en el navegador con WebGL, sin plugins ni instalaciones." },
       { id: "thu", term: "THU-ResearchMath", cat: "Evaluación", slide: "s5", def: "Set privado de 65 problemas de matemática de investigación de la Universidad de Tsinghua." },
       { id: "token", term: "Token", alt: "fichas", cat: "Modelo", slide: "s3", def: "Unidad básica con la que el modelo procesa texto y mide contexto y precios." },
       { id: "tool-call", term: "Tool call", alt: "llamada a herramienta", cat: "Agentes", slide: "s3", def: "Instrucción del modelo para ejecutar una acción externa (leer archivo, correr test, buscar)." }
@@ -1863,6 +2058,7 @@
     let idx = 0;
     let overviewOpen = false;
     let glossaryOpen = false;
+    let lightboxOpen = false;
     let simTimer = null;
 
     function animateCounts(root) {
@@ -1976,6 +2172,7 @@
     $("#overviewBtn").addEventListener("click", openOverview);
     $("#heroGlossaryBtn").addEventListener("click", (e) => openGlossary(null, e.currentTarget));
     $("#finalOverviewBtn").addEventListener("click", openOverview);
+    $("#s11OverviewBtn").addEventListener("click", openOverview);
     $("#ovClose").addEventListener("click", () => closeOverview());
     overview.addEventListener("click", (e) => { if (e.target === overview) closeOverview(); });
 
@@ -2100,6 +2297,7 @@
     }
     $("#glossaryBtn").addEventListener("click", (e) => toggleGlossary(e.currentTarget));
     $("#finalGlossaryBtn").addEventListener("click", (e) => openGlossary(null, e.currentTarget));
+    $("#s11GlossaryBtn").addEventListener("click", (e) => openGlossary(null, e.currentTarget));
     $("#glossaryClose").addEventListener("click", () => closeGlossary());
     $("[data-close-glossary]").addEventListener("click", () => closeGlossary());
     glFilters.addEventListener("click", (e) => {
@@ -2280,11 +2478,12 @@
     /* ================= Teclado y Swipe ================= */
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (lightboxOpen) { closeTamaLightbox(); return; }
         if (glossaryOpen) { closeGlossary(); return; }
         if (overviewOpen) { closeOverview(); return; }
         hideTermTip();
       }
-      if (glossaryOpen || overviewOpen) return;
+      if (lightboxOpen || glossaryOpen || overviewOpen) return;
       const t = e.target;
       const tag = t && t.tagName ? t.tagName : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2654,7 +2853,7 @@
     });
     applyThink(75, false);
 
-    /* ================= S9: ¿Renta o no? + Calculadora ================= */
+    /* ================= S9: Criterio práctico + Semáforo ================= */
     const caseChips = $("#caseChips"), rentResult = $("#rentResult");
     let caseId = "impl";
     function renderCaseChips() {
@@ -2755,6 +2954,153 @@
       if (b && b.dataset.start !== activeStart) renderStart(b.dataset.start, true);
     });
     renderStart("new", false);
+
+    /* ================= S11: Prueba real (Tamagotchi 3D) ================= */
+    const TAMA_VIEWS = {
+      front: {
+        src: "tamagotchi-front.webp",
+        alt: "Vista frontal del Tamagotchi 3D procedural con Mochi en la pantalla LCD",
+        caption: "<b>Vista frontal jugable:</b> botones A / B / C (o clic directo en 3D), arrastra para girar y presiona <code>D</code> para activar el modo demo automático."
+      },
+      back: {
+        src: "tamagotchi-back.webp",
+        alt: "Vista trasera del Tamagotchi 3D procedural con 5 tornillos en cruz, tapa de pila y cadena",
+        caption: "<b>Vista trasera 100 % código:</b> tapa de pila curvada (<code>LR44 × 2 · 3V</code>), 5 tornillos con cruz real, altavoz, reset y cadena de 40 bolas."
+      },
+      ref: {
+        src: "tamagotchi-ref.webp",
+        alt: "Hoja original de referencia de 6 vistas del Tamagotchi hecha con Nano Banana 2",
+        caption: "<b>Única imagen de entrada:</b> hoja de 6 vistas generada con Nano Banana 2. Todo el 3D, LCD, física y sonido los programó DeepSeek 1214."
+      }
+    };
+
+    const TAMA_TABS = {
+      what: {
+        kind: "points",
+        items: [
+          { ico: "🐾", title: "Mascota virtual completa (Mochi)", text: "Alimenta (manzana), juega un minijuego de 3 rondas, duerme, limpia, crece en 4 etapas (Bebé → Adulto) y guarda tu partida." },
+          { ico: "🤖", title: "Modo Demo que se juega solo", text: "Presiona <code>D</code> (o el botón Demo) y un piloto automático presiona los botones 3D, juega el minijuego y cuida a Mochi solo." },
+          { ico: "🎛️", title: "Sensación física real + audio retro", text: "Los botones rosas se hunden e inclinan según dónde haces clic, mueven la cadena y suenan con efectos sintetizados." }
+        ],
+        foot: "<b>Para todo público:</b> ábrelo desde celular o computadora, sin instalar nada; funciona directo en el navegador."
+      },
+      tech: {
+        kind: "points",
+        items: [
+          { ico: "🧱", title: "Three.js + Vite sin archivos externos", text: "Construido con <button class='term' type='button' data-term='threejs'>Three.js</button> 100 % <button class='term' type='button' data-term='procedural'>procedural</button>: cero modelos <code>.glb</code>, cero texturas y cero audios descargados." },
+          { ico: "⛓️", title: "Física real en botones y cadena", text: "Carcasa huevo, 5 tornillos con cruz pasante, LCD pixel-art (84×76 en Canvas 2D), WebAudio y cadena de 40 bolas con <b>Verlet + PBD</b> (nunca tapa la pantalla)." },
+          { ico: "🧪", title: "Pruebas + QA visual + CI/CD", text: "<b>21 pruebas unitarias</b>, 4 scripts de QA en navegador headless y workflow en GitHub Actions que valida tests antes de publicar en Pages." }
+        ],
+        foot: "<b>Lo valioso:</b> el repo trae <code>AGENTS.md</code>, 3 skills propias y <code>docs/BUILD-LOG.md</code> con toda la trazabilidad."
+      },
+      stats: {
+        kind: "stats",
+        kpis: [
+          { big: "9 turnos · 4 h 30 m", label: "tiempo activo en OpenCode Go (deepseek-v4.1-flash · high)" },
+          { big: "325 pasos · 473 tools", label: "llamadas del agente (edit 152, shell 136, read 131, write 48…)" },
+          { big: "68.7 M tokens", label: "entrada procesada con 96.6 % de cache hit (0.53 M salida + reasoning)" },
+          { big: "$0.00 extra", label: "reportado en la suscripción OpenCode Go · 21/21 tests en verde" }
+        ],
+        foot: "<b>Transparencia:</b> métricas leídas directo de la base SQLite de OpenCode (<code>docs/BUILD-LOG.md</code>); el costo $0.00 corresponde al plan incluido en OpenCode Go."
+      }
+    };
+
+    const tamaViewTabs = $("#tamaViewTabs"), tamaFrame = $("#tamaFrame"), tamaImg = $("#tamaImg"), tamaCaption = $("#tamaCaption");
+    const tamaInfoTabs = $("#tamaInfoTabs"), tamaInfoBody = $("#tamaInfoBody");
+    const tamaLb = $("#tamaLightbox"), tamaLbTabs = $("#tamaLbTabs"), tamaLbStage = $("#tamaLbStage"), tamaLbImg = $("#tamaLbImg"), tamaLbCaption = $("#tamaLbCaption"), tamaLbClose = $("#tamaLbClose");
+    let activeTamaView = "front", activeTamaInfo = "what";
+
+    function renderTamaView(key, animate) {
+      const v = TAMA_VIEWS[key] || TAMA_VIEWS.front;
+      activeTamaView = key;
+      [tamaViewTabs, tamaLbTabs].forEach((bar) => {
+        if (!bar) return;
+        $$("button", bar).forEach((b) => {
+          const on = b.dataset.tview === key;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+      tamaFrame.dataset.view = key;
+      tamaImg.src = v.src;
+      tamaImg.alt = v.alt;
+      tamaCaption.innerHTML = v.caption;
+      if (tamaLbStage) {
+        tamaLbStage.dataset.view = key;
+        tamaLbImg.src = v.src;
+        tamaLbImg.alt = v.alt;
+        tamaLbCaption.innerHTML = v.caption;
+      }
+      if (animate) {
+        tamaFrame.classList.remove("swap");
+        void tamaFrame.offsetWidth;
+        tamaFrame.classList.add("swap");
+      }
+    }
+
+    function openTamaLightbox() {
+      hideTermTip();
+      if (glossaryOpen) closeGlossary(false);
+      if (overviewOpen) closeOverview(false);
+      renderTamaView(activeTamaView, false);
+      tamaLb.classList.add("open");
+      tamaLb.setAttribute("aria-hidden", "false");
+      lightboxOpen = true;
+      tamaLbClose.focus();
+    }
+    function closeTamaLightbox(restoreFocus) {
+      if (!lightboxOpen) return;
+      tamaLb.classList.remove("open");
+      tamaLb.setAttribute("aria-hidden", "true");
+      lightboxOpen = false;
+      if (restoreFocus !== false) tamaFrame.focus({ preventScroll: true });
+    }
+    tamaFrame.addEventListener("click", openTamaLightbox);
+    tamaLbClose.addEventListener("click", () => closeTamaLightbox());
+    tamaLb.addEventListener("click", (e) => { if (e.target === tamaLb) closeTamaLightbox(); });
+    tamaLbTabs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tview]");
+      if (b && b.dataset.tview !== activeTamaView) renderTamaView(b.dataset.tview, false);
+    });
+
+    function renderTamaInfo(key, animate) {
+      const t = TAMA_TABS[key] || TAMA_TABS.what;
+      activeTamaInfo = key;
+      $$("button", tamaInfoTabs).forEach((b) => {
+        const on = b.dataset.tinfo === key;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (t.kind === "stats") {
+        tamaInfoBody.innerHTML =
+          '<div class="tama-kpis">' + t.kpis.map((k) =>
+            '<div class="tama-kpi"><strong>' + k.big + '</strong><span>' + k.label + '</span></div>'
+          ).join("") + '</div>' +
+          '<div class="tama-foot"><span>' + t.foot + '</span></div>';
+      } else {
+        tamaInfoBody.innerHTML =
+          t.items.map((it) =>
+            '<div class="tama-point"><span class="tp-ico" aria-hidden="true">' + it.ico + '</span><div><b>' + it.title + '</b><span>' + it.text + '</span></div></div>'
+          ).join("") +
+          '<div class="tama-foot"><span>' + t.foot + '</span></div>';
+      }
+      if (animate) {
+        tamaInfoBody.classList.remove("swap");
+        void tamaInfoBody.offsetWidth;
+        tamaInfoBody.classList.add("swap");
+      }
+    }
+
+    tamaViewTabs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tview]");
+      if (b && b.dataset.tview !== activeTamaView) renderTamaView(b.dataset.tview, true);
+    });
+    tamaInfoTabs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tinfo]");
+      if (b && b.dataset.tinfo !== activeTamaInfo) renderTamaInfo(b.dataset.tinfo, true);
+    });
+    renderTamaView("front", false);
+    renderTamaInfo("what", false);
 
     /* ================= Inicialización ================= */
     updateUI();

@@ -197,7 +197,8 @@ Puedes copiar el esqueleto de `templates/carrusel-base.html` y las clases de las
 ## 5. Copy y tono
 
 - **Idioma:** español neutro latinoamericano con **tuteo**; voz de Luis en primera persona, cercana y directa. Nada de voseo ni españolismos (*ordenador*, *móvil* como principal, *vosotros*).
-- **Sin humo:** promesas concretas, cifras verificables y "qué te llevas" claro. Evita buzzwords vacíos.
+- **Sin humo ni tono de vendedor:** promesas concretas, cifras verificables y criterio de ingeniero desde tu experiencia real (en qué rol usas la herramienta en tu flujo y cómo se compara con lo que la audiencia ya usa hoy). Evita llenar el carrusel con tablas comerciales si basta un enlace en fuentes/primer comentario.
+- **Referencias externas ordenadas:** si mencionas apps, suscripciones o herramientas (ej. OpenCode Go, Herdr, GitHub Actions), deja claro dónde consultarlas en fuentes o en el primer comentario del post.
 - **Tono simple para adultos:** prohibido el tono/etiqueta "para niños" o infantilizar al lector. Analogías cotidianas (pizzas, fichas, cuaderno, traje de robot) están bien sin anunciarlas como "de niños".
 - **Humor:** solo si nace del contexto real (ej. cumpleaños de Luis, "mi primer merge fue un viernes a las 6 p. m."); autoironía suave, nunca chistes forzados.
 - **Estructura por slide (para `slides.md`):**

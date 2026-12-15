@@ -9,7 +9,7 @@ style_variant: "deck-interactivo-16-9 / carrusel-4-5"
 author: "Luis Izquierdo"
 role: "Senior Software Engineer"
 created_at: "2026-12-14"
-updated_at: "2026-12-14"
+updated_at: "2026-12-15"
 assets: "assets/slides.html"
 carousel_html: "assets/carrusel.html"
 carousel_pdf: "assets/carrusel.pdf"
@@ -35,13 +35,13 @@ sources:
 
 # DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple
 
-Pieza editorial sobre la build **DeepSeek-V4.1-Flash-1214** (14 dic 2026) frente a **1017** (17 oct 2026): qué cambió, usos reales, dónde se nota la mejora, dónde no usarla, cómo configurar **thinking** (apagado / low / high / max), dónde renta y cuál es su **sweet spot**.
+Pieza editorial sobre la build **DeepSeek-V4.1-Flash-1214** (14 dic 2026) frente a **1017** (17 oct 2026), contada desde el flujo real de Luis con **OpenCode Go** y **Herdr**, donde DeepSeek actúa como **implementador, tester e investigador** a bajo costo.
 
-Abre con un guiño: el 14 de diciembre es el cumpleaños de Luis y DeepSeek lo celebró liberando la build 1214 (misma arquitectura, mismo precio y más mañas). El contenido está escrito en lenguaje simple y directo, sin tecnicismos innecesarios ni tono infantil.
+Abre con un contexto personal real, sin poses de gurú: la build anterior (1017) le abrió los ojos sobre el potencial de los modelos de **pesos abiertos**, y como DeepSeek lanzó la **1214** justo en su cumpleaños (14 de diciembre), le dedica esta presentación a contar qué cambia de verdad en su flujo diario. Invita a quienes hoy solo usan Claude (Sonnet/Opus), Gemini o GPT/Codex a probar herramientas accesibles de gran valor y bajo costo.
 
 ## Piezas entregables
 
-- **Presentación interactiva 16:9:** [`assets/slides.html`](assets/slides.html) — 13 diapositivas, mobile-first, autocontenida (CSS y JS embebidos), sin dependencias externas. Incluye glosario de 30 términos con tooltip al hover/focus y panel con buscador, control de tamaño de texto 100–130 % sin deformar el contenido, simulador, perilla de thinking y selector de «¿Renta o no?».
+- **Presentación interactiva 16:9:** [`assets/slides.html`](assets/slides.html) — 10 diapositivas ágiles, mobile-first, autocontenida (CSS y JS embebidos), sin dependencias externas. Incluye diagrama interactivo del flujo real, glosario de 27 términos (incluyendo herramientas, suscripciones y tecnologías con enlaces oficiales) con tooltip al hover/focus y panel buscador, control de tamaño de texto 100–130 % proporcional y aprovechando el ancho en escritorio sin scroll interno, boletín unificado (1017 vs 1214 + ranking vs Opus 5.5 y GPT-6.2 Sol), simulador en paralelo, perilla de thinking con toggle de API, semáforo de criterio práctico + checklist antes de delegar (con enlaces externos a precios oficiales), y selector de punto de partida al cierre.
 - **Carrusel LinkedIn 4:5:** [`assets/carrusel.html`](assets/carrusel.html) y su PDF [`assets/carrusel.pdf`](assets/carrusel.pdf) — 9 slides de 1080×1350 px, estilo verde grafito, tipografía grande, mucho aire y apoyo gráfico (barras, diagramas de bloques, perilla, semáforo). Exportable con `@page`; el PDF se genera con impresión a tamaño exacto de página.
 - **Estilo:** verde grafito (`content/styles/verde-grafito.css`), variantes `deck-interactivo-16-9` y `carrusel-4-5`.
 - **Estado:** borrador para revisión antes de publicar.
@@ -58,32 +58,29 @@ Abre con un guiño: el 14 de diciembre es el cumpleaños de Luis y DeepSeek lo c
 | 06 | «El botón de pensar más o menos» | Perilla 0–100 con high destacado + cuatro tarjetas apagado / low / high / max + regla de oro |
 | 07 | «¿Dónde renta y dónde no?» | Semáforo en tres bandas (Renta / Depende / Aquí no) + banner de sweet spot |
 | 08 | «Mismo bolsillo, misma llave» | Precios grandes $0.30 / $1.20, valle −50 %, API `deepseek-flash`, chips de ahorro y specs |
-| 09 | «¿Vale la pena? En una servilleta.» | Tres veredictos (actualiza / mídilo / no lo fuerces) + pregunta para comentarios + cierre de cumpleaños |
+| 09 | «¿Vale la pena? En una servilleta.» | Tres veredictos (actualiza / mídelo / no lo fuerces) + pregunta para comentarios + cierre de cumpleaños |
 
 Reglas aplicadas al carrusel: pie mínimo `Luis Izquierdo · Senior Software Engineer` + numeración `01/09`; cuerpo y tarjetas de 24–32 px sobre el lienzo de 1080×1350; etiquetas de 18–22 px; sin bloques apretados (cada slide deja 45–140 px libres antes del pie). El PDF tiene 9 páginas de 1080×1350 px.
 
-## Guion de la presentación interactiva (13 diapositivas)
+## Guion de la presentación interactiva (10 diapositivas)
 
-1. **Portada — regalo de cumpleaños** — «DeepSeek me regaló una build por mi cumpleaños»; 1017 → 1214; cifras clave (+21.9 pts en terminal, +35.2 pts en ciencia, ×4.1, $0 de cambio de precio).
-2. **En 30 segundos: ¿qué es 1214?** — el cerebro (mismo MoE 552B, 1M de contexto, texto e imágenes), las manos (herramientas en paralelo), el cuerpo (harness) y el bolsillo (mismo precio y misma API).
-3. **Chuleta ilustrada** — seis términos con analogía: token (fichas), contexto (mochila), KV cache (cuaderno), thinking (pensar antes), harness (traje de robot) y tool call (pedir ayuda). Hover/tap muestra la explicación completa.
-4. **¿Dónde lo uso?** — pestañas con ejemplos concretos: Programar (bugs con tests, tests/docs, app desde cero, migrar/refactorizar), Día a día (ordenar archivos, PDFs/imágenes a tabla, formularios, resúmenes), Crear y estudiar (escena 3D desde video, explicar temas, resumir tablas, preparar clase). Nota de permisos y revisión humana.
-5. **El boletín** — 1017 vs 1214 en 5 pruebas con filas seleccionables, cambio entre puntos y % de mejora, puesto y líder de cada materia; matices de fuente.
-6. **Herramientas en paralelo** — simulador «antes una cola, ahora todos a la vez»; 3 esperas → 1 espera, mismo largo de respuesta.
-7. **Computer use** — OSWorld V2.1 de 74.9 a 83.3 (2.º de 6); qué necesita (harness + permisos), frameworks y backends CUA; advertencia de que 1017 y V4 Pro no estaban entrenados para esto.
-8. **El botón de pensar (thinking)** — perilla interactiva 0–100 con cuatro atajos: apagado, low, high (default) y max; barras ilustrativas de esfuerzo/tiempo/ayuda y tarjetas clicables con cuándo usar cada uno.
-9. **Recetas de thinking en código** — pestañas Apagado / low / high / max con ejemplo de código (Chat Completions, SDK de OpenAI), tarea ejemplo, por qué, y lista de «cuándo NO usar thinking».
-10. **¿Renta o no?** — selector de 8 tareas con semáforo (🟢 sweet spot / 🟡 depende / 🔴 aquí no), config recomendada, tip de bolsillo y banner de sweet spot.
-11. **Precio y ficha** — ficha corta (552B MoE, 8B/16B activos, 1M de contexto, 890B de KV cache, multimodal, MIT), misma API `deepseek-flash`, calculadora pico/valle y chips para pagar menos.
-12. **Boletín completo de la clase** — ranking interactivo de 6 columnas por prueba (MiniMax M4, Kimi K3.1 Pro, GPT-6.2 Sol, Claude Opus 5.5).
-13. **Veredicto en una servilleta** — úsalo ya / mídelo antes / no lo usaría para…; fuentes enlazadas, botón de glosario y cierre de cumpleaños.
+1. **Portada — cumpleaños + pesos abiertos** — «DeepSeek tiró la build 1214 justo en mi cumpleaños»; dedicatoria natural en `.hero-sub` por el lanzamiento del 14 de diciembre, sin poses de gurú; 1017 en OpenCode Go ya me abrió los ojos; cifras clave (+21.9 pts en terminal, ×4.1 ciencia, 83.3 OSWorld, $0 subida de precio).
+2. **Mi flujo real (interactivo)** — selector clickable de los 4 roles: Tú / Orquestador (planifica y revisa) → OpenCode Go + Herdr (conexión sin lock-in y cero retención) → DeepSeek 1214 (implementador, tester e investigador) → Tests y criterio humano. En celular (`< 700 px`) funciona como acordeón expandible/colapsable bajo cada paso para evitar desplazarse al fondo; en tablet/escritorio (`≥ 700 px`) mantiene las tarjetas y el panel de detalle inferior.
+3. **Chuleta rápida** — seis términos con analogía corta: token, contexto, KV cache, thinking, harness y tool call. Hover/tap muestra la definición completa.
+4. **Lo que me abrió los ojos** — pestañas: En mi flujo (implementar sobre spec, correr tests, mapear bases de código nuevas, scripts/MCPs locales), Con Sonnet / Opus / Gemini / GPT (complemento y ahorro de cuota) y Si aún no lo pruebas (invitación a OpenCode Go, MIT y cero retención).
+5. **Los números vs competencia (unificado)** — 1017 vs 1214 en 5 pruebas (con toggle Puntos / %) + ranking compacto de 6 modelos en la misma vista (Opus 5.5, GPT-6.2 Sol, Kimi K3.1 Pro, MiniMax M4). Nota transparente de que no incluye Sonnet ni Gemini y son cifras del fabricante.
+6. **Herramientas en paralelo** — simulador ilustrativo con ejemplo de implementador/tester (`Leer repo`, `Tests`, `Docs`): 3 esperas → 1 espera.
+7. **Computer use** — OSWorld V2.1 de 74.9 a 83.3 (2.º de 6, a 3.9 pts de Opus 5.5); 4 pasos + harnesses/backends + advertencia de permisos y revisión humana.
+8. **Thinking y recetas** — perilla interactiva 0–100 (apagado / low / high / max) + toggle «Cuándo usarlo» (con reglas de cuándo NO abusar) y «Si usas la API» (código sincronizado con la perilla).
+9. **Criterio práctico y checklist** — semáforo interactivo de 7 tareas reales (desde implementar/testear en OpenCode Go hasta matemática dura) + ficha corta (552B MoE MIT, 1M contexto, OpenCode Go) + checklist clickable de 4 filtros antes de delegar (spec, tests, cero retención, revisión humana) + enlaces de referencia a precios oficiales y model card.
+10. **Cierre e invitación** — selector «¿Cuál es tu punto de partida?» (Solo uso modelos cerrados / Ya uso OpenCode / Lo que voy a probar hoy) + veredicto en 3 columnas + cierre con dedicatoria de cumpleaños («Va dedicada a esta 1214 de cumpleaños (14 de dic)»), pregunta abierta y fuentes enlazadas.
 
 ## Interacciones y accesibilidad (presentación)
 
 - **Mobile-first:** base de una columna, scroll vertical natural, botones táctiles amplios y sin scroll horizontal; mejoras progresivas en tablet (≥ 700 px) y escritorio (≥ 1024 px).
-- **Tamaño de texto:** control `A−` / `A+` o teclas `+` / `−`; niveles 100 %, 110 %, 120 % y 130 %. Escala solo la tipografía (`html` en `rem`); en escritorio las 13 diapositivas caben sin scroll interno en todos los niveles.
-- **Glosario con hover:** términos subrayados y tarjetas ilustradas muestran tooltip al pasar el mouse o al enfocar con teclado; clic/tap abre el glosario completo (30 términos, buscador, filtros y «Ver en contexto»). Atajo `G`.
-- **Navegación:** flechas, `Espacio`, botones, puntos, `Inicio`/`Fin`, teclas `1`–`9` y `0`, swipe táctil, `O` índice, `F` pantalla completa.
+- **Tamaño de texto:** control `A−` / `A+` o teclas `+` / `−`; niveles 100 %, 110 %, 120 % y **130 % por defecto** (pensado para aprovechar escritorios amplios y mantener buena legibilidad en celular). Escala proporcionalmente encabezados, tarjetas y ancho de contenedor; en escritorio las 10 diapositivas caben sin scroll interno en todos los niveles.
+- **Glosario con hover y tooltip táctil:** en escritorio, pasar el mouse o enfocar con teclado sobre términos subrayados y tarjetas muestra el tooltip `#termTip` (y clic/`Enter` abre el glosario completo). En celular/táctil, el **1er tap** abre el tooltip flotante anclado entre la barra superior y el HUD con botón **`Abrir en glosario →`** (`#termTipGo`) y cierre **`✕`** (`#termTipClose`); un 2.º tap sobre el mismo término o tocar `Abrir en glosario →` abre el drawer completo (27 términos, incluyendo herramientas, suscripciones y tecnologías con enlaces oficiales, buscador, filtros y «Ver en contexto»), mientras que tocar fuera o hacer scroll lo cierra. Atajo `G`.
+- **Navegación y atajos visibles:** barra inferior permanente en escritorio con los atajos (`←`/`→`/`Espacio`, `1`–`0`, `G`, `O`, `+`/`−`, `F`, `Esc`), además de botones, puntos, `Inicio`/`Fin` y swipe táctil en celular.
 - **Animaciones:** conteo de métricas, barras animadas, transiciones suaves y respeto a `prefers-reduced-motion`.
 
 ## Thinking: resumen para el guion

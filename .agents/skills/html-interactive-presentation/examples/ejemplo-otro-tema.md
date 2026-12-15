@@ -96,7 +96,7 @@ Mismo pie `Luis Izquierdo · Senior Software Engineer` + `01/09`; cuerpo 24–32
 
 ## 4. Cómo reutilizar la implementación de referencia
 
-1. Copia `content/drafts/deepseek-flash-1214-vs-1017/assets/slides.html` y `carrusel.html` como base (o copia solo el `<style>` + esqueleto JS: tokens, deck, teclado, `applyTextSize`, `GLOSSARY`, `termTip`, `go()`).
+1. Copia `content/drafts/deepseek-flash-1214-vs-1017/assets/slides.html` y `carrusel.html` como base (la implementación validada usa **10 slides**, **130 % de texto por defecto** con `tsIdx = 3` / `rem` + `vw * var(--fs)`, barras permanentes `.kbd-bar` en escritorio, acordeón móvil en `#s2` y `#termTip` táctil). Si tu tema pide más detalle, puedes extenderla a 12–13 slides.
 2. Reemplaza los arrays de datos:
    - `GLOSSARY` → tus 20–30 términos.
    - `USES` → tus 3 categorías × 4 ejemplos.
@@ -104,6 +104,6 @@ Mismo pie `Luis Izquierdo · Senior Software Engineer` + `01/09`; cuerpo 24–32
    - `RECIPES` → tus recetas de comandos/código (con ejemplo + por qué).
    - `CASES` → tus casos de "¿Renta o no?" con `verdict` green/yellow/red.
    - `THINK`/perilla → renómbrala conceptualmente (`cuánto reescribo`) manteniendo 4 presets y 3 barras ilustrativas.
-3. Mantén los IDs/clases que usa el JS (`#tsUp`, `#tsDown`, `#tsVal`, `#dots`, `#counter`, `#progressBar`, `#duelChart`, `#duelDetail`, `#sim`, `#thinkRange`, `#dialNum`, `#dialName`, `#dialTip`, `#recipeTabs`, `#recipeCode`, `#recipeTask`, `#recipeWhy`, `#caseChips`, `#rentResult`, `#inTokens`, `#outTokens`, `#calcCost`, `#compChips`, `#compChart`, `#compInsight`, `#glossary*`, `#termTip`, `#overview*`) o actualiza el JS a la par.
+3. Mantén los IDs/clases que usa el JS (`#tsUp`, `#tsDown`, `#tsVal`, `#dots`, `#counter`, `#progressBar`, `#flowSteps`, `#flowDetail`, `#duelChart`, `#duelDetail`, `#sim`, `#thinkRange`, `#dialNum`, `#dialName`, `#dialTip`, `#recipeTabs`, `#recipeCode`, `#recipeTask`, `#recipeWhy`, `#caseChips`, `#rentResult`, `#checkList`, `#compChips`, `#compChart`, `#compInsight`, `#glossary*`, `#termTip`, `#termTipGo`, `#termTipClose`, `#overview*`) o actualiza el JS a la par. Cuando el tema no sea de precios/costes, reemplaza calculadoras comerciales por `#checkList` (checklist práctico) + enlaces externos oficiales en `.ref-row`.
 4. Ajusta el copy de `slides.md`, `content/IDEAS.md` y (si aplica) `content/styles/README.md`.
 5. Ejecuta el QA de `references/qa-playbook.md` y corrige hasta que todo pase.

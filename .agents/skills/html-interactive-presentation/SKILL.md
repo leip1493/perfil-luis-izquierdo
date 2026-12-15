@@ -14,7 +14,7 @@ description: >-
 Runbook replicable para construir una presentación HTML autocontenida (16:9, mobile-first) y su carrusel 4:5 para LinkedIn, con la identidad visual **verde grafito**, la voz editorial de Luis y QA automatizado.
 
 **Implementación de referencia ya validada (DeepSeek V4.1-Flash 1214 vs 1017):**
-- `content/drafts/deepseek-flash-1214-vs-1017/assets/slides.html` (13 slides, interacción completa)
+- `content/drafts/deepseek-flash-1214-vs-1017/assets/slides.html` (10 slides, interacción completa, 130 % por defecto)
 - `content/drafts/deepseek-flash-1214-vs-1017/assets/carrusel.html` + `carrusel.pdf` (9 slides 1080×1350)
 - `content/drafts/deepseek-flash-1214-vs-1017/slides.md` (guion, metadatos y registro)
 - `content/styles/verde-grafito.css` y `content/styles/README.md` (tokens y registro de estilos)
@@ -111,7 +111,9 @@ background-image: repeating-linear-gradient(90deg, rgba(237, 241, 238, 0.028) 0 
 ### Voz y tono editorial (obligatorio)
 
 - **Español neutro latinoamericano con tuteo** (tú: *pides, abres, tienes, puedes*). Nada de voseo ni español de España. Para dispositivos: *teléfono/celular*, no *móvil* como sustantivo principal.
-- **Primera persona, cercana, sin humo ni buzzwords.** Frases cortas, claras, con ejemplos concretos. Puedes usar un gancho personal/humorístico si nace del contexto real (ej. "el 14 de diciembre es mi cumpleaños y DeepSeek sacó la build 1214").
+- **Primera persona, cercana, sin humo ni buzzwords.** Frases cortas, claras, con ejemplos concretos. Puedes usar un gancho personal/humorístico si nace del contexto real (ej. "el 14 de diciembre es mi cumpleaños y DeepSeek sacó la build 1214", y dedicar la pieza desde ese ángulo).
+- **Criterio de ingeniero, nunca vendedor de herramientas:** aterriza el tema en tu flujo real (qué rol cumple cada herramienta, p. ej. orquestador vs implementador/tester, qué suscripción o harness usas como OpenCode Go o Herdr) y compáralo con lo que tu audiencia usa hoy (Sonnet, Opus, Gemini, GPT Codex). Si hay tablas comerciales o calculadoras de precios, prioriza un checklist o criterio práctico y deja el enlace oficial a precios/specs para quien quiera profundizar.
+- **Idioma práctico sin giros raros:** evita frases ambiguas como *"repos ajenos"* o *"código ajeno"* (di *"bases de código nuevas"* o *"mapear módulos existentes"*).
 - **Humor suave y propio**: autoironía, referencias reales de la trayectoria (ej. "cuando entendía 'el árabe' en vez de Laravel", "me comí la cuota semanal"), sin chistes forzados ni exagerados.
 - **Prohibido el tono/etiqueta "para niños"**: el objetivo es lenguaje simple para adultos. No escribas "para niños", "como para niños", "tú también puedes leerlo" ni infantilices al lector. Puedes usar analogías cotidianas (fichas, mochila, cuaderno, traje de robot, pizzas) sin anunciar que son "de niños".
 - **Datos con matiz:** si las cifras son autoevaluadas por un fabricante, benchmarks privados o animaciones ilustrativas, dilo en una nota visible y breve. No inventes cifras de velocidad. Etiqueta lo ilustrativo como "barras ilustrativas, no oficiales".
@@ -119,25 +121,24 @@ background-image: repeating-linear-gradient(90deg, rgba(237, 241, 238, 0.028) 0 
 
 ---
 
-## 3. Arquitectura recomendada de la presentación interactiva (12–13 slides)
+## 3. Arquitectura recomendada de la presentación interactiva (10–13 slides)
 
-Un tema por slide, poco texto, una idea fuerte, mucho apoyo visual (tarjetas, barras, diagramas de bloques, semáforos, perillas). El objetivo es que se entienda sin leer párrafos.
+Un tema por slide, poco texto, una idea fuerte, mucho apoyo visual (tarjetas, barras, diagramas de bloques, semáforos, perillas, checklists). El objetivo es que se entienda sin leer párrafos ni cansar al lector. La referencia de DeepSeek funciona mejor condensada en **10 slides** bien aireadas; amplía a 12–13 solo si cada slide adicional aporta un interactivo único sin relleno.
 
 | # | Slide | Propósito | Componente interactivo típico |
 | --- | --- | --- | --- |
-| 1 | Portada | Gancho personal + duelo "antes → después" + 3–4 cifras clave | Contadores animados (`data-count`) |
-| 2 | En 30 segundos | Modelo mental en 4 piezas (cerebro/manos/cuerpo/bolsillo o equivalente: qué es, cómo funciona, qué cambia, cuánto cuesta) | Tarjetas con términos enlazados al glosario |
-| 3 | Chuleta ilustrada | 6 conceptos clave con analogía y dibujo/emoji | Tarjetas `.gloss-card` con tooltip hover/focus y clic a glosario |
-| 4 | ¿Dónde lo uso? | 3 pestañas con 4 ejemplos reales cada una (programar / día a día / crear y estudiar) | Tabs que re-renderizan tarjetas con animación |
+| 1 | Portada | Gancho/dedicatoria personal + duelo "antes → después" + 3–4 cifras clave | Contadores animados (`data-count`) |
+| 2 | Mi flujo / En 30 s | Modelo mental o reparto de roles en 3–4 piezas (orquestador, implementador, memoria…) | Escritorio: maestro-detalle (`#flowSteps` + `#flowDetail`). Móvil: acordeón inline |
+| 3 | Chuleta ilustrada | 6 conceptos clave con analogía y dibujo/emoji | Tarjetas `.gloss-card` con tooltip hover/tap y acceso a glosario |
+| 4 | Usos y contexto real | Pestañas con ejemplos reales + comparación honesta con herramientas que la gente ya usa hoy | Tabs que re-renderizan tarjetas con animación |
 | 5 | El boletín / datos | Comparativa antes vs después en 5 pruebas o métricas | Filas seleccionables + panel de detalle + toggle puntos / % |
 | 6 | Mecanismo estrella | Explicar el cambio principal con un símil visual (ej. herramientas en paralelo) | Simulador animado o diagrama por pasos |
 | 7 | Capacidad nueva | Números + cómo se usa + advertencia de requisitos | Carrera/score + pasos + chips de compatibilidad |
-| 8 | Configuración / perilla | Niveles o ajustes disponibles (ej. thinking: apagado/low/high/max) | Slider + presets clicables + barras ilustrativas |
-| 9 | Recetas y cuándo NO | Ejemplos de uso en código o comandos + lista de "cuándo no usarlo" | Tabs de receta con bloque de código y ejemplo |
-| 10 | ¿Renta o no? | Semáforo por tipo de tarea + sweet spot | Selector de casos con resultado dinámico |
-| 11 | Precio o ficha técnica | Números grandes, calculadora, trucos para pagar menos | Calculadora con sliders + copiar nombre de API |
-| 12 | Versus competencia (opcional) | Ranking de la tabla original | Chips por prueba + barras ordenadas |
-| 13 | Veredicto y fuentes | Úsalo / mídilo / no lo fuerces + CTA + fuentes | Botones glosario / reiniciar / índice |
+| 8 | Configuración + recetas | Dial/perilla (thinking: apagado/low/high/max) combinado con tabs de receta o bloque de código | Slider + presets clicables + tabs de código y barras ilustrativas |
+| 9 | ¿Dónde encaja? + checklist | Semáforo por tipo de tarea + checklist práctico antes de delegar (en lugar de calculadora comercial) + enlaces oficiales | Selector de casos dinámico + checklist interactivo con score |
+| 10 | Cierre y fuentes | Veredicto en una servilleta ("pruébalo sin humo") + dedicatoria/CTA + enlaces a herramientas | Botones glosario / reiniciar / índice + chips de fuentes |
+
+(Si un tema técnico puro sí requiere comparar precios o una segunda tabla de competencia, puedes desdoblar Config/Recetas o Ficha técnica hasta 12–13 slides; evita sliders comerciales cuando desvíen la pieza hacia tono de venta.)
 
 **Adaptación a otros temas:** sustituye "antes/después" por "enfoque A vs B", "sin X vs con X", "versión anterior vs nueva". Los componentes interactivos se reutilizan con otros datos: el simulador de pasos sirve para explicar herramientas en paralelo, un flujo de merge/rebase, una cola vs batch, etc.; la perilla sirve para niveles de esfuerzo, riesgo, configuración o intensidad; el semáforo sirve para "cuándo sí / cuándo no".
 
@@ -190,43 +191,48 @@ Diseña primero para 360–390 px de ancho y mejora progresivamente:
 ```
 
 - **Evita scroll horizontal siempre**: `overflow-x: hidden` en `.slide`, `min-width: 0` en hijos de grids/flex, `overflow-wrap: anywhere` en código y textos largos, `white-space: normal` en `code` cuando va dentro de párrafos.
+- **Maestro-detalle en escritorio → acordeón en móvil (`< 700px`):** en vistas de roles/pasos (`#s2`), evita mostrar una lista arriba y un panel lejano abajo en teléfono. Envuelve cada ítem en `<article class="flow-item">` con `<button class="flow-node">` + un hermano `<div class="fn-body">` (nunca anides un `<button data-term>` dentro de otro `<button>`), alimentados por el mismo helper HTML (`flowBodyHtml(f)`) que usa `#flowDetail` en escritorio. Alterna `aria-expanded` / `aria-pressed` según `matchMedia("(min-width: 700px)")` y llama a `ensureVisibleInSlide(slide, el)` al cambiar o expandir en móvil para mantener el contenido visible sin saltos bruscos.
+- **Cero amontonamiento en móvil (`< 700px` a 130 %):** mantén `.vs-badge` dentro del flujo estático entre tarjetas apiladas (no `position: absolute` encima), evita colapsar `.seg` o filas `.mr-row` a anchos minúsculos y pasa rejillas secundarias (`.spec-mini`) a 2+1 o 1 columna según espacio.
 - Botones táctiles de al menos ~36–40 px de alto; en móvil oculta textos largos de botones secundarios (deja iconos o etiquetas cortas).
 - El HUD/topbar van fijos; el deck vive entre ambos (`top: var(--top-h); bottom: var(--hud-space)`), así el contenido scrollea sin quedar tapado.
 - En móvil el scroll vertical por slide es normal y esperado; lo que NO se permite es scroll horizontal ni contenido cortado.
 
 ### 4.3 Tamaño de texto 100–130 % sin deformar ni generar scroll interno
 
-**Aprendizaje clave de la iteración:** NO uses `zoom` ni `transform: scale()` sobre el contenido para agrandar texto: reduce el ancho de layout, deforma tarjetas y aparecen scrolls internos incómodos.
+**Aprendizaje clave de la iteración:** NO uses `zoom` ni `transform: scale()` sobre el contenido para agrandar texto: reduce el ancho de layout, deforma tarjetas y aparecen scrolls internos incómodos. Tampoco dividas `max-width` de `.slide__inner` por `var(--fs)` (es un residuo de CSS `zoom` que encoge el contenedor justo cuando sube la letra).
 
-**Solución validada:** escala solo la tipografía con `rem` desde la raíz y compacta espacios por nivel.
+**Solución validada:** arranca en **130 % por defecto (`tsIdx = 3`, `data-ts="3"`, `--fs: 1.3`)** porque ofrece la mejor lectura en escritorio y móvil, escala toda la tipografía con `rem` y `clamp(..., * var(--fs), ...)` desde la raíz, y compacta espacios solo en portátiles de altura baja (`max-height: 830px`).
 
 ```css
-:root { --fs: 1; }
-html { font-size: calc(16px * var(--fs)); }   /* todos los font-size en rem (no px ni vw) */
+:root { --fs: 1.3; }
+html { font-size: calc(16px * var(--fs)); }   /* todos los font-size en rem o clamp proporcional a --fs */
 ```
 
 ```js
 const TS_STEPS = [1, 1.1, 1.2, 1.3];          // 100 / 110 / 120 / 130 %
-let tsIdx = 0;
+let tsIdx = 3;                                 // 130 % por defecto
+const TS_KEY = "dsdeck-fs-idx-v2";             // versiona la clave si cambias el default
 function applyTextSize(i, persist) {
   tsIdx = Math.max(0, Math.min(TS_STEPS.length - 1, i));
   const z = TS_STEPS[tsIdx];
   document.documentElement.style.setProperty("--fs", String(z));
   document.documentElement.dataset.ts = String(tsIdx);   // html[data-ts="1|2|3"]
   document.body.dataset.ts = String(tsIdx);
-  if (persist) { try { localStorage.setItem("dsdeck-fs-idx", String(tsIdx)); } catch (e) {} }
+  if (persist) { try { localStorage.setItem(TS_KEY, String(tsIdx)); } catch (e) {} }
 }
 ```
 
-- Controles `A−` / `A+` en topbar + atajos `+` / `−`; guarda preferencia en `localStorage`; restaura al cargar.
-- No cambies anchos, columnas ni paddings horizontalmente con `--fs`; deja que el texto fluya y envuelva.
-- **Compactación por nivel** en escritorio (`@media (min-width: 1024px)`): reglas `html[data-ts="2"]` y `html[data-ts="3"]` que solo reducen gaps, paddings, alturas de pistas y márgenes (nunca tamaño de fuente ni contenido). Ejemplo real: en `data-ts="3"` ocultar `.bench-tag` secundario, reducir `gap` de `.slide__inner` a 6px, padding de tarjetas a ~9–11px, `line-height` de párrafos a 1.4.
-- **Criterio de aceptación obligatorio:** a 1366×768 y 1920×1080, para los 4 niveles, cada slide debe cumplir `scrollHeight <= clientHeight` y `scrollWidth <= clientWidth` (cero scroll interno y cero scroll horizontal). En móvil 390 px a 130 % tampoco debe haber scroll horizontal.
+- Controles `A−` / `A+` en topbar + atajos `+` / `−`; guarda preferencia en `localStorage` con clave versionada; restaura al cargar.
+- **Tipografía de UI y cromos también con `--fs`:** `.topbar .btn`, `.brand-text`, `.deck-name`, `.counter`, `.ts-val`, `.kbd-bar` y badges deben usar `clamp(minPx, ...rem, maxPx)` o `em` (por ejemplo `.kbd-bar` en `clamp(12px, 0.68rem, 14px)` y `clamp(12.5px, 0.72rem, 15.5px)` en `>= 1260px` con `kbd` en `0.92em`) para no quedar congelados en `10–11 px` ilegibles.
+- En escritorio (`>= 1024px`), aprovecha bien el ancho de pantalla (`min(calc(1420px * var(--fs)), 96vw)` y hasta `min(calc(1620px * var(--fs)), 95vw)` en `>= 1600px`) y escala también los términos `vw` de `clamp()` en encabezados con `* var(--fs)`. En pantallas altas (`>= 1440×820` / `>= 1720×940`) puedes subir suavemente la raíz a `17px`/`18px` para que el texto no quede diminuto entre márgenes vacíos.
+- **Compactación solo si hace falta en altura baja** (`@media (min-width: 1024px) and (max-height: 830px)`): reglas `html[data-ts="2"]` y `html[data-ts="3"]` que ajustan ligeramente gaps/paddings en portátiles de `768px` de alto (nunca ocultes datos importantes ni encogas en monitores amplios).
+- **Criterio de aceptación obligatorio:** a 1366×768, 1440×900 y 1920×1080, para los 4 niveles, cada slide debe cumplir `scrollHeight <= clientHeight` y `scrollWidth <= clientWidth` (cero scroll interno y cero scroll horizontal). En móvil 390×844 y 360×800 a 130 % tampoco debe haber scroll horizontal.
 - Si un slide no cabe al 130 %, la solución es compactar espacios o acortar copy; no bajar el tamaño de fuente ni volver al `zoom`.
 
 ### 4.4 Navegación, teclado e índice
 
 - Teclas: `←` / `→`, `PageUp` / `PageDown`, `Espacio` (si no hay foco en botón/enlace), `Inicio`, `Fin`, `1`–`9` y `0` para saltar, `O` índice, `F` pantalla completa, `G` glosario, `+` / `−` tamaño de texto, `Esc` cierra overlays.
+- **Atajos visibles siempre en escritorio (`>= 1024px`)**: no escondas los atajos únicamente dentro del modal de Índice; muéstralos de forma permanente junto al HUD inferior en `<aside class="kbd-bar left">` y `<aside class="kbd-bar right">` con píldoras `<kbd>`. Oculta sub-etiquetas secundarias (`.kbd-long`) por debajo de `1260px` para garantizar margen libre con `.hud` en `1024px`, `1366px`, `1440px` y `1920px`.
 - Swipe táctil horizontal (`touchstart`/`touchend`, umbral ~64 px, ignorar si empieza en input/button/a).
 - Deep link con hash (`#s5`) envuelto en `try { history.replaceState(...) } catch {}` (puede fallar en `file://`).
 - Transición de slide: clase `.active` + dirección (`enter-back`) con `opacity` y `translateX`; `visibility` para ocultar inactivos; `overflow-y: auto` en `.slide`.
@@ -235,12 +241,15 @@ function applyTextSize(i, persist) {
 ### 4.5 Glosario + tooltips al hover/focus
 
 Requisitos:
-- Array `GLOSSARY` de ~30 términos, cada uno con `{ id, term, alt, cat, slide, def }`; categorías `Modelo`, `Agentes`, `Evaluación`, `Precios y API` (o equivalentes del tema). Definiciones en español simple, con analogía cotidiana y sin infantilizar.
+- Array `GLOSSARY` de ~20–30 términos, cada uno con `{ id, term, alt, cat, slide, def, url?, urlLabel? }`; categorías `Herramientas`, `Modelo`, `Agentes`, `Evaluación`, `Precios y API` (o equivalentes del tema). Definiciones en español simple, con analogía cotidiana y sin infantilizar.
+- **Referencias externas obligatorias para apps, suscripciones, tecnologías y herramientas:** siempre que se mencionen herramientas, suscripciones, frameworks o tecnologías (ej. OpenCode Go, Herdr, MCP, Claude Code, Codex, Gemini, Trycua), inclúyelas en el `GLOSSARY` con su enlace oficial (`url` + `urlLabel`) renderizado dentro del ítem (`target="_blank" rel="noopener"`), engánchalas inline con `data-term` para hover/tap y deja acceso directo en la sección de fuentes/herramientas al cierre para que el lector pueda entrar a ver la info.
 - **Dos formas de enganche inline** (siempre `type="button"`): `<button class="term" data-term="id">texto</button>` y tarjetas `.gloss-card[data-term]` (solo spans dentro del button).
-- **Hover/focus → tooltip flotante** `#termTip` (position fixed, z-index alto, `pointer-events: none`, máx ~310px, borde liquen, título serif, definición sans, pie mono "Haz clic para abrir el glosario"). Se posiciona con `getBoundingClientRect()`: centrado sobre el término, arriba si cabe (respetando topbar) o abajo si no; clamp horizontal a `innerWidth`. Añade `aria-describedby="termTip"` al disparador y quítalo al ocultar. Ocúltalo en scroll, resize, cambio de slide y `Escape`.
-- **Clic/tap → drawer lateral** con `role="dialog"`, backdrop, búsqueda por texto, filtros por categoría, lista filtrada, resaltado temporal (`gl-hit`), y botón `Ver en contexto →` con `data-goto="sN"`. En móvil el panel ocupa el 100 %. Foco al buscador al abrir; restaurar foco al cerrar; `Esc` cierra.
-- En `pointerover` / `pointerout` ignora `e.pointerType === "touch"` para no chocar con el tap.
-- En `slides.md` / interfaz: deja claro que "pasar el mouse o enfocar muestra la definición; hacer clic/tap abre el glosario".
+- **Hover/focus y 1er tap táctil → tooltip flotante** `#termTip` (`position: fixed`, z-index alto, `pointer-events: none` oculto y `pointer-events: auto` cuando `.show`, máx ~330px, borde liquen, título serif, botón discreto cerrar `✕` `#termTipClose`, definición sans y pie con botón **`Abrir en glosario →`** `#termTipGo`, manteniendo textos y botones `>= 11.5px`). Se posiciona con `getBoundingClientRect()` (**reseteando `left: "10px"; top: "0px"` antes de medir `offsetWidth`/`offsetHeight`** para que un tooltip cerca del borde derecho no se encoja antes de hacer clamp) anclado de forma segura entre `.topbar` y `.hud` (arriba si cabe, abajo si no, con clamp vertical y horizontal dentro del viewport). Añade `aria-describedby="termTip"` al disparador y quítalo al ocultar. Ocúltalo en scroll (fuera del tooltip), resize, cambio de slide, toque fuera y `Escape`.
+- **Escritorio vs móvil/táctil (obligatorio):**
+  - En escritorio (mouse/teclado): hover o `focus` muestra `#termTip` (ignorando eventos sintéticos tras un toque y dando ~160 ms al `pointerout` para cruzar hacia `#termTip` y poder pulsar `#termTipGo` o `#termTipClose`); clic directo sobre `.term`/`gloss-card` o `Enter` abre `#glossary`. Al cerrar `#glossary`, activa una breve ventana `suppressFocusTipUntil` (~250 ms) antes de restaurar el foco para que el tooltip no reaparezca solo.
+  - En móvil/táctil (detectado vía `pointerdown` `pointerType === "touch"` / `touchstart`): el **1er tap** abre `#termTip` sin abrir de golpe `#glossary`; tocar `#termTipGo` o hacer **2.º tap** sobre el mismo término abre `#glossary` en `#gl-<id>`; tocar `#termTipClose`, tocar fuera o hacer scroll lo cierra. Suprime `focusin` durante el tap para no disparar doble estado en el 1er toque.
+- **Drawer lateral `#glossary`** con `role="dialog"`, backdrop, búsqueda por texto, filtros por categoría, lista filtrada, resaltado temporal (`gl-hit`), y botón `Ver en contexto →` con `data-goto="sN"`. En móvil el panel ocupa el 100 %. Foco al buscador al abrir; restaurar foco al cerrar; `Esc` cierra.
+- En `slides.md` / interfaz: deja claro que en escritorio hover/focus muestra el tooltip y clic abre el glosario, mientras en celular el 1er tap muestra la definición flotante con acceso al glosario.
 - Los términos en el glosario pueden mapear a una slide (`slide: "s8"`), pero si el término no aparece en el deck puedes omitir `slide`.
 
 **CSS del término:**
@@ -261,9 +270,10 @@ Requisitos:
 3. **Simulador de pasos (cola vs paralelo / merge vs rebase):** dos carriles `.lane.old` / `.lane.new` con bloques `.simseg` posicionados con `--s`/`--e` sobre una escala `/600`; `requestAnimationFrame` mueve un `.playhead`, activa `.on`/`.done`, marca `.finished`, y un `.saved-zone` muestra el ahorro ilustrativo. Auto-ejecuta una vez al entrar (`setTimeout`), cancela y resetea al salir. Texto obligatorio: "animación inventada/ilustrativa; no es una medición oficial".
 4. **Perilla / dial (thinking, nivel de riesgo, etc.):** `input[type=range]` 0–100 + 4 presets (`data-think="off|low|high|max"`); calcula zona (`zoneFor(v)`), actualiza número grande, nombre, badge por defecto, 3 barras `.meter` (esfuerzo, tiempo/tokens, ayuda) con `--w`, tip dinámico y tarjeta activa. Etiqueta las barras como "ilustrativas, no oficiales".
 5. **Recetas con tabs:** `#recipeTabs` (`data-recipe`) re-renderiza `<pre class="code-block"><code>` con resaltado ligero (comentarios `.c-cm`, strings `.c-st`, escape de HTML) + caja "Ejemplo de tarea" + "¿Por qué?" + nota de API. Recetas típicas: apagado / low / high / max.
-6. **Selector "¿Renta o no?":** chips con punto de color (`green/yellow/red`), panel de resultado con emoji, título, pill de veredicto, "por qué", "config recomendada" y "tip de bolsillo". Cada caso es interactivo y el semáforo se puede escanear sin hacer clic.
-7. **Calculadora de coste:** sliders de millones de tokens (entrada/salida), toggle pico/valle, salida formateada a 2–3 decimales; precios verificados en la página oficial; chips de "cómo pagar menos"; botón copiar API con fallback `execCommand`.
+6. **Selector "¿Renta o no?" + checklist práctico:** chips con punto de color (`green/yellow/red`), panel de resultado con emoji, título, pill de veredicto, "por qué" y recomendación, junto a una tarjeta `.rule-card` con checklist interactivo (`#checkList` + `#checkScore` + `#checkFeedback`) para que el lector evalúe si aplica en su propio flujo (y `.ref-row` con enlaces externos oficiales).
+7. **Calculadora de coste (opcional):** solo cuando el tema exija números propios de presupuesto/API; si no, enlaza a la página oficial de precios y prioriza el checklist práctico.
 8. **Ranking de competencia:** chips por prueba + barras horizontales normalizadas al máximo de la prueba + insight textual ("2.º de 6 · +8.4 pts sobre 1017 · a 3.9 pts del líder…").
+9. **Maestro-detalle en escritorio + acordeón en móvil (`#s2`):** mismo helper `flowBodyHtml(f)` alimenta `#flowDetail` (`>= 700px`) y `.fn-body` (`< 700px`), alternando `aria-pressed` / `aria-expanded` y desplazando con `ensureVisibleInSlide()` al expandir en teléfono.
 
 ### 4.7 Animaciones y accesibilidad
 
@@ -365,10 +375,11 @@ sources: [ "https://..." ]
 Usa un navegador Chromium/Edge headless vía `playwright-core` (ver scripts y detalles en `references/qa-playbook.md`). Mínimo obligatorio:
 
 - [ ] Sin errores de consola ni `pageerror` en escritorio y móvil.
-- [ ] **Escritorio 1366×768 y 1920×1080:** a 100 %, 110 %, 120 % y 130 %, todas las slides con `scrollHeight <= clientHeight` y `scrollWidth <= clientWidth`.
-- [ ] **Móvil 390×844 (y 360×740):** sin scroll horizontal (`docW <= viewport`, `slide.scrollWidth <= clientWidth`) a 100 % y 130 %; topbar y HUD caben en una línea.
-- [ ] Interacciones: tabs, benchmark, simulador (termina en estado `finished`), perilla, recetas, selector de casos, calculadora, ranking, copiar API, índice, pantalla completa.
-- [ ] Glosario: hover muestra tooltip y lo oculta al salir; foco por teclado lo muestra; clic/tap abre el drawer con el término resaltado; búsqueda y filtros funcionan; `Esc` cierra; `Ver en contexto` navega y cierra.
+- [ ] **Escritorio 1366×768, 1440×900 y 1920×1080:** a 100 %, 110 %, 120 % y 130 %, todas las slides con `scrollHeight <= clientHeight` y `scrollWidth <= clientWidth`; `.kbd-bar` y `.hud` sin solapamiento.
+- [ ] **Legibilidad mínima y respuesta real a `--fs`:** ningún texto visible en escritorio menor a ~`11.5 px` (incluidos `.topbar`, `.counter` y `.kbd-bar`), y el `fontSize` computado debe crecer de 100 % a 130 % tanto en slide como en barras de instrucciones.
+- [ ] **Móvil 390×844 y 360×800 (`hasTouch: true`):** sin scroll horizontal (`docW <= viewport`, `slide.scrollWidth <= clientWidth`) a 130 % por defecto (y 100 %); topbar y HUD caben en una línea; acordeón de `#s2` expande/colapsa limpio.
+- [ ] Interacciones: maestro-detalle/acordeón, tabs, benchmark, simulador (termina en estado `finished`), perilla, recetas, selector de casos, checklist/calculadora, ranking, copiar API, índice, pantalla completa.
+- [ ] Glosario: en escritorio, hover muestra `#termTip` con `#termTipGo` alcanzable al pasar el mouse y clic abre `#glossary`; en móvil (`hasTouch: true`), 1er tap (incluso dentro del acordeón de `#s2`) abre `#termTip` sin abrir `#glossary`, y `#termTipGo` o 2.º tap abre `#glossary`; al cerrar `#glossary`, `#termTip` no reaparece solo; búsqueda, filtros, `Esc` y `Ver en contexto` funcionan.
 - [ ] Todos los `data-term` existen en `GLOSSARY`; los `data-goto` apuntan a IDs de slide existentes.
 - [ ] **Carrusel:** cada slide mide 1080×1350, `scrollHeight = 1350`, `footerTop - contentBottom >= 45px` (revisa también > 150px para equilibrar), sin errores, y PDF con exactamente tantas páginas como slides.
 - [ ] Revisión visual con capturas de cada slide (escritorio, móvil y carrusel): sin solapamientos, sin palabras cortadas, sin líneas huérfanas feas, sin emojis rotos.
@@ -381,12 +392,16 @@ Usa un navegador Chromium/Edge headless vía `playwright-core` (ver scripts y de
 
 | Síntoma | Causa | Solución |
 | --- | --- | --- |
-| Al agrandar texto se deforma todo y aparecen scrolls internos | `zoom` o `transform: scale` en `.slide__inner` | Escalar tipografía con `rem` desde `html { font-size: calc(16px * var(--fs)) }` + compactación `html[data-ts]` |
+| Al agrandar texto se deforma o se encoge el contenedor en escritorio | `zoom`, `transform: scale` o `max-width: calc(base / var(--fs))` | Escalar tipografía con `rem` y `vw * var(--fs)`, y ensanchar `.slide__inner` con `min(calc(1420px * var(--fs)), 96vw)` + compactación solo en `max-height: 830px` |
 | Texto del slide cortado o tapado por el HUD | scroll dentro del slide sin reservar espacio | Deck entre topbar y HUD (`top/bottom`), padding inferior correcto en móvil |
 | Término del glosario rompe layout | nodos de texto sueltos dentro de `display:flex` | envolver el texto en un `<span>` |
 | Control segmentado "Puntos / %" se ve como bloques superpuestos | colisión de clase `.seg` con los segmentos del simulador | prefijar clases por componente (`.simseg`) |
 | Código en línea genera scroll horizontal en móvil | `white-space: nowrap` en `code` | `white-space: normal; overflow-wrap: anywhere` dentro de párrafos/notas |
-| Hover tooltip choca con tap móvil | `pointerover` se dispara en táctil | ignorar `pointerType === "touch"` |
+| Hover tooltip choca con tap móvil o abre el drawer de golpe | `pointerover`/`focusin` y `click` compiten en táctil | Ignorar `touch` en hover/focusin; 1er tap abre `#termTip` con `#termTipGo` y `#termTipClose`; 2.º tap o `#termTipGo` abre `#glossary` |
+| `#termTip` se encoge junto al borde derecho o reaparece al cerrar glosario | se midió `offsetWidth` anclado a la derecha o `focus` disparó tooltip tras cerrar | Resetear `left: "10px"; top: "0px"` antes de medir; activar `suppressFocusTipUntil` en `closeGlossary()` |
+| `<button>` anidado dentro de `<button>` en acordeón móvil | poner `<button data-term>` dentro de la tarjeta botón | Usar `<article class="flow-item">` con `<button class="flow-node">` y hermano `<div class="fn-body">` |
+| Barra de atajos `.kbd-bar` o `.topbar` ilegible (10–11 px) o choca con `.hud` | fuente fija en `px` pequeños sin `.kbd-long` responsive | Usar `clamp(minPx, rem, maxPx)` (`>= 11.5 px`), escalar `kbd` con `em` y mostrar `.kbd-long` desde `>= 1260 px` |
+| `.vs-badge` tapa texto o `.seg` se apila mal en `< 700 px` | posicionamiento absoluto o anchos estrechos heredados de escritorio | Dejar `.vs-badge` en flujo estático y dar `flex`/`grid` completo a controles en móvil |
 | Slide "no cabe" al 130 % | demasiado texto o padding para el presupuesto vertical | compactar espacios por nivel y recortar copy; nunca reducir fuente por debajo de lo legible ni usar zoom |
 | Datos presentados como verdad absoluta | benchmarks del fabricante / benchmarks privados | nota visible: "cifras autoevaluadas", "set privado", "sin réplica independiente" |
 | Símil "para niños" molesta al lector | tono infantilizante | hablar en simple y directo para adultos; analogías sin etiqueta infantil |
@@ -399,7 +414,7 @@ Usa un navegador Chromium/Edge headless vía `playwright-core` (ver scripts y de
 
 1. Definir audiencia, tesis y 3–4 cifras/frases que deben recordarse.
 2. Investigar y guardar fuentes + caveats (fechas, versión, quién corrió las pruebas).
-3. Escribir `slides.md` con frontmatter, gancho, guion de 12–13 slides y mapa de 9 slides del carrusel.
+3. Escribir `slides.md` con frontmatter, enfoque personal (rol en flujo real, sin tono vendedor), guion de 10–13 slides y mapa de 9 slides del carrusel.
 4. Armar `assets/slides.html`: tokens → layout mobile-first → secciones → interacciones → glosario → teclado/overlays.
 5. Armar `assets/carrusel.html`: mismas ideas, más gráfico y aireado; exportar `carrusel.pdf`.
 6. QA automatizado + capturas; corregir overflow y copy.

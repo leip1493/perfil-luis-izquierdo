@@ -14,10 +14,11 @@ Backlog rápido de temas, series y ganchos para LinkedIn y artículos. Cuando un
 
 ## Publicados (`content/published/`)
 
-- **DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple** (`content/published/2026-12-deepseek-flash-1214-vs-1017/` · *listo para publicar `2026-12-15`*)
+- **DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple** (`content/published/2026-12-deepseek-flash-1214-vs-1017/` · publicado `2026-12-15`)
   - **Presentación interactiva** (`assets/slides.html`, 11 diapositivas, mobile-first) + URL corta `https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/`: flujo real con **OpenCode Go** y **Herdr**, simulador en paralelo, perilla de thinking, glosario de 30 términos y **Slide 11** con el **Tamagotchi 3D jugable** construido desde 1 imagen de Nano Banana 2.
   - **Carrusel LinkedIn 4:5** (`assets/carrusel.html` + `assets/carrusel.pdf`, 10 slides de 1080×1350) + **post y primer comentario** (`post.md`).
   - Demo Tamagotchi 3D: https://leip1493.github.io/tamagotchi-3d/
+  - Enlace: https://lnkd.in/p/eNNWjcin
 
 - **Hasta “el árabe” se pasa a Rust: mi historia con Laravel** (`content/published/2026-12-laravel-rust-nostalgia/` · publicado `2026-12-03`)
   - Post + GIF animado: del Laravel 5 LTS en Sublime Text al anuncio de Laravel Rust, con el cubo saltando de PHP a Rust.

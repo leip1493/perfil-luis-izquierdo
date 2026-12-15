@@ -1,12 +1,13 @@
 ---
 title: "DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple"
 series: "Análisis de modelos de IA"
-status: ready-to-publish
+status: published
 platform: linkedin
 format: "post + carrusel (carrusel.pdf) + presentación interactiva (slides.html)"
 created_at: "2026-12-15"
 published_at: "2026-12-15"
-linkedin_url: ""
+activity_id: "activity-21"
+linkedin_url: "https://lnkd.in/p/eNNWjcin"
 presentation_url: "https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/"
 presentation_direct_url: "https://leip1493.github.io/perfil-luis-izquierdo/content/published/2026-12-deepseek-flash-1214-vs-1017/assets/slides.html"
 demo_url: "https://leip1493.github.io/tamagotchi-3d/"
@@ -75,5 +76,6 @@ Fuentes oficiales de DeepSeek:
 
 ## Notas de publicación
 
-- **Antes de publicar en LinkedIn:** hacer commit y push de esta carpeta + `deepseek-1214/index.html` a `main` para que la URL `https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/` responda en vivo en GitHub Pages (tarda ~30–90 s tras el push).
-- **Después de publicar en LinkedIn:** pegar el enlace corto (`https://lnkd.in/...`) en `linkedin_url` de este archivo, registrar la entrada en `data/activity.json` con `thumbnail: "content/published/2026-12-deepseek-flash-1214-vs-1017/assets/og-preview.png"` y ejecutar `python scripts/build_standalone.py`.
+- **Publicado en LinkedIn:** https://lnkd.in/p/eNNWjcin (`2026-12-15`, registrado en `data/activity.json` como `activity-21`).
+- **Presentación interactiva en vivo:** https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/
+- **Tamagotchi 3D jugable:** https://leip1493.github.io/tamagotchi-3d/

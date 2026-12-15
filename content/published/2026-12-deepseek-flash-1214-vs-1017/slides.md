@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple"
 series: "Análisis de modelos de IA"
-status: ready-to-publish
+status: published
 format: "presentacion-interactiva-html + linkedin-carousel + post"
 style: "verde-grafito"
 style_tokens: "content/styles/verde-grafito.css"
@@ -11,6 +11,7 @@ role: "Senior Software Engineer"
 created_at: "2026-12-14"
 updated_at: "2026-12-15"
 published_at: "2026-12-15"
+linkedin_url: "https://lnkd.in/p/eNNWjcin"
 presentation_url: "https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/"
 assets: "assets/slides.html"
 carousel_html: "assets/carrusel.html"
@@ -52,7 +53,7 @@ Abre con un contexto personal real, sin poses de gurú: la build anterior (1017)
 - **Post de LinkedIn y primer comentario:** [`post.md`](post.md).
 - **URL corta en GitHub Pages:** `https://leip1493.github.io/perfil-luis-izquierdo/deepseek-1214/` (`deepseek-1214/index.html` con metadatos Open Graph + `assets/og-preview.png`).
 - **Estilo:** verde grafito (`content/styles/verde-grafito.css`), variantes `deck-interactivo-16-9` y `carrusel-4-5`.
-- **Estado:** listo para publicar (pendiente de push a GitHub Pages y enlace final de LinkedIn).
+- **Estado:** publicado en LinkedIn (`https://lnkd.in/p/eNNWjcin`) y sincronizado con el portfolio (`activity-21`).
 
 ## Carrusel LinkedIn (10 slides · 1080×1350)
 

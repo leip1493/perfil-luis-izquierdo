@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrusel LinkedIn · Título del tema | Luis Izquierdo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  PLANTILLA BASE · Carrusel LinkedIn 4:5 (1080 × 1350) · verde grafito
+  Skill: .agents/skills/linkedin-slides-carousel/SKILL.md
+  Uso: copia este archivo a content/drafts/<slug>/assets/carrusel.html
+  y reemplaza los textos de las 3 slides de ejemplo por las tuyas (7–9 slides).
+  Exporta a PDF con Edge/Chromium headless (ver references/qa-export.md).
+-->
+<style>
+  /* ============================================================
+     Identidad verde grafito — tokens canónicos en
+     content/styles/verde-grafito.css (copiados aquí para que el
+     archivo sea autocontenido y se abra con doble clic).
+     ============================================================ */
+  :root {
+    --bg: #0f1211;
+    --bg-deep: #080a09;
+    --surface: #151918;
+    --card: #191e1c;
+    --card-hi: #1f2623;
+    --ink: #edf1ee;
+    --ink-soft: #c5cec8;
+    --muted: #8f9b94;
+    --dim: #6f7b74;
+    --forest: #214a36;
+    --forest-border: #386e54;
+    --moss: #6d987b;
+    --lichen: #8db89a;
+    --moss-soft: rgba(109, 152, 123, 0.14);
+    --amber: #d8b374;
+    --amber-deep: #9d7745;
+    --amber-soft: rgba(216, 179, 116, 0.12);
+    --amber-border: rgba(216, 179, 116, 0.34);
+    --line: rgba(237, 241, 238, 0.09);
+    --line-strong: rgba(237, 241, 238, 0.18);
+    --font-serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--bg-deep); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: var(--bg-deep); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  b, strong { font-weight: 600; }
+  code {
+    font-family: var(--font-mono); font-size: 0.88em; padding: 2px 8px; border-radius: 7px;
+    background: rgba(109, 152, 123, 0.14); border: 1px solid rgba(109, 152, 123, 0.28); color: #c9e2d1; white-space: nowrap;
+  }
+
+  /* Vista previa en pantalla */
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+
+  /* ---------- Lienzo 1080 × 1350 ---------- */
+  .slide {
+    position: relative; width: 1080px; height: 1350px; flex: 0 0 auto; overflow: hidden;
+    display: flex; flex-direction: column; padding: 64px 76px 48px; color: var(--ink);
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(56, 110, 84, 0.22) 0%, rgba(33, 74, 54, 0.06) 42%, transparent 70%),
+      radial-gradient(90% 60% at 0% 100%, rgba(109, 152, 123, 0.10) 0%, transparent 62%),
+      var(--bg);
+  }
+  .slide::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(90deg, rgba(237, 241, 238, 0.028) 0 1px, transparent 1px 96px);
+  }
+  .slide::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(5, 7, 6, 0.5) 100%);
+  }
+  .slide > * { position: relative; z-index: 1; }
+
+  /* ---------- Cabecera y pie ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 40px; }
+  .kicker { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--moss); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px;
+    border: 1px solid rgba(109, 152, 123, 0.32); background: rgba(33, 74, 54, 0.26);
+    font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--ink-soft); white-space: nowrap;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #7fc096; box-shadow: 0 0 0 4px rgba(127, 192, 150, 0.16); }
+  .badge.amber { background: var(--amber-soft); border-color: var(--amber-border); color: #e8c895; }
+  .badge.amber .dot { background: var(--amber); box-shadow: 0 0 0 4px rgba(216, 179, 116, 0.14); }
+
+  .foot {
+    margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 22px; color: var(--muted);
+  }
+  .foot .who { color: var(--ink-soft); }
+  .foot .who b { color: var(--ink); font-weight: 600; }
+  .foot .who .sep { color: var(--dim); margin: 0 6px; }
+  .foot .page { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.14em; color: var(--moss); }
+
+  /* ---------- Tipografía ---------- */
+  .cover-title {
+    margin-top: 44px; font-family: var(--font-serif); font-weight: 400; font-size: 86px; line-height: 1.04;
+    letter-spacing: -0.028em; color: var(--ink); text-wrap: balance;
+  }
+  .title {
+    margin-top: 28px; font-family: var(--font-serif); font-weight: 400; font-size: 64px; line-height: 1.07;
+    letter-spacing: -0.022em; color: var(--ink); text-wrap: balance;
+  }
+  .accent { font-style: italic; color: var(--lichen); }
+  .lead { margin-top: 22px; font-size: 31px; line-height: 1.48; color: var(--ink-soft); max-width: 900px; }
+  .lead b { color: var(--ink); }
+
+  /* ---------- Componentes base ---------- */
+  .card {
+    background: linear-gradient(180deg, rgba(27, 32, 30, 0.96), rgba(21, 25, 24, 0.98));
+    border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(237, 241, 238, 0.04);
+  }
+  .grid2 { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .tile { padding: 26px 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .tile .ico {
+    width: 70px; height: 70px; flex: none; border-radius: 20px; display: grid; place-items: center;
+    font-size: 38px; line-height: 1; background: var(--moss-soft); border: 1px solid rgba(109, 152, 123, 0.3);
+  }
+  .tile h3 { font-family: var(--font-serif); font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em; }
+  .tile p { font-size: 27px; line-height: 1.45; color: var(--ink-soft); }
+  .tile p b { color: var(--ink); }
+
+  .takeaway {
+    margin-top: 26px; padding: 22px 26px; border-radius: 20px;
+    background: rgba(33, 74, 54, 0.22); border: 1px solid rgba(109, 152, 123, 0.3);
+  }
+  .takeaway .tl {
+    display: block; font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--lichen); margin-bottom: 8px;
+  }
+  .takeaway p { font-size: 29px; line-height: 1.42; color: var(--ink-soft); }
+  .takeaway p b { color: var(--ink); }
+
+  .note {
+    margin-top: 18px; display: flex; gap: 10px; align-items: flex-start;
+    font-size: 24px; line-height: 1.42; color: var(--muted);
+  }
+  .note .tick { color: var(--lichen); font-family: var(--font-mono); flex: none; }
+
+  .cta {
+    margin-top: 28px; padding: 26px 28px; border-radius: 22px;
+    background: linear-gradient(100deg, rgba(33, 74, 54, 0.46), rgba(109, 152, 123, 0.12));
+    border: 1px solid rgba(109, 152, 123, 0.42);
+    font-family: var(--font-serif); font-size: 34px; line-height: 1.3; color: var(--ink);
+  }
+  .cta .accent { color: var(--lichen); }
+
+  .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.04em; color: var(--ink-soft);
+    padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(109, 152, 123, 0.26);
+    background: rgba(109, 152, 123, 0.09);
+  }
+  .chip.amber { color: #e8c895; border-color: var(--amber-border); background: var(--amber-soft); }
+
+  .footnote { margin-top: 18px; font-size: 20px; line-height: 1.45; color: #93a099; }
+  .footnote b { color: var(--ink-soft); }
+
+  /* Pasos numerados (para tutorial) */
+  .steps { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .step { display: flex; gap: 18px; align-items: flex-start; padding: 18px 22px; border-radius: 20px; background: rgba(25, 30, 28, 0.8); border: 1px solid var(--line); }
+  .step .n { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.08em; color: var(--lichen); flex: none; margin-top: 4px; }
+  .step strong { display: block; font-size: 27px; line-height: 1.25; font-weight: 600; }
+  .step span { display: block; margin-top: 4px; font-size: 24px; line-height: 1.42; color: var(--ink-soft); }
+
+  /* ---------- Impresión: una slide por página ---------- */
+  @media print {
+    @page { size: 1080px 1350px; margin: 0; }
+    html, body { background: #0f1211; width: 1080px; }
+    .deck { display: block; padding: 0; gap: 0; }
+    .slide { margin: 0; box-shadow: none; break-after: page; page-break-after: always; break-inside: avoid; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- ======================= 01 · PORTADA ======================= -->
+  <section class="slide" id="slide-1" aria-label="Portada">
+    <div class="top">
+      <span class="kicker">Serie · Tema del carrusel</span>
+      <span class="badge"><span class="dot"></span>Parte 1 · Tutorial</span>
+    </div>
+
+    <h1 class="cover-title">Tu primer <span class="accent">título con gancho</span> en menos de lo que crees</h1>
+    <p class="lead">Una frase que diga <b>qué se llevan</b> y por qué vale la pena deslizar. Sin humo: esto es lo que vas a aprender hoy.</p>
+
+    <div class="chips">
+      <span class="chip">Herramienta 1</span>
+      <span class="chip">Herramienta 2</span>
+      <span class="chip amber">Sin costo</span>
+    </div>
+
+    <div class="grid2">
+      <article class="card tile">
+        <span class="ico" aria-hidden="true">🎯</span>
+        <h3>El problema</h3>
+        <p>Una frase corta con el dolor concreto. Que se sienta real, no genérico.</p>
+      </article>
+      <article class="card tile">
+        <span class="ico" aria-hidden="true">🚀</span>
+        <h3>El resultado</h3>
+        <p>Qué queda funcionando al final del carrusel. Mejor si es visible y medible.</p>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">01/03</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 02 · CONTENIDO ======================= -->
+  <section class="slide" id="slide-2" aria-label="Contenido de ejemplo">
+    <div class="top">
+      <span class="kicker">02 · El paso clave</span>
+      <span class="badge"><span class="dot"></span>En 1 minuto</span>
+    </div>
+
+    <h2 class="title">Una idea fuerte, <span class="accent">en dos líneas</span></h2>
+    <p class="lead">Explica el cómo con palabras que se entiendan en el teléfono. Si puedes, reemplaza el párrafo por bloques visuales.</p>
+
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><strong>Primer movimiento</strong><span>Qué hace la persona y con qué herramienta. Verbo concreto y sin rodeos.</span></div></div>
+      <div class="step"><span class="n">02</span><div><strong>Segundo movimiento</strong><span>Lo que casi nadie cuenta: el detalle que evita el error típico.</span></div></div>
+      <div class="step"><span class="n">03</span><div><strong>Tercer movimiento</strong><span>El resultado verificable: qué ves cuando ya funciona.</span></div></div>
+    </div>
+
+    <div class="takeaway">
+      <span class="tl">En una frase</span>
+      <p>La idea que debe quedar si alguien solo lee esta slide. <b>Máximo dos líneas.</b></p>
+    </div>
+
+    <p class="note"><span class="tick" aria-hidden="true">→</span><span>Nota opcional: un atajo, una advertencia o el puente a la siguiente slide.</span></p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">02/03</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 03 · CIERRE ======================= -->
+  <section class="slide" id="slide-3" aria-label="Cierre y llamada a la acción">
+    <div class="top">
+      <span class="kicker">03 · Para cerrar</span>
+      <span class="badge amber"><span class="dot"></span>Tu turno</span>
+    </div>
+
+    <h2 class="title">¿Lo probaste? <span class="accent">En una servilleta.</span></h2>
+    <p class="lead">Recap corto de lo que se llevan y por qué les sirve mañana mismo cuando se sienten frente a la compu.</p>
+
+    <div class="steps">
+      <div class="step"><span class="n">✓</span><div><strong>Lo que ya tienes</strong><span>El punto de partida o la ventaja que no debes soltar.</span></div></div>
+      <div class="step"><span class="n">!</span><div><strong>Lo que no debes forzar</strong><span>El error común que conviene evitar. Corto y honesto.</span></div></div>
+    </div>
+
+    <div class="cta">¿Cuál es tu caso? <span class="accent">Cuéntame en comentarios</span> y lo vemos juntos.</div>
+    <p class="footnote"><b>Fuentes:</b> documentación oficial y pruebas propias (fecha). Cifras o capturas con su contexto.</p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">03/03</span>
+    </footer>
+  </section>
+
+</main>
+</body>
+</html>

@@ -58,7 +58,8 @@ perfil-luis-izquierdo/
 ├── content/
 │   ├── IDEAS.md                  # Backlog de ideas y series
 │   ├── drafts/                   # Borradores de posts, slides y assets
-│   └── published/                # Archivo de contenido ya publicado
+│   ├── published/                # Archivo de contenido ya publicado
+│   └── styles/                   # Registro de estilos de contenido (verde grafito)
 ├── AGENTS.md                     # Convenciones del repo y flujo editorial
 └── scripts/
     ├── build_standalone.py       # Sincroniza data/*.json -> assets/*-data.js y regenera la versión todo-en-uno

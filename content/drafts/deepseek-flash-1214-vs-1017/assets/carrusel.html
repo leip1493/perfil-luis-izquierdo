@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrusel LinkedIn · DeepSeek 1214 vs 1017 | Luis Izquierdo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* ============================================================
+     Identidad visual verde grafito — content/styles/verde-grafito.css
+     Carrusel LinkedIn 4:5 · 1080 × 1350 px · 9 slides
+     ============================================================ */
+  :root {
+    --bg: #0f1211;
+    --bg-deep: #080a09;
+    --surface: #151918;
+    --card: #191e1c;
+    --card-hi: #1f2623;
+    --ink: #edf1ee;
+    --ink-soft: #c5cec8;
+    --muted: #8f9b94;
+    --dim: #6f7b74;
+    --forest: #214a36;
+    --forest-border: #386e54;
+    --moss: #6d987b;
+    --lichen: #8db89a;
+    --moss-soft: rgba(109, 152, 123, 0.14);
+    --amber: #d8b374;
+    --amber-deep: #9d7745;
+    --amber-soft: rgba(216, 179, 116, 0.12);
+    --amber-border: rgba(216, 179, 116, 0.34);
+    --line: rgba(237, 241, 238, 0.09);
+    --line-strong: rgba(237, 241, 238, 0.18);
+    --font-serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html {
+    background: var(--bg-deep);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: var(--bg-deep);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  b, strong { font-weight: 600; }
+  em { font-style: italic; color: var(--lichen); }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 2px 8px;
+    border-radius: 7px;
+    background: rgba(109, 152, 123, 0.14);
+    border: 1px solid rgba(109, 152, 123, 0.28);
+    color: #c9e2d1;
+    white-space: nowrap;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0;
+  }
+
+  /* ---------- Lienzo 1080 × 1350 ---------- */
+  .slide {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 64px 76px 48px;
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(56, 110, 84, 0.22) 0%, rgba(33, 74, 54, 0.06) 42%, transparent 70%),
+      radial-gradient(90% 60% at 0% 100%, rgba(109, 152, 123, 0.10) 0%, transparent 62%),
+      var(--bg);
+    color: var(--ink);
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg, rgba(237, 241, 238, 0.028) 0 1px, transparent 1px 96px);
+    pointer-events: none;
+  }
+  .slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(5, 7, 6, 0.5) 100%);
+    pointer-events: none;
+  }
+  .slide > * { position: relative; z-index: 1; }
+
+  /* ---------- Cabecera y pie ---------- */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 40px;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--moss);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(109, 152, 123, 0.32);
+    background: rgba(33, 74, 54, 0.26);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #7fc096; box-shadow: 0 0 0 4px rgba(127, 192, 150, 0.16); }
+  .badge.amber { border-color: var(--amber-border); background: var(--amber-soft); color: #e8c895; }
+  .badge.amber .dot { background: var(--amber); box-shadow: 0 0 0 4px rgba(216, 179, 116, 0.14); }
+
+  .foot {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 22px;
+    color: var(--muted);
+  }
+  .foot .who { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-soft); letter-spacing: 0.01em; }
+  .foot .who b { color: var(--ink); font-weight: 600; }
+  .foot .who .sep { color: var(--dim); }
+  .foot .page { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.14em; color: var(--moss); }
+
+  /* ---------- Tipografía ---------- */
+  h1.cover-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 86px;
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h2.title {
+    margin-top: 26px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.07;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .accent { font-style: italic; color: var(--lichen); }
+  .lead {
+    margin-top: 20px;
+    font-size: 30px;
+    line-height: 1.48;
+    color: var(--ink-soft);
+    max-width: 900px;
+  }
+  .lead strong, .lead b { color: var(--ink); font-weight: 600; }
+  .lead .hl { color: var(--lichen); font-weight: 600; }
+
+  .card {
+    background: linear-gradient(180deg, rgba(27, 32, 30, 0.96), rgba(21, 25, 24, 0.98));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(237, 241, 238, 0.04);
+  }
+
+  /* ============================================================
+     01 · PORTADA
+     ============================================================ */
+  .cover-copy { margin-top: 34px; }
+  .birthday-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px 10px 14px;
+    border-radius: 999px;
+    background: rgba(33, 74, 54, 0.28);
+    border: 1px solid rgba(109, 152, 123, 0.34);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .birthday-tag .cake { font-size: 34px; line-height: 1; display: inline-block; transform: rotate(-6deg); }
+  .cover-title { margin-top: 30px; }
+  .cover .lead { margin-top: 26px; font-size: 31px; max-width: 880px; }
+
+  .cover-visual {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 74px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .ver-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 26px 30px 28px;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ver-card.old { background: linear-gradient(135deg, rgba(216, 179, 116, 0.11), rgba(21, 25, 24, 0.96) 58%); border-color: var(--amber-border); }
+  .ver-card.new { background: linear-gradient(135deg, rgba(33, 74, 54, 0.5), rgba(25, 30, 28, 0.97) 62%); border-color: rgba(109, 152, 123, 0.5); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35); }
+  .ver-card::after {
+    content: "";
+    position: absolute;
+    width: 220px; height: 220px;
+    right: -70px; bottom: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109, 152, 123, 0.22), transparent 66%);
+    pointer-events: none;
+  }
+  .ver-card.old::after { background: radial-gradient(circle, rgba(216, 179, 116, 0.14), transparent 66%); }
+  .ver-tag { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .ver-card.old .ver-tag { color: #e6c590; }
+  .ver-card.new .ver-tag { color: var(--lichen); }
+  .ver-big { font-family: var(--font-serif); font-size: 92px; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: lining-nums tabular-nums; margin-top: 6px; }
+  .ver-card.old .ver-big { color: #e5c38e; }
+  .ver-card.new .ver-big { color: var(--ink); }
+  .ver-sub { font-size: 26px; color: var(--ink-soft); line-height: 1.3; margin-top: 4px; }
+  .cover-arrow { text-align: center; font-family: var(--font-serif); font-size: 58px; color: var(--dim); line-height: 1; }
+
+  .cover-stats {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .cs {
+    padding: 20px 24px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: rgba(25, 30, 28, 0.78);
+  }
+  .cs strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -0.025em; color: var(--lichen); font-variant-numeric: lining-nums tabular-nums; }
+  .cs:nth-child(3) strong { color: var(--ink); }
+  .cs span { display: block; margin-top: 8px; font-size: 24px; line-height: 1.3; color: var(--muted); }
+
+  /* ============================================================
+     02 · QUÉ ES 1214
+     ============================================================ */
+  .pieces {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .piece { padding: 26px 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .piece-head { display: flex; align-items: center; gap: 16px; }
+  .piece-ico {
+    width: 70px; height: 70px; flex: none;
+    border-radius: 20px;
+    display: grid; place-items: center;
+    font-size: 38px; line-height: 1;
+    background: var(--moss-soft);
+    border: 1px solid rgba(109, 152, 123, 0.3);
+  }
+  .piece h3 { font-family: var(--font-serif); font-weight: 400; font-size: 41px; line-height: 1.1; letter-spacing: -0.015em; }
+  .piece p { font-size: 27px; line-height: 1.45; color: var(--ink-soft); }
+  .piece p b { color: var(--ink); }
+  .piece-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--moss);
+    line-height: 1.3;
+  }
+  .piece-foot .tag { padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(109, 152, 123, 0.24); background: rgba(109, 152, 123, 0.09); color: #cfe3d5; }
+  .par-bars { display: flex; flex-direction: column; gap: 5px; margin: 2px 0 2px; }
+  .par-bars i { display: block; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #3f7658, #a9d6b6); }
+  .par-bars i:nth-child(1) { width: 86%; }
+  .par-bars i:nth-child(2) { width: 72%; margin-left: 8%; }
+  .par-bars i:nth-child(3) { width: 78%; margin-left: 3%; }
+
+  /* ============================================================
+     03 · EL BOLETÍN
+     ============================================================ */
+  .feature {
+    margin-top: 26px;
+    padding: 24px 30px 22px;
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    align-items: center;
+    gap: 30px;
+    border-color: rgba(109, 152, 123, 0.3);
+    background: linear-gradient(120deg, rgba(33, 74, 54, 0.34), rgba(21, 25, 24, 0.98) 62%);
+  }
+  .f-kicker { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lichen); margin-bottom: 6px; }
+  .f-name { font-family: var(--font-serif); font-size: 36px; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 16px; }
+  .f-bars { display: flex; flex-direction: column; gap: 11px; }
+  .f-bar { display: grid; grid-template-columns: 56px 1fr 74px; align-items: center; gap: 12px; }
+  .f-bar .yr { font-family: var(--font-mono); font-size: 19px; color: var(--muted); text-align: right; letter-spacing: 0.04em; }
+  .f-bar .val { font-size: 27px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .track { display: block; height: 17px; border-radius: 99px; background: rgba(237, 241, 238, 0.06); overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 99px; }
+  .track .old { background: linear-gradient(90deg, var(--amber-deep), var(--amber)); }
+  .track .new { background: linear-gradient(90deg, #3f7658, #a9d6b6); }
+  .f-big { text-align: center; padding-left: 26px; border-left: 1px solid var(--line); }
+  .f-mult { font-family: var(--font-serif); font-size: 94px; line-height: 0.95; letter-spacing: -0.04em; color: var(--lichen); font-variant-numeric: lining-nums; }
+  .f-note { margin-top: 8px; font-size: 22px; line-height: 1.35; color: var(--ink-soft); }
+
+  .bench-rows { margin-top: 18px; display: flex; flex-direction: column; }
+  .brow {
+    display: grid;
+    grid-template-columns: 300px 1fr 164px;
+    align-items: center;
+    gap: 22px;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brow:last-child { border-bottom: 0; }
+  .bname { font-size: 29px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .btag { margin-top: 3px; font-size: 21px; line-height: 1.25; color: var(--muted); }
+  .bbars { display: flex; flex-direction: column; gap: 6px; }
+  .bline { display: grid; grid-template-columns: 64px 1fr 62px; align-items: center; gap: 10px; }
+  .bline .yr { font-family: var(--font-mono); font-size: 18px; color: var(--muted); letter-spacing: 0.04em; text-align: right; }
+  .bline.new .yr { color: var(--lichen); }
+  .bline .val { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bline.new .val { color: #d6eadc; }
+  .track.sm { height: 13px; }
+  .bdelta { text-align: right; font-variant-numeric: tabular-nums; }
+  .bdelta strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 38px; line-height: 1; color: var(--lichen); letter-spacing: -0.015em; }
+  .bdelta span { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: 18px; color: var(--muted); }
+  .src-note { margin-top: 14px; font-size: 20px; line-height: 1.45; color: #93a099; }
+  .src-note b { color: var(--ink-soft); }
+
+  /* ============================================================
+     04 · HERRAMIENTAS EN PARALELO
+     ============================================================ */
+  .lane-card { margin-top: 18px; padding: 22px 26px 24px; }
+  .lane-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .lane-name { font-family: var(--font-serif); font-size: 34px; line-height: 1.1; }
+  .lane-card.old .lane-name { color: #e6c590; }
+  .lane-card.new .lane-name { color: #b9dbc6; }
+  .lane-meta { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+  .blocks { display: flex; align-items: stretch; gap: 10px; }
+  .blk {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 82px;
+    padding: 10px 10px;
+    border-radius: 16px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .blk.tool { background: linear-gradient(180deg, #d29a55, #c58f4a); color: #1c1408; }
+  .blk.wait {
+    background: repeating-linear-gradient(45deg, rgba(217, 139, 128, 0.34) 0 8px, rgba(217, 139, 128, 0.12) 8px 16px);
+    color: #ffd2cb;
+    border: 1.5px dashed rgba(217, 139, 128, 0.5);
+    font-family: var(--font-mono);
+    font-size: 21px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .blk.answer { background: linear-gradient(180deg, #477c5f, #3a6a50); color: #f2f9f4; }
+  .blk.think { background: rgba(197, 206, 200, 0.14); border: 1.5px solid rgba(197, 206, 200, 0.2); color: var(--ink-soft); }
+  .lane-card.old .blocks .blk.tool { flex: 1.15; }
+  .lane-card.old .blocks .blk.wait { flex: 0.82; }
+  .lane-card.old .blocks .blk.answer { flex: 1.2; }
+  .par-group {
+    flex: 2.1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(141, 184, 154, 0.42);
+    background: rgba(33, 74, 54, 0.22);
+  }
+  .par-group .blk { min-height: 0; flex: 1; background: linear-gradient(90deg, #4f886a, #8fc3a0); color: #0b150f; font-size: 21px; padding: 4px 8px; }
+  .lane-card.new .blocks .blk.think { flex: 0.75; }
+  .lane-card.new .blocks .blk.wait { flex: 0.8; }
+  .lane-card.new .blocks .blk.answer { flex: 1.05; }
+  .lane-card.new { border-color: rgba(109, 152, 123, 0.38); background: linear-gradient(120deg, rgba(33, 74, 54, 0.24), rgba(21, 25, 24, 0.98) 60%); }
+
+  .result-strip { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .rbox { padding: 16px 20px; border-radius: 18px; background: rgba(25, 30, 28, 0.78); border: 1px solid var(--line); }
+  .rbox span { display: block; font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss); margin-bottom: 4px; }
+  .rbox strong { font-family: var(--font-serif); font-weight: 400; font-size: 42px; line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); }
+  .rbox strong em { font-style: normal; color: var(--lichen); }
+  .quote-line { margin-top: 20px; font-family: var(--font-serif); font-style: italic; font-size: 30px; line-height: 1.35; color: var(--lichen); }
+  .small-note { margin-top: 12px; font-size: 20px; line-height: 1.45; color: #93a099; }
+
+  /* ============================================================
+     05 · COMPUTER USE
+     ============================================================ */
+  .score-panel { margin-top: 20px; padding: 22px 28px 20px; border-color: rgba(109, 152, 123, 0.3); background: linear-gradient(120deg, rgba(33, 74, 54, 0.3), rgba(21, 25, 24, 0.98) 62%); }
+  .score-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .score-side { display: flex; flex-direction: column; gap: 2px; }
+  .score-label { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.11em; text-transform: uppercase; }
+  .score-label.old { color: #e6c590; }
+  .score-label.new { color: var(--lichen); }
+  .score-num { font-family: var(--font-serif); font-size: 92px; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: lining-nums tabular-nums; }
+  .score-num.old { color: #e5c38e; }
+  .score-num.new { color: var(--ink); }
+  .score-arrow { font-size: 46px; color: var(--dim); font-weight: 300; margin-top: 16px; }
+  .score-rank { margin-left: auto; text-align: right; }
+  .score-rank strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 46px; line-height: 1; color: var(--lichen); letter-spacing: -0.015em; }
+  .score-rank span { display: block; margin-top: 5px; font-size: 22px; color: var(--muted); }
+  .race { position: relative; height: 122px; margin: 10px 10px 0; border-radius: 16px; background: rgba(8, 10, 9, 0.36); border: 1px solid var(--line); }
+  .race-line { position: absolute; left: 24px; right: 24px; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, rgba(216, 179, 116, 0.5), rgba(109, 152, 123, 0.5), rgba(141, 184, 154, 0.8)); }
+  .rp { position: absolute; left: var(--x); top: 50%; transform: translate(-50%, -50%); z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  .rp i { display: block; width: 13px; height: 13px; border-radius: 50%; background: #74827a; border: 2px solid var(--bg); box-shadow: 0 0 0 1px rgba(138, 149, 142, 0.45); }
+  .rp b { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-mono); font-size: 19px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: rgba(15, 18, 17, 0.95); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .rp.top b { bottom: 20px; }
+  .rp.bottom b { top: 20px; }
+  .rp.old i { background: var(--amber); box-shadow: 0 0 0 1px rgba(216, 179, 116, 0.5); }
+  .rp.old b { color: #e8c895; border-color: var(--amber-border); }
+  .rp.gpt b { color: var(--ink-soft); }
+  .rp.leader i { background: #a9a0c9; box-shadow: 0 0 0 1px rgba(169, 160, 201, 0.5); }
+  .rp.leader b { color: #d7d1ea; border-color: rgba(169, 160, 201, 0.36); }
+  .rp.new { z-index: 2; }
+  .rp.new i { width: 24px; height: 24px; background: linear-gradient(135deg, #4f886a, #a9d6b6); box-shadow: 0 0 0 5px rgba(109, 152, 123, 0.2), 0 0 22px rgba(141, 184, 154, 0.45); border-color: var(--bg); }
+  .rp.new b { color: var(--ink); background: var(--forest); border-color: var(--forest-border); font-weight: 600; font-size: 20px; }
+  .race-axis { display: flex; justify-content: space-between; margin: 8px 20px 0; font-family: var(--font-mono); font-size: 17px; color: var(--muted); }
+  .score-foot { margin-top: 10px; font-size: 20px; color: #93a099; line-height: 1.4; }
+
+  .steps { margin-top: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step { padding: 16px 18px; border-radius: 18px; background: rgba(25, 30, 28, 0.78); border: 1px solid var(--line); }
+  .step span { display: block; font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.1em; color: var(--lichen); margin-bottom: 6px; }
+  .step strong { display: block; font-size: 26px; line-height: 1.22; font-weight: 600; }
+  .warn {
+    margin-top: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: rgba(216, 179, 116, 0.08);
+    border: 1px solid var(--amber-border);
+    font-size: 26px;
+    line-height: 1.42;
+    color: #eadbc2;
+  }
+  .warn .wi { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: #241a09; background: var(--amber); margin-top: 1px; }
+  .warn b { color: #fff1da; }
+
+  /* ============================================================
+     06 · THINKING
+     ============================================================ */
+  .dial-panel { margin-top: 20px; padding: 22px 28px 20px; }
+  .dial-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+  .dial-top .lbl { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--moss); }
+  .dial-top .preset { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.05em; color: var(--lichen); }
+  .dial-body { display: grid; grid-template-columns: 186px 1fr; align-items: center; gap: 28px; }
+  .dial-read { display: flex; align-items: baseline; gap: 8px; }
+  .dial-read strong { font-family: var(--font-serif); font-weight: 400; font-size: 88px; line-height: 0.9; letter-spacing: -0.04em; color: var(--lichen); font-variant-numeric: lining-nums tabular-nums; }
+  .dial-read span { font-family: var(--font-mono); font-size: 21px; color: var(--muted); }
+  .dial-scale { position: relative; padding-bottom: 36px; }
+  .dial-rail { position: relative; height: 18px; border-radius: 99px; background: linear-gradient(90deg, rgba(237, 241, 238, 0.1) 0%, rgba(109, 152, 123, 0.35) 50%, rgba(141, 184, 154, 0.55) 75%, var(--lichen) 100%); }
+  .dial-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 75%; border-radius: 99px; background: linear-gradient(90deg, #3f6d55, #8fc3a0); opacity: 0.75; }
+  .dial-knob { position: absolute; left: 75%; top: 50%; width: 38px; height: 38px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); border: 6px solid var(--forest); box-shadow: 0 0 0 6px rgba(109, 152, 123, 0.22), 0 8px 18px rgba(0, 0, 0, 0.4); }
+  .tick { position: absolute; top: 32px; transform: translateX(-50%); text-align: center; }
+  .tick b { display: block; font-family: var(--font-mono); font-size: 20px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
+  .tick span { display: block; font-family: var(--font-mono); font-size: 16px; color: var(--muted); margin-top: 2px; }
+  .tick.left { left: 0; transform: none; text-align: left; }
+  .tick.right { left: 100%; transform: translateX(-100%); text-align: right; }
+  .tick.t50 { left: 50%; }
+  .tick.t75 { left: 75%; }
+  .tick.t75 b { color: var(--lichen); }
+  .tick.t100 { left: 100%; }
+  .tick.t50 b, .tick.t100 b { color: var(--ink-soft); }
+
+  .think-grid { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .think { padding: 18px 22px 17px; border-radius: 20px; background: rgba(25, 30, 28, 0.8); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .think.hi { border-color: rgba(141, 184, 154, 0.55); background: rgba(33, 74, 54, 0.26); }
+  .think .th { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .think .tn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-size: 33px; line-height: 1.1; }
+  .think .tb { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .think.hi .tb { color: var(--lichen); border-color: rgba(109, 152, 123, 0.4); background: var(--moss-soft); }
+  .think p { font-size: 25px; line-height: 1.38; color: var(--ink-soft); }
+  .think p b { color: var(--ink); }
+  .rule-line {
+    margin-top: 18px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background: rgba(33, 74, 54, 0.22);
+    border: 1px solid rgba(109, 152, 123, 0.28);
+    font-size: 26px;
+    line-height: 1.42;
+    color: var(--ink-soft);
+  }
+  .rule-line b { color: var(--ink); }
+
+  /* ============================================================
+     07 · ¿RENTA O NO?
+     ============================================================ */
+  .traffic { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .trow {
+    display: grid;
+    grid-template-columns: 214px 1fr;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: rgba(25, 30, 28, 0.78);
+  }
+  .tlabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .tlabel i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
+  .trow.green .tlabel { background: rgba(33, 74, 54, 0.42); color: #c7e4d1; }
+  .trow.green .tlabel i { background: var(--lichen); box-shadow: 0 0 0 4px rgba(141, 184, 154, 0.18); }
+  .trow.yellow .tlabel { background: rgba(216, 179, 116, 0.14); color: #ecd0a2; }
+  .trow.yellow .tlabel i { background: var(--amber); box-shadow: 0 0 0 4px rgba(216, 179, 116, 0.15); }
+  .trow.red .tlabel { background: rgba(217, 139, 128, 0.13); color: #f1bdb5; }
+  .trow.red .tlabel i { background: #d98b80; box-shadow: 0 0 0 4px rgba(217, 139, 128, 0.15); }
+  .tbody { padding: 16px 24px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+  .tbody li { position: relative; padding-left: 22px; font-size: 26px; line-height: 1.4; color: var(--ink-soft); }
+  .tbody li b { color: var(--ink); font-weight: 600; }
+  .tbody li::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--moss); font-size: 22px; }
+  .trow.green .tbody li::before { color: var(--lichen); }
+  .trow.yellow .tbody li::before { color: var(--amber); }
+  .trow.red .tbody li::before { color: #d98b80; }
+
+  .sweet {
+    margin-top: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: linear-gradient(100deg, rgba(33, 74, 54, 0.44), rgba(109, 152, 123, 0.1));
+    border: 1px solid rgba(109, 152, 123, 0.42);
+    font-size: 27px;
+    line-height: 1.44;
+    color: var(--ink-soft);
+  }
+  .sweet .ssi { flex: none; font-size: 40px; line-height: 1.1; }
+  .sweet b { color: var(--ink); }
+  .sweet .lab { display: block; font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lichen); margin-bottom: 4px; }
+
+  /* ============================================================
+     08 · PRECIO Y API
+     ============================================================ */
+  .price-grid { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .price { padding: 20px 26px 20px; }
+  .price .pl { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--moss); }
+  .price .pv { font-family: var(--font-serif); font-weight: 400; font-size: 86px; line-height: 1; letter-spacing: -0.035em; margin-top: 6px; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .price .pv small { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.05em; color: var(--muted); margin-left: 6px; }
+  .price .pd { margin-top: 6px; font-size: 23px; color: var(--muted); }
+  .price.new .pv { color: var(--lichen); }
+  .deal-row { margin-top: 14px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  .deal { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-radius: 18px; background: rgba(216, 179, 116, 0.09); border: 1px solid var(--amber-border); }
+  .deal .dl { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; color: #e8c895; }
+  .deal .dv { font-family: var(--font-serif); font-size: 36px; line-height: 1.1; color: #f0d7ae; white-space: nowrap; }
+  .deal.green { background: rgba(33, 74, 54, 0.28); border-color: rgba(109, 152, 123, 0.34); }
+  .deal.green .dl { color: var(--lichen); }
+  .deal.green .dv { color: #d6eadc; font-size: 30px; white-space: normal; text-align: right; }
+  .api-card {
+    margin-top: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    background: rgba(8, 10, 9, 0.42);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+  .api-lab { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--moss); }
+  .api-code { font-family: var(--font-mono); font-size: 31px; color: #d6eadc; letter-spacing: -0.01em; white-space: nowrap; }
+  .api-code span { color: var(--moss); }
+  .api-note { margin-left: auto; font-size: 21px; color: var(--muted); line-height: 1.35; text-align: right; }
+  .saving { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sav { padding: 14px 16px; border-radius: 16px; background: var(--moss-soft); border: 1px solid rgba(109, 152, 123, 0.24); }
+  .sav b { display: block; font-size: 24px; line-height: 1.25; color: var(--ink); }
+  .sav span { display: block; margin-top: 3px; font-size: 21px; line-height: 1.3; color: var(--muted); }
+  .spec-chips { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec-chips span { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.04em; color: var(--ink-soft); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(237, 241, 238, 0.03); }
+
+  /* ============================================================
+     09 · CIERRE
+     ============================================================ */
+  .verdicts { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .vrow {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 20px;
+    background: rgba(25, 30, 28, 0.8);
+    border: 1px solid var(--line);
+  }
+  .vico { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
+  .vrow.good .vico { background: var(--moss-soft); color: var(--lichen); border: 1px solid rgba(109, 152, 123, 0.32); }
+  .vrow.warn .vico { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .vrow.risk .vico { background: rgba(217, 139, 128, 0.12); color: #e3a49a; border: 1px solid rgba(217, 139, 128, 0.32); }
+  .vrow h3 { font-family: var(--font-serif); font-weight: 400; font-size: 33px; line-height: 1.15; margin-bottom: 4px; }
+  .vrow p { font-size: 25px; line-height: 1.42; color: var(--ink-soft); }
+  .vrow p b { color: var(--ink); }
+  .cta-box {
+    margin-top: 22px;
+    padding: 22px 26px;
+    border-radius: 22px;
+    background: linear-gradient(100deg, rgba(33, 74, 54, 0.46), rgba(109, 152, 123, 0.12));
+    border: 1px solid rgba(109, 152, 123, 0.42);
+    font-family: var(--font-serif);
+    font-size: 33px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .cta-box em { color: var(--lichen); }
+  .quip { margin-top: 18px; font-family: var(--font-serif); font-style: italic; font-size: 27px; line-height: 1.35; color: var(--ink-soft); }
+  .srcs { margin-top: 12px; font-size: 19px; line-height: 1.45; color: #8f9b94; }
+
+  /* ---------- Aire y equilibrio vertical ---------- */
+  .cover-copy { margin-top: 42px; }
+  .cover-title { margin-top: 34px; }
+  .cover .lead { margin-top: 30px; font-size: 32px; }
+  .cover-visual { margin-top: 46px; }
+  .ver-big { font-size: 98px; }
+  .cover-stats { margin-top: 34px; }
+  .cs { padding: 24px 26px; }
+  .cs strong { font-size: 60px; }
+  .swipe-hint { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss); }
+  .brow { padding: 15px 4px; }
+  .feature { margin-top: 28px; padding: 26px 30px 24px; }
+  .src-note { margin-top: 18px; font-size: 20.5px; }
+  .lane-card { margin-top: 24px; padding: 26px 30px 28px; }
+  .lane-head { margin-bottom: 16px; }
+  .lane-name { font-size: 38px; }
+  .blk { min-height: 96px; font-size: 27px; }
+  .par-group .blk { font-size: 23px; }
+  .par-group { gap: 7px; padding: 8px; }
+  .result-strip { margin-top: 24px; gap: 16px; }
+  .rbox { padding: 20px 24px; }
+  .rbox strong { font-size: 48px; }
+  .quote-line { margin-top: 28px; font-size: 33px; }
+  .small-note { margin-top: 14px; font-size: 21px; }
+  .score-panel { margin-top: 26px; padding: 26px 30px 24px; }
+  .score-num { font-size: 102px; }
+  .race { height: 138px; margin-top: 12px; }
+  .steps { margin-top: 24px; gap: 16px; }
+  .step { padding: 20px 22px; }
+  .step strong { font-size: 28px; }
+  .warn { margin-top: 22px; padding: 20px 24px; font-size: 28px; }
+  .compat { margin-top: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; }
+  .compat .cl { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--moss); margin-right: 4px; }
+  .compat .chip { font-size: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(109, 152, 123, 0.09); border: 1px solid rgba(109, 152, 123, 0.26); color: #cfe3d5; white-space: nowrap; }
+  .dial-panel { margin-top: 26px; padding: 26px 30px 22px; }
+  .dial-read strong { font-size: 96px; }
+  .dial-rail { height: 20px; }
+  .dial-knob { width: 42px; height: 42px; }
+  .dial-scale { padding-bottom: 42px; }
+  .tick { top: 36px; }
+  .tick b { font-size: 21px; }
+  .tick span { font-size: 17px; }
+  .dial-foot { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 19px; color: var(--muted); letter-spacing: 0.01em; line-height: 1.45; }
+  .dial-foot b { color: var(--lichen); font-weight: 500; }
+  .think-grid { margin-top: 22px; gap: 16px; }
+  .think { padding: 22px 24px 20px; gap: 10px; }
+  .think .tn { font-size: 35px; }
+  .think p { font-size: 27px; line-height: 1.42; }
+  .rule-line { margin-top: 22px; padding: 20px 24px; font-size: 28px; }
+  .traffic { margin-top: 28px; gap: 16px; }
+  .tlabel { padding: 22px 24px; font-size: 22px; }
+  .tbody { padding: 20px 26px; gap: 9px; }
+  .tbody li { font-size: 27px; line-height: 1.42; }
+  .sweet { margin-top: 22px; padding: 24px 26px; font-size: 28px; }
+  .price-grid { margin-top: 30px; }
+  .price { padding: 24px 28px 24px; }
+  .price .pv { font-size: 96px; }
+  .price .pd { font-size: 24px; margin-top: 8px; }
+  .deal-row { margin-top: 20px; }
+  .deal { padding: 18px 22px; }
+  .deal.green { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+  .deal.green .dv { font-family: var(--font-mono); font-size: 26px; white-space: nowrap; text-align: left; }
+  .api-card { margin-top: 22px; padding: 24px 26px; }
+  .api-code { font-size: 34px; }
+  .saving { margin-top: 22px; gap: 14px; }
+  .sav { padding: 18px 18px; }
+  .sav b { font-size: 26px; }
+  .sav span { font-size: 22px; }
+  .spec-chips { margin-top: 24px; }
+  .spec-chips span { font-size: 19px; padding: 8px 13px; }
+  .verdicts { margin-top: 28px; gap: 16px; }
+  .vrow { padding: 22px 24px; gap: 20px; }
+  .vrow h3 { font-size: 35px; }
+  .vrow p { font-size: 26px; line-height: 1.44; }
+  .cta-box { margin-top: 26px; padding: 26px 28px; font-size: 34px; }
+  .quip { margin-top: 22px; font-size: 28px; }
+  .srcs { margin-top: 16px; font-size: 20px; }
+  #slide-2 .pieces { margin-top: 26px; }
+  #slide-2 .piece { padding: 24px 26px 22px; gap: 11px; }
+  #slide-7 .traffic { margin-top: 24px; gap: 14px; }
+  #slide-7 .tlabel { padding: 19px 22px; }
+  #slide-7 .tbody { padding: 17px 24px; gap: 7px; }
+  #slide-7 .sweet { margin-top: 18px; padding: 20px 24px; font-size: 27px; }
+  #slide-7 .small-note { margin-top: 10px; }
+  .lane-card.old .blocks { gap: 8px; }
+  .lane-card.old .blk { font-size: 25px; padding: 8px 6px; }
+  .lane-card.old .blocks .blk.think { flex: 0.82; }
+  .lane-card.old .blocks .blk.tool { flex: 1.32; }
+  .lane-card.old .blocks .blk.wait { flex: 0.82; }
+  .lane-card.old .blocks .blk.answer { flex: 1.16; }
+
+  /* ---------- Viewer / impresión ---------- */
+  @media print {
+    @page { size: 1080px 1350px; margin: 0; }
+    html, body { background: #0f1211; width: 1080px; }
+    .deck { display: block; padding: 0; gap: 0; }
+    .slide { margin: 0; box-shadow: none; break-after: page; page-break-after: always; break-inside: avoid; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- ======================= 01 · PORTADA ======================= -->
+  <section class="slide cover" id="slide-1" aria-label="Portada: DeepSeek me regaló una build por mi cumpleaños">
+    <div class="top">
+      <span class="kicker">DeepSeek V4.1-Flash · 14 dic 2026</span>
+      <span class="badge"><span class="dot"></span>Cumpleaños + build nueva</span>
+    </div>
+
+    <div class="cover-copy">
+      <span class="birthday-tag"><span class="cake" aria-hidden="true">🎂</span><span>14 de diciembre · mi cumpleaños</span></span>
+      <h1 class="cover-title">DeepSeek me regaló una <span class="accent">build</span> por mi cumpleaños</h1>
+      <p class="lead">Yo esperaba torta, chocolates o que me dejaran dormir… y DeepSeek sacó la build <b>1214</b>. Bueno, regalo aceptado: mismo precio, mismo <code>deepseek-flash</code> y más mañas. Aquí va, <b>en simple y sin humo</b>.</p>
+    </div>
+
+    <div class="cover-visual">
+      <div class="ver-card old">
+        <span class="ver-tag">Antes · 17 oct 2026</span>
+        <span class="ver-big">1017</span>
+        <span class="ver-sub">Una herramienta por vez</span>
+      </div>
+      <div class="cover-arrow" aria-hidden="true">→</div>
+      <div class="ver-card new">
+        <span class="ver-tag">Nuevo · 14 dic 2026</span>
+        <span class="ver-big">1214</span>
+        <span class="ver-sub">En paralelo + computer use</span>
+      </div>
+    </div>
+
+    <div class="cover-stats">
+      <div class="cs"><strong>+21.9</strong><span>pts en Terminal-Bench 4.1</span></div>
+      <div class="cs"><strong>×4.1</strong><span>en ciencia en la terminal</span></div>
+      <div class="cs"><strong>$0</strong><span>de cambio en el precio</span></div>
+    </div>
+
+    <div class="swipe-hint"><span>Desliza → qué cambió, dónde renta y dónde no</span><span>9 slides</span></div>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">01/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 02 · QUÉ ES 1214 ======================= -->
+  <section class="slide" id="slide-2" aria-label="Qué es 1214 en cuatro piezas">
+    <div class="top">
+      <span class="kicker">02 · En 30 segundos</span>
+      <span class="badge"><span class="dot"></span>Mismo Flash, más mañas</span>
+    </div>
+
+    <h2 class="title">Mismo cerebro. Mismo precio. <span class="accent">Más mañas.</span></h2>
+    <p class="lead">No es un modelo más grande: es el mismo Flash mejor entrenado y con mejor equipo. Cuatro piezas para entenderlo:</p>
+
+    <div class="pieces">
+      <article class="card piece">
+        <div class="piece-head"><span class="piece-ico" aria-hidden="true">🧠</span><h3>El cerebro</h3></div>
+        <p>Mismo <b>MoE de 552B</b>, <b>1M de contexto</b> y visión nativa. No cambió de tamaño: cambió su entrenamiento.</p>
+        <div class="piece-foot"><span class="tag">552B MoE</span><span class="tag">1M contexto</span><span class="tag">Texto + imagen</span></div>
+      </article>
+
+      <article class="card piece">
+        <div class="piece-head"><span class="piece-ico" aria-hidden="true">🧰</span><h3>Las manos</h3></div>
+        <p><b>Herramientas en paralelo:</b> antes pedía una y esperaba; ahora lanza varias a la vez.</p>
+        <div class="par-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="piece-foot"><span class="tag">Tool A</span><span class="tag">Tool B</span><span class="tag">Tool C</span></div>
+      </article>
+
+      <article class="card piece">
+        <div class="piece-head"><span class="piece-ico" aria-hidden="true">🦾</span><h3>El cuerpo</h3></div>
+        <p>El <b>harness</b> lo conecta con la terminal, los archivos y la pantalla. Sin cuerpo, solo conversa.</p>
+        <div class="piece-foot"><span class="tag">DeepSeek Harness</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">OpenCode</span></div>
+      </article>
+
+      <article class="card piece">
+        <div class="piece-head"><span class="piece-ico" aria-hidden="true">💸</span><h3>El bolsillo</h3></div>
+        <p>Mismo precio y misma API: <b>$0.30</b> de entrada y <b>$1.20</b> de salida por 1M de tokens en pico; en valle, la mitad.</p>
+        <div class="piece-foot"><span class="tag">Pico $0.30 / $1.20</span><span class="tag">Valle −50%</span></div>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">02/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 03 · EL BOLETÍN ======================= -->
+  <section class="slide" id="slide-3" aria-label="El boletín: dónde se nota la mejora">
+    <div class="top">
+      <span class="kicker">03 · El boletín</span>
+      <span class="badge"><span class="dot"></span>1017 vs 1214</span>
+    </div>
+
+    <h2 class="title">Cinco exámenes, <span class="accent">cinco saltos</span></h2>
+    <p class="lead">Mismos exámenes para los dos. Mira dónde el salto es enorme… y dónde apenas empata.</p>
+
+    <div class="card feature">
+      <div>
+        <div class="f-kicker">Ciencia en la terminal · Terminal-Bench Science 0.1</div>
+        <div class="f-name">El salto más grande del boletín</div>
+        <div class="f-bars">
+          <div class="f-bar"><span class="yr">1017</span><span class="track"><i class="old" style="width:24%"></i></span><span class="val">11.3</span></div>
+          <div class="f-bar"><span class="yr">1214</span><span class="track"><i class="new" style="width:100%"></i></span><span class="val">46.5</span></div>
+        </div>
+      </div>
+      <div class="f-big">
+        <div class="f-mult">×4.1</div>
+        <div class="f-note">de 11.3 a 46.5<br>en la misma prueba</div>
+      </div>
+    </div>
+
+    <div class="bench-rows">
+      <div class="brow">
+        <div><div class="bname">Terminal-Bench 4.1</div><div class="btag">Usar la terminal como un agente</div></div>
+        <div class="bbars">
+          <div class="bline old"><span class="yr">1017</span><span class="track sm"><i class="old" style="width:39.2%"></i></span><span class="val">39.2</span></div>
+          <div class="bline new"><span class="yr">1214</span><span class="track sm"><i class="new" style="width:61.1%"></i></span><span class="val">61.1</span></div>
+        </div>
+        <div class="bdelta"><strong>+21.9</strong><span>pts · +55.9%</span></div>
+      </div>
+
+      <div class="brow">
+        <div><div class="bname">SWE-sweep</div><div class="btag">Arreglar software de punta a punta</div></div>
+        <div class="bbars">
+          <div class="bline old"><span class="yr">1017</span><span class="track sm"><i class="old" style="width:4.9%"></i></span><span class="val">4.9</span></div>
+          <div class="bline new"><span class="yr">1214</span><span class="track sm"><i class="new" style="width:13.1%"></i></span><span class="val">13.1</span></div>
+        </div>
+        <div class="bdelta"><strong>+8.2</strong><span>pts · ×2.7</span></div>
+      </div>
+
+      <div class="brow">
+        <div><div class="bname">OSWorld V2.1</div><div class="btag">Manejar la computadora</div></div>
+        <div class="bbars">
+          <div class="bline old"><span class="yr">1017</span><span class="track sm"><i class="old" style="width:74.9%"></i></span><span class="val">74.9</span></div>
+          <div class="bline new"><span class="yr">1214</span><span class="track sm"><i class="new" style="width:83.3%"></i></span><span class="val">83.3</span></div>
+        </div>
+        <div class="bdelta"><strong>+8.4</strong><span>pts · +11.2%</span></div>
+      </div>
+
+      <div class="brow">
+        <div><div class="bname">THU-ResearchMath</div><div class="btag">Matemática nivel investigación</div></div>
+        <div class="bbars">
+          <div class="bline old"><span class="yr">1017</span><span class="track sm"><i class="old" style="width:42.7%"></i></span><span class="val">42.7</span></div>
+          <div class="bline new"><span class="yr">1214</span><span class="track sm"><i class="new" style="width:65.7%"></i></span><span class="val">65.7</span></div>
+        </div>
+        <div class="bdelta"><strong>+23.0</strong><span>pts · +53.9%</span></div>
+      </div>
+    </div>
+
+    <p class="src-note"><b>Ojo:</b> cifras autoevaluadas por DeepSeek (model card 1214, 14 dic 2026). Coding agéntico con harness de Claude Code; THU-ResearchMath es privado (65 problemas); en OSWorld los puntajes con * usan el subconjunto offline de 82 tareas. Sin réplica independiente aún.</p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">03/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 04 · HERRAMIENTAS EN PARALELO ======================= -->
+  <section class="slide" id="slide-4" aria-label="Antes una cola, ahora herramientas en paralelo">
+    <div class="top">
+      <span class="kicker">04 · Herramientas en paralelo</span>
+      <span class="badge"><span class="dot"></span>3 esperas → 1 espera</span>
+    </div>
+
+    <h2 class="title">Antes: una cola. <span class="accent">Ahora: en paralelo.</span></h2>
+    <p class="lead">Mismo trabajo, menos idas y vueltas: 1214 pide varias herramientas juntas y espera una sola vez.</p>
+
+    <div class="card lane-card old">
+      <div class="lane-head"><span class="lane-name">1017 · de a uno</span><span class="lane-meta">3 rondas · 3 esperas</span></div>
+      <div class="blocks">
+        <div class="blk think">Pensar</div>
+        <div class="blk tool">Tool A</div>
+        <div class="blk wait">espera</div>
+        <div class="blk tool">Tool B</div>
+        <div class="blk wait">espera</div>
+        <div class="blk tool">Tool C</div>
+        <div class="blk wait">espera</div>
+        <div class="blk answer">Respuesta</div>
+      </div>
+    </div>
+
+    <div class="card lane-card new">
+      <div class="lane-head"><span class="lane-name">1214 · en paralelo</span><span class="lane-meta">1 ronda · 1 espera</span></div>
+      <div class="blocks">
+        <div class="blk think">Pensar</div>
+        <div class="par-group">
+          <div class="blk tool">Tool A</div>
+          <div class="blk tool">Tool B</div>
+          <div class="blk tool">Tool C</div>
+        </div>
+        <div class="blk wait">espera</div>
+        <div class="blk answer">Respuesta</div>
+      </div>
+    </div>
+
+    <div class="result-strip">
+      <div class="rbox"><span>Esperas</span><strong>3 → <em>1</em></strong></div>
+      <div class="rbox"><span>Rondas de herramientas</span><strong>3 → <em>1</em></strong></div>
+      <div class="rbox"><span>Largo de la respuesta</span><strong>≈ igual</strong></div>
+    </div>
+
+    <p class="quote-line">“Como pedir tres pizzas en una sola llamada en vez de llamar tres veces.”</p>
+    <p class="small-note">Ilustración conceptual: DeepSeek no publica una cifra exacta de cuánto más rápido.</p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">04/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 05 · COMPUTER USE ======================= -->
+  <section class="slide" id="slide-5" aria-label="Computer use: ahora maneja la computadora con permiso">
+    <div class="top">
+      <span class="kicker">05 · Computer use</span>
+      <span class="badge"><span class="dot"></span>+8.4 pts en OSWorld V2.1</span>
+    </div>
+
+    <h2 class="title">Ahora sí <span class="accent">maneja la computadora</span></h2>
+    <p class="lead">Con un harness y permisos, 1214 mira la pantalla, mueve el mouse y escribe por ti en segundo plano. 1017 no estaba entrenado para esto.</p>
+
+    <div class="card score-panel">
+      <div class="score-row">
+        <div class="score-side">
+          <span class="score-label old">1017 · antes</span>
+          <span class="score-num old">74.9</span>
+        </div>
+        <span class="score-arrow" aria-hidden="true">→</span>
+        <div class="score-side">
+          <span class="score-label new">1214 · ahora</span>
+          <span class="score-num new">83.3</span>
+        </div>
+        <div class="score-rank"><strong>2.º de 6</strong><span>en el boletín de DeepSeek</span></div>
+      </div>
+      <div class="race" aria-label="Posiciones en OSWorld V2.1, eje de 65 a 90 puntos">
+        <span class="race-line" aria-hidden="true"></span>
+        <span class="rp old bottom" style="--x:39.6%"><i></i><b>1017 · 74.9</b></span>
+        <span class="rp gpt top" style="--x:42%"><i></i><b>GPT-6.2 Sol · 75.5</b></span>
+        <span class="rp new bottom" style="--x:73.2%"><i></i><b>1214 · 83.3</b></span>
+        <span class="rp leader top" style="--x:88.8%"><i></i><b>Opus 5.5 · 87.2</b></span>
+      </div>
+      <div class="race-axis" aria-hidden="true"><span>65</span><span>70</span><span>75</span><span>80</span><span>85</span><span>90</span></div>
+      <div class="score-foot">Queda a 3.9 pts de Claude Opus 5.5 (87.2) y supera a GPT-6.2 Sol (75.5) por 7.8 pts.</div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span>01</span><strong>Permisos y harness</strong></div>
+      <div class="step"><span>02</span><strong>Mira la pantalla</strong></div>
+      <div class="step"><span>03</span><strong>Clics y teclado</strong></div>
+      <div class="step"><span>04</span><strong>Tú revisas</strong></div>
+    </div>
+
+    <div class="warn"><span class="wi" aria-hidden="true">!</span><span><b>No es magia:</b> necesita permisos, un harness compatible y que el programa se deje manejar. Tú revisas al final.</span></div>
+
+    <div class="compat">
+      <span class="cl">Funciona con</span>
+      <span class="chip">DeepSeek Harness</span><span class="chip">Codex</span><span class="chip">Claude Code</span><span class="chip">OpenCode</span><span class="chip">DSH CUA</span><span class="chip">Trycua</span><span class="chip">Codex CUA</span>
+    </div>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">05/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 06 · THINKING ======================= -->
+  <section class="slide" id="slide-6" aria-label="Thinking: el botón de pensar más o menos">
+    <div class="top">
+      <span class="kicker">06 · Thinking</span>
+      <span class="badge"><span class="dot"></span>Apagado · low · high · max</span>
+    </div>
+
+    <h2 class="title">El botón de <span class="accent">pensar más o menos</span></h2>
+    <p class="lead">Antes de responder puede pensar un rato. Piensa más = tarda más y gasta más tokens de salida. La perilla va de 1 a 100; en la API se usa con cuatro atajos:</p>
+
+    <div class="card dial-panel">
+      <div class="dial-top"><span class="lbl">Perilla del pensamiento</span><span class="preset">high · por defecto</span></div>
+      <div class="dial-body">
+        <div class="dial-read"><strong>75</strong><span>/ 100</span></div>
+        <div class="dial-scale">
+          <div class="dial-rail"><span class="dial-fill"></span><span class="dial-knob"></span></div>
+          <div class="tick left"><b>apagado</b><span>0</span></div>
+          <div class="tick t50"><b>low</b><span>50</span></div>
+          <div class="tick t75"><b>high</b><span>75</span></div>
+          <div class="tick right"><b>max</b><span>100</span></div>
+        </div>
+      </div>
+      <div class="dial-foot">API → <b>reasoning_effort: low / high / max</b> · <b>thinking: disabled</b> para apagar · Responses API: <b>reasoning.effort: none | low | high | max</b></div>
+    </div>
+
+    <div class="think-grid">
+      <div class="think">
+        <div class="th"><span class="tn">🔌 Apagado</span><span class="tb">sin pensar</span></div>
+        <p>Clasificar, extraer datos, <b>JSON</b>, chat corto. Respuesta express.</p>
+      </div>
+      <div class="think">
+        <div class="th"><span class="tn">🐢 low</span><span class="tb">una pensadita</span></div>
+        <p>Explicar un error simple, resumir, una <b>función corta</b>.</p>
+      </div>
+      <div class="think hi">
+        <div class="th"><span class="tn">🧑‍💻 high</span><span class="tb">por defecto</span></div>
+        <p><b>Bugs con tests, herramientas, computer use</b>, tareas de varios pasos.</p>
+      </div>
+      <div class="think">
+        <div class="th"><span class="tn">🧠 max</span><span class="tb">lo pesado</span></div>
+        <p>Migraciones grandes, bugs eternos, <b>matemática dura</b>. No es para todo.</p>
+      </div>
+    </div>
+
+    <div class="rule-line"><b>Regla de oro: piensa lo justo.</b> Si la tarea es simple, no pidas pensar de más. Ojo: en thinking se ignoran temperatura y penalizaciones.</div>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">06/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 07 · ¿RENTA O NO? ======================= -->
+  <section class="slide" id="slide-7" aria-label="¿Dónde renta y dónde no? Sweet spot">
+    <div class="top">
+      <span class="kicker">07 · ¿Renta o no?</span>
+      <span class="badge"><span class="dot"></span>Semáforo rápido</span>
+    </div>
+
+    <h2 class="title">¿Dónde <span class="accent">renta</span> y dónde <span class="accent">no</span>?</h2>
+    <p class="lead">Dónde vale la pena gastarlo… y dónde mejor buscas por otro lado.</p>
+
+    <div class="traffic">
+      <div class="trow green">
+        <div class="tlabel"><i></i>Renta</div>
+        <ul class="tbody">
+          <li><b>Agentes que programan:</b> bugs con tests, refactors, apps desde cero.</li>
+          <li><b>Tareas largas con herramientas</b> y computer use con permisos. Thinking: <b>high</b>.</li>
+        </ul>
+      </div>
+      <div class="trow yellow">
+        <div class="tlabel"><i></i>Depende</div>
+        <ul class="tbody">
+          <li><b>Clasificar datos o chat rápido:</b> renta por precio, no por agencia. Apaga thinking o usa low.</li>
+          <li><b>Matemática de investigación:</b> 65.7 vs 86.2 (GPT-6.2 Sol) y 81.3 (Opus 5.5).</li>
+        </ul>
+      </div>
+      <div class="trow red">
+        <div class="tlabel"><i></i>Aquí no</div>
+        <ul class="tbody">
+          <li><b>Manejar tu compu sin harness ni permisos:</b> así no funciona.</li>
+          <li><b>Thinking en max para todo</b> o <b>líder absoluto en Terminal-Bench 4.1</b> (61.1 vs Kimi 68.2 y Opus 66.4).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sweet">
+      <span class="ssi" aria-hidden="true">🍯</span>
+      <span><span class="lab">Sweet spot</span><b>Agente de programación con herramientas</b>, tareas de varios pasos, thinking <b>high</b> y, si puedes, horario valle o caché. Ahí pagas precio de Flash y tienes rendimiento de modelo grande.</span>
+    </div>
+    <p class="small-note">Semáforo práctico con las cifras públicas de la model card (14 dic 2026); no es una promesa del fabricante.</p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">07/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 08 · PRECIO Y API ======================= -->
+  <section class="slide" id="slide-8" aria-label="Precio y API: mismo bolsillo, misma llave">
+    <div class="top">
+      <span class="kicker">08 · Precio y API</span>
+      <span class="badge"><span class="dot"></span>Sin cambios vs 1017</span>
+    </div>
+
+    <h2 class="title">Mismo bolsillo, <span class="accent">misma llave</span></h2>
+    <p class="lead">1214 no cambia la tarifa ni el nombre: sigue siendo <code>deepseek-flash</code> a precio de Flash.</p>
+
+    <div class="price-grid">
+      <div class="card price">
+        <div class="pl">Entrada · 1M tokens</div>
+        <div class="pv">$0.30<small>pico</small></div>
+        <div class="pd">cache miss · el cache hit cuesta $0.006</div>
+      </div>
+      <div class="card price new">
+        <div class="pl">Salida · 1M tokens</div>
+        <div class="pv">$1.20<small>pico</small></div>
+        <div class="pd">el razonamiento se factura como salida</div>
+      </div>
+    </div>
+
+    <div class="deal-row">
+      <div class="deal">
+        <span class="dl">Valle −50%</span>
+        <span class="dv">$0.15 / $0.60</span>
+      </div>
+      <div class="deal green">
+        <span class="dl">Mismo nombre</span>
+        <span class="dv">deepseek-flash → 1214</span>
+      </div>
+    </div>
+
+    <div class="api-card">
+      <span class="api-lab">API</span>
+      <span class="api-code"><span>model:</span> "deepseek-flash"</span>
+      <span class="api-note">mismo endpoint<br>nombres legacy incluidos</span>
+    </div>
+
+    <div class="saving">
+      <div class="sav"><b>Horario valle</b><span>la mitad de precio</span></div>
+      <div class="sav"><b>Cache hit</b><span>entrada casi gratis</span></div>
+      <div class="sav"><b>Apaga thinking</b><span>si la tarea es simple</span></div>
+    </div>
+
+    <div class="spec-chips">
+      <span>552B MoE</span><span>1M de contexto</span><span>890 B KV cache/token</span><span>Multimodal</span><span>MIT</span><span>NVIDIA + Ascend 950DT</span>
+    </div>
+    <p class="small-note">Pico: 01:00–04:00 y 06:00–10:00 UTC, lun–vie. Fuente: página de precios de DeepSeek (14 dic 2026).</p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">08/09</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 09 · CIERRE ======================= -->
+  <section class="slide" id="slide-9" aria-label="Veredicto en una servilleta">
+    <div class="top">
+      <span class="kicker">09 · Para cerrar</span>
+      <span class="badge amber"><span class="dot"></span>Regalo aceptado</span>
+    </div>
+
+    <h2 class="title">¿Vale la pena? <span class="accent">En una servilleta.</span></h2>
+    <p class="lead">Si ya usas <code>deepseek-flash</code>: actualiza tranquilo. Si estás por probarlo: hazlo con tus tareas y mira el bolsillo.</p>
+
+    <div class="verdicts">
+      <div class="vrow good">
+        <span class="vico" aria-hidden="true">✓</span>
+        <div>
+          <h3>Actualiza tranquilo</h3>
+          <p>Mismo precio, misma API y más agente: <b>el nombre ya apunta a 1214</b>.</p>
+        </div>
+      </div>
+      <div class="vrow warn">
+        <span class="vico" aria-hidden="true">≈</span>
+        <div>
+          <h3>Mídelo en tus tareas</h3>
+          <p>Matemática de élite o liderar Terminal-Bench 4.1 <b>no son su sweet spot</b> (por ahora).</p>
+        </div>
+      </div>
+      <div class="vrow risk">
+        <span class="vico" aria-hidden="true">!</span>
+        <div>
+          <h3>No lo fuerces</h3>
+          <p>Sin harness ni permisos no maneja tu compu; y <b>thinking en max para todo</b> solo gasta más.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">¿Ya lo probaste? <em>¿En qué tarea te rentó y en cuál no?</em> Te leo en comentarios.</div>
+    <p class="quip">Y sí: fue el mejor regalo del 14 de diciembre. La torta sigue pendiente. 🎂</p>
+    <p class="srcs">Fuentes: model card de DeepSeek-V4.1-Flash-1214, changelog de la API y guía de Thinking Mode (14 dic 2026). Cifras autoevaluadas por el fabricante; el semáforo es una recomendación práctica.</p>
+
+    <footer class="foot">
+      <span class="who"><b>Luis Izquierdo</b><span class="sep">·</span>Senior Software Engineer</span>
+      <span class="page">09/09</span>
+    </footer>
+  </section>
+
+</main>
+</body>
+</html>

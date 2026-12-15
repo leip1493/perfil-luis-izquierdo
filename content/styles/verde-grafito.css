@@ -1,0 +1,195 @@
+/* ============================================================
+   Identidad visual «verde grafito» — tokens base y primitivas
+   Registro: content/styles/README.md
+   Origen: assets/panel.css + assets/styles.css del portfolio
+   Uso: piezas de contenido (carruseles 4:5, presentaciones HTML,
+        posts visuales). Las piezas autocontenidas pueden copiar
+        estos tokens dentro de su <style> para seguir siendo
+        archivos únicos; este archivo es la referencia canónica.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #0f1211;
+  --bg-deep: #080a09;
+  --surface: #151918;
+  --card: #191e1c;
+  --card-hover: #1f2623;
+
+  /* Texto */
+  --ink: #edf1ee;
+  --ink-soft: #c5cec8;
+  --muted: #8a958e;
+  --muted-dim: #626d67;
+
+  /* Acentos */
+  --forest: #214a36;
+  --forest-hover: #295b43;
+  --forest-border: #386e54;
+  --moss: #6d987b;
+  --lichen: #8db89a;
+  --moss-soft: rgba(109, 152, 123, 0.14);
+  --amber: #d8b374;
+  --amber-soft: rgba(216, 179, 116, 0.12);
+  --amber-border: rgba(216, 179, 116, 0.34);
+
+  /* Líneas y formas */
+  --line: rgba(237, 241, 238, 0.09);
+  --line-strong: rgba(237, 241, 238, 0.18);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+
+  /* Tipografía */
+  --font-serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Lienzo base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+.vg-canvas {
+  color: var(--ink);
+  background:
+    radial-gradient(120% 75% at 100% 0%, rgba(56, 110, 84, 0.22) 0%, rgba(33, 74, 54, 0.06) 42%, transparent 70%),
+    radial-gradient(90% 60% at 0% 100%, rgba(109, 152, 123, 0.10) 0%, transparent 62%),
+    var(--bg);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { color: var(--bg); background: var(--lichen); }
+
+/* Textura fina: líneas verticales apenas visibles */
+.vg-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(237, 241, 238, 0.028) 0 1px, transparent 1px 96px);
+}
+
+/* ---------- Tipografía ---------- */
+.vg-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.vg-kicker::before { content: ""; width: 22px; height: 1px; background: var(--moss); }
+
+.vg-title,
+.vg-title-lg {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.vg-title { font-size: clamp(1.9rem, 3.25vw, 2.95rem); }
+.vg-title-lg { font-size: clamp(2.9rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -0.03em; }
+.vg-title .accent,
+.vg-title-lg .accent { font-style: italic; color: var(--lichen); }
+
+.vg-lead { margin: 0; color: var(--ink-soft); font-size: clamp(1rem, 1.2vw, 1.14rem); line-height: 1.6; max-width: 78ch; }
+.vg-mono { font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- Piezas ---------- */
+.vg-card {
+  background: linear-gradient(180deg, rgba(27, 32, 30, 0.96), rgba(21, 25, 24, 0.98));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.vg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(109, 152, 123, 0.32);
+  background: rgba(33, 74, 54, 0.26);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.vg-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #7fc096; box-shadow: 0 0 0 3px rgba(127, 192, 150, 0.16); }
+
+.vg-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(109, 152, 123, 0.24);
+  background: rgba(109, 152, 123, 0.09);
+  font-size: 11.8px;
+  font-weight: 500;
+  color: #cfe3d5;
+  white-space: nowrap;
+}
+.vg-chip.amber { color: #e8c895; background: var(--amber-soft); border-color: var(--amber-border); }
+
+.vg-callout {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(109, 152, 123, 0.24);
+  background: rgba(109, 152, 123, 0.08);
+  color: var(--ink-soft);
+  font-size: 12.4px;
+  line-height: 1.52;
+}
+.vg-callout.warn { border-color: var(--amber-border); background: rgba(216, 179, 116, 0.07); color: #e3d3b8; }
+.vg-callout b { color: var(--ink); font-weight: 600; }
+
+.vg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: rgba(237, 241, 238, 0.035);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.2s, border-color 0.2s;
+}
+.vg-btn:hover { transform: translateY(-1px); background: rgba(237, 241, 238, 0.075); border-color: rgba(141, 184, 154, 0.5); }
+.vg-btn.primary { border-color: var(--forest-border); font-weight: 600; background: linear-gradient(180deg, #2b5c44, var(--forest)); }
+.vg-btn.primary:hover { background: linear-gradient(180deg, #336a4f, var(--forest-hover)); }
+
+/* ---------- Atajos de accesibilidad ---------- */
+:focus-visible { outline: 2px solid var(--lichen); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+  }
+}

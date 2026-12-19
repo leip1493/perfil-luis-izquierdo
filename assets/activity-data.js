@@ -348,5 +348,31 @@ window.ACTIVITY_DATA = [
     "impressions": null,
     "link": null,
     "content": "La app del súper ya funciona con Google Sheets e IA. El siguiente problema no es la app: es el flujo de trabajo cuando copiar y pegar código en Apps Script deja de escalar.\n\nEn esta parte voy a mostrar cómo monté un entorno dev-friendly sin perder nada de Google: clasp, módulos en src/ y dev/, vista previa local, pruebas con node:test, Husky y CI, entornos /dev → /exec sin cambiar la URL y un agente con reglas definidas.\n\nTodo sigue costando $0 y el enfoque está pensado también para perfiles no-dev, con un repositorio plantilla como CTA.\n\nSe publica primero en LinkedIn."
+  },
+  {
+    "id": "wip-3",
+    "type": "wip",
+    "author": "Luis Izquierdo",
+    "authorRole": "Senior Software Engineer",
+    "publishedAt": null,
+    "dateLabel": "En progreso",
+    "title": "ClayForge 3D: cómo nace un personaje 3D por $0",
+    "summary": "Pipeline local por etapas sin Blender para convertir referencias 2D en personajes 3D PBR (.glb) riggeados y animados, con guía interactiva y visor Three.js ya listos.",
+    "thumbnail": null,
+    "mediaBadge": "Presentación · Visor 3D",
+    "tags": [
+      "3D",
+      "ThreeJS",
+      "WebGL",
+      "AgenticAI",
+      "OpenSource",
+      "SoftwareEngineering"
+    ],
+    "reactions": null,
+    "comments": null,
+    "reposts": null,
+    "impressions": null,
+    "link": "https://leip1493.github.io/clayforge-3d/pipeline-3d-guide.html",
+    "content": "El proyecto ClayForge 3D ya tiene lista la presentación visual interactiva y el visor WebGL PBR (Three.js) en un repositorio independiente.\n\nEs un pipeline local de costo $0 diseñado con etapas intercambiables: referencia 2D, malla base, proyección multivista clay-locked, bake UV/PBR con xatlas, optimización WebP/JPEG, auto-rigging, compatibilidad con Mixamo e inspección en el navegador.\n\nPendiente armar el lanzamiento editorial (revisar el copy y decidir si lleva carrusel 4:5 o video corto) antes de publicarlo en LinkedIn."
   }
 ];

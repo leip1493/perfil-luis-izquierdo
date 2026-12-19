@@ -12,6 +12,11 @@ Backlog rápido de temas, series y ganchos para LinkedIn y artículos. Cuando un
 - **Flujo multi-agente sin vendor lock-in — Parte 2** (`content/drafts/flujo-multi-agente-parte-2/` · *continúa la Parte 1 ya publicada*)
   - Video demo híbrido (65–80 s) + post: al agotarse la cuota semanal de Antigravity CLI, construir un servidor MCP local para **Herdr** (con OpenCode + **DeepSeek 4.1**) y conectarlo a la **app de escritorio de Gemini** (cuota independiente con Neon, Hydrogen, Argon y Carbon) para duplicar la cuota manteniendo el mismo workflow.
 
+- **ClayForge 3D: cómo nace un personaje 3D por $0** (`content/drafts/clayforge-3d/`)
+  - Presentación interactiva (`pipeline-3d-guide.html`) y visor WebGL PBR (`viewer-3d.html`) ya listos en `https://github.com/leip1493/clayforge-3d` (GitHub Pages: `https://leip1493.github.io/clayforge-3d/`).
+  - Pipeline local por etapas con herramientas intercambiables y sin Blender para convertir referencias 2D en assets `.glb` PBR con proyección multivista *clay-locked*, `xatlas`, auto-rigging, clips de animación y retargeting Mixamo.
+  - Pendiente editorial: revisar/publicar `post.md`, evaluar carrusel 4:5 (PDF) y grabar un clip/demo si aplica.
+
 ## Publicados (`content/published/`)
 
 - **DeepSeek 1214 vs 1017: mi regalo de cumpleaños, explicado en simple** (`content/published/2026-12-deepseek-flash-1214-vs-1017/` · publicado `2026-12-15`)

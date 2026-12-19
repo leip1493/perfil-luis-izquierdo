@@ -35,4 +35,7 @@ Backlog rápido de temas, series y ganchos para LinkedIn y artículos. Cuando un
 
 ## Backlog
 
-- _Agrega aquí nuevas ideas con 1–2 líneas de contexto y el gancho principal._
+- **Crossover Arena (`Naluffy vs Zorosuke`)** (`C:\Users\User\Documents\Repositorios\crossover-arena` · repo `https://github.com/leip1493/crossover-arena`)
+  - Juego de pelea 2D a 960×540 con workflow *playground-first* + desarrollo por vertical slices (`S1–S12`), extracción de assets HD y suite de tests automatizada.
+  - Estado actual: cerrado hasta **Slice S6** (especiales y dash con VFX); pendientes **S7–S12** (props destructibles, rondas/KO, audio, build único, limpieza y deploy en PhoneBox).
+  - Gancho editorial: cómo llevar un experimento creativo de juego 2D con IA usando ingeniería real (vertical slices, harness visual/funcional y reglas en `AGENTS.md`).
